@@ -22,33 +22,6 @@
     margin: 0;
 }
 
-body.media_page_captain-media-shield {
-    #wpbody-content > .notice,
-    #wpbody-content > .notice-warning,
-    #wpbody-content > .notice-error,
-    #wpbody-content > .notice-info,
-    #wpbody-content > .notice-success,
-    #wpbody-content > .update-nag,
-    #wpbody-content > div.error,
-    #wpbody-content > div.updated,
-    #wpbody-content > .is-dismissible,
-    #wpbody-content > * > .notice,
-    #wpbody-content > * > .update-nag,
-    #wpbody-content > * > div.error,
-    #wpbody-content > * > div.updated,
-    #wpbody-content > * > .is-dismissible,
-    .notice:not(.capms-notice),
-    .update-nag,
-    div.error:not(.capms-notice),
-    div.updated:not(.capms-notice),
-    #wpbody-content > div[class*="notice"],
-    #wpbody-content > div[class*="e-notice"],
-    .e-notice,
-    .elementor-message {
-        display: none !important;
-    }
-}
-
 #wpbody-content {
     padding-bottom: 0 !important;
 }
@@ -116,10 +89,12 @@ body.media_page_captain-media-shield {
      * `height` "fixed" that but created a second, nested scrollbar
      * instead - simplest correct fix is just to not intercept the
      * scroll here at all. */
+    &:has(.capms-mcp-sticky-bar) {
+        padding-top: 0 !important;
+        overflow: visible;
+    }
+
     &:has(.capms-wiz-wrapper) {
-        padding: 0;
-        display: flex;
-        flex-direction: column;
         overflow: visible;
     }
 }

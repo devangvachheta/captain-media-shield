@@ -53,8 +53,6 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'capms_admin_enqueue_scripts' ), 10, 1 );
 			add_filter( 'plugin_action_links_' . plugin_basename( CAPMS_FILE ), array( $this, 'capms_action_links' ) );
 			add_filter( 'load_script_translation_file', array( $this, 'capms_load_script_translation_file' ), 10, 3 );
-			add_action( 'in_admin_header', array( $this, 'capms_suppress_admin_notices' ), 1000 );
-			add_action( 'admin_head', array( $this, 'capms_suppress_admin_notices' ), 1 );
 		}
 
 		/**
@@ -79,42 +77,6 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 				'captain-media-shield',
 				array( $this, 'capms_menu_page_template' )
 			);
-
-			if ( $hook_suffix ) {
-				add_action( 'load-' . $hook_suffix, array( $this, 'capms_suppress_admin_notices' ) );
-			}
-		}
-
-		/**
-		 * Suppress admin notices on the plugin's React admin page.
-		 *
-		 * @since 1.0.3
-		 * @return void
-		 */
-		public function capms_suppress_admin_notices() {
-			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-			if ( ! $screen || 'media_page_captain-media-shield' !== $screen->id ) {
-				return;
-			}
-
-			remove_all_actions( 'admin_notices' );
-			remove_all_actions( 'all_admin_notices' );
-			remove_all_actions( 'user_admin_notices' );
-			remove_all_actions( 'network_admin_notices' );
-
-			echo '<style id="capms-suppress-notices">'
-				. '.media_page_captain-media-shield #wpbody-content > .notice,'
-				. '.media_page_captain-media-shield #wpbody-content > .update-nag,'
-				. '.media_page_captain-media-shield #wpbody-content > div.error,'
-				. '.media_page_captain-media-shield #wpbody-content > div.updated,'
-				. '.media_page_captain-media-shield #wpbody-content > .is-dismissible,'
-				. '.media_page_captain-media-shield #wpbody-content > div[class*="notice"],'
-				. '.media_page_captain-media-shield #wpbody-content > div[class*="e-notice"],'
-				. '.media_page_captain-media-shield .elementor-message,'
-				. '.media_page_captain-media-shield .e-notice {'
-				. '    display: none !important;'
-				. '}'
-				. '</style>';
 		}
 
 		/**
@@ -218,7 +180,15 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 					'capms_version' => CAPMS_VERSION,
 					'plugin_url'    => CAPMS_URL,
 					'wp_version'    => get_bloginfo( 'version' ),
-					'backup_dir'    => 'wp-content/uploads/' . CAPMS_BACKUP_DIR_NAME . '/',
+					'backup_dir'          => 'wp-content/uploads/' . CAPMS_BACKUP_DIR_NAME . '/',
+					'rest_url'            => rest_url(),
+					'site_name'           => get_bloginfo( 'name' ),
+					'server_url'          => rest_url( 'captain-media-shield/v1/mcp/' ),
+					'server_name'         => ( sanitize_title( get_bloginfo( 'name' ) ) ? sanitize_title( get_bloginfo( 'name' ) ) . '-captain-media-shield' : 'captain-media-shield' ),
+					'current_user_login'  => ( is_user_logged_in() && wp_get_current_user() ) ? wp_get_current_user()->user_login : 'admin',
+					'abilities_supported' => class_exists( 'WP_Ability' ),
+					'has_elementor_mcp'   => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ),
+					'mcp_adapter_active'  => class_exists( 'WP\MCP\Core\McpAdapter' ) || class_exists( 'Easy_MCP_AI' ) || defined( 'EASY_MCP_AI_VERSION' ),
 				)
 			);
 		}

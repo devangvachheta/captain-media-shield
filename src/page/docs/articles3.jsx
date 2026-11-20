@@ -45,7 +45,7 @@ export const Extras = () => (
         intro={ __( 'Smaller features that round out the plugin.', T ) }
     >
         <DocSection title={ __( 'Animated GIF to video', T ) }>
-            <p className="capms-doc-text">{ __( 'With this on (Video & Streaming), animated GIFs get an MP4 and WebM copy next to the file, for example animation.gif.mp4. Full-size GIFs in content are shown as a muted, looping video with the GIF as fallback. Existing GIFs are converted by the Bulk Optimizer. Needs FFmpeg with H.264.', T ) }</p>
+            <p className="capms-doc-text">{ __( 'With this on (Video Settings), animated GIFs get an MP4 and WebM copy next to the file, for example animation.gif.mp4. Full-size GIFs in content are shown as a muted, looping video with the GIF as fallback. Existing GIFs are converted by the Bulk Optimizer. Needs FFmpeg with H.264.', T ) }</p>
         </DocSection>
 
         <DocSection title={ __( 'Video posters', T ) }>
@@ -53,12 +53,12 @@ export const Extras = () => (
         </DocSection>
 
         <DocSection title={ __( 'Exclude rules', T ) }>
-            <p className="capms-doc-text">{ __( 'In Images & Formats, list folders or file patterns (one per line, matched inside the uploads folder) and attachment IDs that must be left untouched.', T ) }</p>
+            <p className="capms-doc-text">{ __( 'In Image Settings, list folders or file patterns (one per line, matched inside the uploads folder) and attachment IDs that must be left untouched.', T ) }</p>
             <DocCode>{ 'private/\nlogos/*\n*-original.png' }</DocCode>
         </DocSection>
 
         <DocSection title={ __( 'Nginx rules', T ) }>
-            <p className="capms-doc-text">{ __( 'Nginx ignores .htaccess. Images & Formats can show a ready-made snippet that serves AVIF/WebP from the same URL. Copy it into your Nginx config and reload.', T ) }</p>
+            <p className="capms-doc-text">{ __( 'Nginx ignores .htaccess. Image Settings can show a ready-made snippet that serves AVIF/WebP from the same URL. Copy it into your Nginx config and reload.', T ) }</p>
         </DocSection>
 
         <DocSection title={ __( 'WP-CLI', T ) }>

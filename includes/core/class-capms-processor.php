@@ -73,6 +73,17 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 		}
 
 		/**
+		 * Restore media original file from backup.
+		 *
+		 * @since 1.0.4
+		 * @param int $attachment_id Attachment ID.
+		 * @return true|WP_Error
+		 */
+		public static function restore_original( $attachment_id ) {
+			return Capms_Backup::restore( $attachment_id );
+		}
+
+		/**
 		 * Hooks.
 		 *
 		 * @since 0.0.1
@@ -283,7 +294,17 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 			if ( get_transient( $lock_key ) ) {
 				return Capms_Stats::get( $attachment_id );
 			}
-			set_transient( $lock_key, time(), 90 );
+			$is_video      = ( 0 === strpos( (string) $mime, 'video/' ) );
+			$lock_duration = $is_video ? ( 10 * MINUTE_IN_SECONDS ) : ( 5 * MINUTE_IN_SECONDS );
+			/**
+			 * Filter the media processing lock duration in seconds.
+			 *
+			 * @param int    $lock_duration Duration in seconds.
+			 * @param int    $attachment_id Attachment ID.
+			 * @param string $mime          Mime type.
+			 */
+			$lock_duration = (int) apply_filters( 'capms_processing_lock_duration', $lock_duration, $attachment_id, $mime );
+			set_transient( $lock_key, time(), max( 90, $lock_duration ) );
 
 			// Re-optimizing an already optimized item: restore untouched original from backup if available so we don't double-compress.
 			$skip_main_recompress = false;
@@ -394,6 +415,8 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 					if ( function_exists( 'spawn_cron' ) ) {
 						spawn_cron();
 					}
+					// Keep the processing lock active while video waits in cron queue.
+					return Capms_Stats::get( $attachment_id );
 				}
 			} else {
 				delete_transient( $lock_key );
@@ -546,7 +569,8 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 			$mimes        = self::get_mimes( $scope );
 			$placeholders = implode( ',', array_fill( 0, count( $mimes ), '%s' ) );
 			$table        = esc_sql( Capms_Stats::table() );
-			$statuses     = $retry_failed ? array( 'optimized', 'restored' ) : array( 'optimized', 'restored', 'failed', 'skipped' );
+			// Only 'optimized' files are excluded by default. Restored files are unoptimized and must be queued.
+			$statuses     = $retry_failed ? array( 'optimized' ) : array( 'optimized', 'failed', 'skipped' );
 			$status_holds = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
@@ -663,8 +687,12 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 						'message'        => $message,
 					)
 				);
+				delete_transient( 'capms_proc_lock_' . $attachment_id );
 				return;
 			}
+
+			// Lock the attachment across the background queue and execution.
+			set_transient( 'capms_proc_lock_' . $attachment_id, time(), 10 * MINUTE_IN_SECONDS );
 
 			update_post_meta( $attachment_id, '_capms_pending', $entry );
 			Capms_Stats::save(
@@ -688,11 +716,15 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 		 * @return void
 		 */
 		public function capms_process_video_event( $attachment_id ) {
+			$lock_key = 'capms_proc_lock_' . $attachment_id;
+			set_transient( $lock_key, time(), 10 * MINUTE_IN_SECONDS );
+
 			$entry = get_post_meta( $attachment_id, '_capms_pending', true );
 			delete_post_meta( $attachment_id, '_capms_pending' );
 
 			$file = get_attached_file( $attachment_id );
 			if ( ! $file || ! is_file( $file ) ) {
+				delete_transient( $lock_key );
 				return;
 			}
 
@@ -738,6 +770,7 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 						'message'        => $result->get_error_message(),
 					)
 				);
+				delete_transient( 'capms_proc_lock_' . $attachment_id );
 				return;
 			}
 
@@ -802,6 +835,7 @@ if ( ! class_exists( 'Capms_Processor' ) ) {
 
 			Capms_Stats::save( $attachment_id, $row );
 			update_post_meta( $attachment_id, '_capms_optimized', 1 );
+			delete_transient( 'capms_proc_lock_' . $attachment_id );
 
 			/**
 			 * Fires after an attachment has been optimized.

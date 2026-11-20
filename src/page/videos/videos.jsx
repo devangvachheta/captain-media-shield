@@ -37,7 +37,7 @@ const Videos = () => {
     if ( ! draft ) {
         return (
             <div className="capms-settings-wrapper">
-                <PageHeader title={ __( 'Video Optimization & Streaming', 'captain-media-shield' ) } />
+                <PageHeader title={ __( 'Video Settings', 'captain-media-shield' ) } />
                 <Skeleton height={ 220 } />
             </div>
         );
@@ -52,7 +52,7 @@ const Videos = () => {
     return (
         <div className="capms-settings-wrapper">
             <PageHeader
-                title={ __( 'Video Optimization & Streaming', 'captain-media-shield' ) }
+                title={ __( 'Video Settings', 'captain-media-shield' ) }
                 subtitle={ __( 'Compress uploads, generate WebM and enable instant playback with FFmpeg. Videos are processed in the background via WP-Cron.', 'captain-media-shield' ) }
                 saveProps={ { dirty, saving, onSave: save, onReset: reset, onDiscard: discard, message, messageTone: tone } }
             />

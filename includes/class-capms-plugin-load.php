@@ -56,7 +56,8 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 			require_once CAPMS_PATH . 'includes/core/class-capms-stats.php';
 
 			add_action( 'plugins_loaded', array( $this, 'capms_init_plugin' ) );
-			add_action( 'wp_initialize_site', array( $this, 'capms_new_site' ), 900 );
+			add_action( 'init', array( $this, 'capms_protect_backup_request' ), 1 );
+			add_action( 'wp_initialize_site', array( $this, 'capms_new_site' ), 100 );
 		}
 
 		/**
@@ -100,6 +101,22 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 		}
 
 		/**
+		 * Block direct web access to backup folders if routed through WordPress.
+		 *
+		 * @since 1.0.4
+		 * @return void
+		 */
+		public function capms_protect_backup_request() {
+			if ( ! empty( $_SERVER['REQUEST_URI'] ) ) {
+				$uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+				if ( preg_match( '#/wp-content/uploads/(?:captain-ms-backups|captain-backups)(?:-[a-zA-Z0-9]+)?(?:/|$)#i', $uri ) ) {
+					status_header( 403 );
+					exit;
+				}
+			}
+		}
+
+		/**
 		 * A new site was added to a network where the plugin is network-active:
 		 * set it up like the others.
 		 *
@@ -115,7 +132,8 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 				return;
 			}
 
-			switch_to_blog( (int) $new_site->blog_id );
+			$site_id = ( $new_site instanceof WP_Site ) ? (int) $new_site->id : (int) $new_site->blog_id;
+			switch_to_blog( $site_id );
 			self::capms_activate_site();
 			restore_current_blog();
 		}
@@ -165,8 +183,21 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 		 * @return void
 		 */
 		public function capms_init_plugin() {
+			load_plugin_textdomain(
+				'captain-media-shield',
+				false,
+				dirname( plugin_basename( CAPMS_FILE ) ) . '/languages'
+			);
+
 			$this->capms_load_dependencies();
 			$this->capms_maybe_upgrade();
+
+			if ( is_admin() ) {
+				Capms_Deactivate_Feedback::get_instance();
+				Capms_Deactivate_Ajax::get_instance();
+				Capms_Rating_Prompt::get_instance();
+				Capms_Rating_Ajax::get_instance();
+			}
 		}
 
 		/**
@@ -203,6 +234,7 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 			require_once CAPMS_PATH . 'includes/core/class-capms-delivery.php';
 			require_once CAPMS_PATH . 'includes/core/class-capms-cron.php';
 			require_once CAPMS_PATH . 'includes/core/class-capms-cleanup.php';
+			require_once CAPMS_PATH . 'includes/admin/class-capms-abilities.php';
 
 			if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				require_once CAPMS_PATH . 'includes/cli/class-capms-cli.php';
@@ -214,6 +246,10 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 				require_once CAPMS_PATH . 'includes/admin/class-capms-menu.php';
 				require_once CAPMS_PATH . 'includes/admin/class-capms-dashboard-ajax.php';
 				require_once CAPMS_PATH . 'includes/admin/class-capms-media-library.php';
+				require_once CAPMS_PATH . 'includes/admin/class-capms-deactivate-feedback.php';
+				require_once CAPMS_PATH . 'includes/admin/class-capms-deactivate-ajax.php';
+				require_once CAPMS_PATH . 'includes/admin/class-capms-rating-prompt.php';
+				require_once CAPMS_PATH . 'includes/admin/class-capms-rating-ajax.php';
 			}
 		}
 	}

@@ -55,14 +55,21 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 			add_filter( 'attachment_fields_to_edit', array( $this, 'capms_attachment_field' ), 10, 2 );
 			add_action( 'admin_post_capms_media_action', array( $this, 'capms_handle_action' ) );
 			add_action( 'admin_notices', array( $this, 'capms_action_notice' ) );
+			add_action( 'admin_notices', array( $this, 'capms_nginx_backup_notice' ) );
+			add_action( 'wp_ajax_capms_dismiss_nginx_backup_notice', array( $this, 'capms_ajax_dismiss_nginx_backup_notice' ) );
 			add_filter( 'attachment_fields_to_save', array( $this, 'capms_save_attachment_fields' ), 10, 2 );
-			// Status markup also appears in the media modal (post editor etc.).
+			// Status markup also appears in the media modal (post editor, Elementor, Gutenberg etc.).
 			add_action( 'admin_enqueue_scripts', array( $this, 'capms_column_style' ) );
+			add_action( 'wp_enqueue_media', array( $this, 'capms_column_style' ) );
+			add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'capms_column_style' ) );
+			add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'capms_column_style' ) );
 			add_action( 'wp_ajax_capms_media_library_action', array( $this, 'capms_ajax_action' ) );
 			add_action( 'wp_ajax_capms_upload_rescue', array( $this, 'capms_ajax_upload_rescue' ) );
 			add_action( 'wp_ajax_capms_increase_upload_limit', array( $this, 'capms_ajax_increase_upload_limit' ) );
 			add_action( 'admin_footer', array( $this, 'capms_render_quick_quality_modal' ) );
 			add_action( 'admin_footer', array( $this, 'capms_render_increase_limit_modal' ) );
+			add_action( 'elementor/editor/footer', array( $this, 'capms_render_quick_quality_modal' ) );
+			add_action( 'elementor/editor/footer', array( $this, 'capms_render_increase_limit_modal' ) );
 		}
 
 		/**
@@ -144,7 +151,8 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				$saved           = max( 0, (int) $row['original_size'] - (int) $row['optimized_size'] );
 				$pct             = (int) $row['original_size'] > 0 ? round( $saved / (int) $row['original_size'] * 100, 1 ) : 0;
 				$saved_formatted = size_format( $saved, 1 ) ? size_format( $saved, 1 ) : '0 B';
-				$saved_text      = $saved > 0 ? sprintf( __( 'Saved %s (-%s%%)', 'captain-media-shield' ), $saved_formatted, $pct ) : esc_html__( 'Already Optimal', 'captain-media-shield' );
+				/* translators: 1: formatted size saved (e.g. 50 KB), 2: percentage saved (e.g. 20.5) */
+				$saved_text      = $saved > 0 ? sprintf( __( 'Saved %1$s (-%2$s%%)', 'captain-media-shield' ), $saved_formatted, $pct ) : esc_html__( 'Already Optimal', 'captain-media-shield' );
 
 				$html .= '<div class="capms-list-row1">';
 				$html .= '<span class="capms-meta-badge capms-badge--success"><span class="capms-badge-dot"></span>' . esc_html__( 'Optimized', 'captain-media-shield' ) . '</span>';
@@ -155,7 +163,12 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				}
 				if ( $is_image ) {
 					$q_cls = $is_custom ? 'capms-list-quality-tag capms-list-quality-tag--custom' : 'capms-list-quality-tag capms-list-quality-tag--default';
-					$q_tip = $is_custom ? sprintf( __( 'Custom Quality: %d%% (Click to change)', 'captain-media-shield' ), $active_q ) : sprintf( __( 'Default Quality: %d%% (Click to customize)', 'captain-media-shield' ), $global_q );
+					/* translators: %d: image compression quality percentage. */
+					$q_tip = $is_custom ? sprintf( __( 'Custom Quality: %d%% (Click to change)', 'captain-media-shield' ), $active_q ) : sprintf(
+						/* translators: %d: default compression quality percentage. */
+						__( 'Default Quality: %d%% (Click to customize)', 'captain-media-shield' ),
+						$global_q
+					);
 					$html .= '<button type="button" class="' . esc_attr( $q_cls ) . ' capms-open-quick-quality" data-id="' . absint( $attachment_id ) . '" data-title="' . esc_attr( $post_title ) . '" data-quality="' . esc_attr( $active_q ) . '" data-global="' . esc_attr( $global_q ) . '" data-is-custom="' . ( $is_custom ? '1' : '0' ) . '" data-status="optimized" data-saved="' . esc_attr( $saved_text ) . '" data-thumb="' . esc_url( $thumb_url ? $thumb_url : '' ) . '" title="' . esc_attr( $q_tip ) . '">Q:' . esc_html( $active_q ) . '%</button>';
 				}
 				$html .= '</div>';
@@ -183,8 +196,20 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 							$target_url = wp_get_original_image_url( $attachment_id ) . '.' . $format[1];
 						}
 					}
-					if ( ! $target_url && $original_url ) {
-						$target_url = $original_url . '.' . $format[1];
+
+					// If main image lacks this format on disk, link to existing intermediate thumbnail sub-size.
+					if ( ! $target_url && $file_path && $original_url ) {
+						$meta = wp_get_attachment_metadata( $attachment_id );
+						if ( ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
+							$base_dir = dirname( $file_path );
+							$base_url = dirname( $original_url );
+							foreach ( $meta['sizes'] as $sz ) {
+								if ( ! empty( $sz['file'] ) && is_file( trailingslashit( $base_dir ) . $sz['file'] . '.' . $format[1] ) ) {
+									$target_url = trailingslashit( $base_url ) . $sz['file'] . '.' . $format[1];
+									break;
+								}
+							}
+						}
 					}
 
 					$format_links[] = $target_url
@@ -193,12 +218,14 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				}
 
 				$html .= '<div class="capms-list-row2">';
+				/* translators: %s: formatted file size saved (e.g. 120 KB). */
 				$html .= '<span class="capms-list-size-info">' . esc_html( sprintf( __( 'Saved %s', 'captain-media-shield' ), $saved_formatted ) ) . '</span>';
 				if ( $format_links ) {
 					$html .= ' <span class="capms-sep">·</span> ' . implode( ', ', $format_links );
 				}
 				$html .= '</div>';
 
+				/* translators: %d: custom image compression quality percentage. */
 				$reopt_label = $is_custom ? sprintf( __( 'Re-optimize (%d%%)', 'captain-media-shield' ), $active_q ) : __( 'Re-optimize', 'captain-media-shield' );
 
 				$html .= '<div class="capms-list-actions">';
@@ -234,11 +261,17 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				}
 				if ( $is_image ) {
 					$q_cls = $is_custom ? 'capms-list-quality-tag capms-list-quality-tag--custom' : 'capms-list-quality-tag capms-list-quality-tag--default';
-					$q_tip = $is_custom ? sprintf( __( 'Custom Quality: %d%% (Click to change)', 'captain-media-shield' ), $active_q ) : sprintf( __( 'Default Quality: %d%% (Click to customize)', 'captain-media-shield' ), $global_q );
+					/* translators: %d: image compression quality percentage. */
+					$q_tip = $is_custom ? sprintf( __( 'Custom Quality: %d%% (Click to change)', 'captain-media-shield' ), $active_q ) : sprintf(
+						/* translators: %d: default compression quality percentage. */
+						__( 'Default Quality: %d%% (Click to customize)', 'captain-media-shield' ),
+						$global_q
+					);
 					$html .= '<button type="button" class="' . esc_attr( $q_cls ) . ' capms-open-quick-quality" data-id="' . absint( $attachment_id ) . '" data-title="' . esc_attr( $post_title ) . '" data-quality="' . esc_attr( $active_q ) . '" data-global="' . esc_attr( $global_q ) . '" data-is-custom="' . ( $is_custom ? '1' : '0' ) . '" data-status="not_optimized" data-thumb="' . esc_url( $thumb_url ? $thumb_url : '' ) . '" title="' . esc_attr( $q_tip ) . '">Q:' . esc_html( $active_q ) . '%</button>';
 				}
 				$html .= '</div>';
 
+				/* translators: %d: custom image compression quality percentage. */
 				$btn_label = ( $is_failed || $is_skipped ) ? __( 'Retry', 'captain-media-shield' ) : ( $is_custom ? sprintf( __( 'Optimize (%d%%)', 'captain-media-shield' ), $active_q ) : __( 'Optimize Now', 'captain-media-shield' ) );
 				$html .= '<div class="capms-list-actions">';
 				$html .= '<a href="' . esc_url( $this->action_url( 'optimize', $attachment_id ) ) . '" class="capms-action-link capms-action-link--primary" data-capms-action="optimize" data-capms-id="' . absint( $attachment_id ) . '" data-context="column">' . esc_html( $btn_label ) . '</a>';
@@ -334,13 +367,25 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 							$target_url = wp_get_original_image_url( $attachment_id ) . '.' . $format[1];
 						}
 					}
-					if ( ! $target_url && $original_url ) {
-						$target_url = $original_url . '.' . $format[1];
+
+					// If main image lacks this format on disk, link to existing intermediate thumbnail sub-size.
+					if ( ! $target_url && $file_path && $original_url ) {
+						$meta = wp_get_attachment_metadata( $attachment_id );
+						if ( ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
+							$base_dir = dirname( $file_path );
+							$base_url = dirname( $original_url );
+							foreach ( $meta['sizes'] as $sz ) {
+								if ( ! empty( $sz['file'] ) && is_file( trailingslashit( $base_dir ) . $sz['file'] . '.' . $format[1] ) ) {
+									$target_url = trailingslashit( $base_url ) . $sz['file'] . '.' . $format[1];
+									break;
+								}
+							}
+						}
 					}
 
 					$badges[] = $target_url
 						? '<a href="' . esc_url( $target_url ) . '" target="_blank" rel="noopener noreferrer" class="capms-format-pill" title="' . esc_attr__( 'View converted file', 'captain-media-shield' ) . '"><span>' . esc_html( $label ) . '</span>' . ( $size_str ? '<small>(' . esc_html( $size_str ) . ')</small>' : '' ) . $this->icon_external() . '</a>'
-						: '<span class="capms-format-pill"><span>' . esc_html( $label ) . '</span></span>';
+						: '<span class="capms-format-pill" title="' . esc_attr__( 'Converted for sub-sizes', 'captain-media-shield' ) . '"><span>' . esc_html( $label ) . '</span>' . ( $size_str ? '<small>(' . esc_html( $size_str ) . ')</small>' : '' ) . '</span>';
 				}
 				if ( $badges ) {
 					$html .= '<div class="capms-meta-formats-inline">';
@@ -355,6 +400,7 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				}
 
 				// Minimal Action Buttons
+				/* translators: %d: custom image compression quality percentage. */
 				$reopt_btn_text = $is_custom ? sprintf( __( 'Re-optimize at %d%%', 'captain-media-shield' ), $active_q ) : __( 'Re-optimize', 'captain-media-shield' );
 
 				$html .= '<div class="capms-meta-footer">';
@@ -418,9 +464,14 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 					$html .= '</div>';
 				}
 
-				$opt_btn_text = ( $is_failed || $is_skipped )
-					? __( 'Retry Optimization', 'captain-media-shield' )
-					: ( $is_custom ? sprintf( __( 'Optimize Now at %d%%', 'captain-media-shield' ), $active_q ) : __( 'Optimize Now', 'captain-media-shield' ) );
+				if ( $is_custom ) {
+					/* translators: %d: custom image compression quality percentage. */
+					$opt_btn_text = sprintf( __( 'Optimize Now at %d%%', 'captain-media-shield' ), $active_q );
+				} elseif ( $is_failed || $is_skipped ) {
+					$opt_btn_text = __( 'Retry Optimization', 'captain-media-shield' );
+				} else {
+					$opt_btn_text = __( 'Optimize Now', 'captain-media-shield' );
+				}
 
 				$html .= '<div class="capms-meta-footer">';
 				$html .= '<a href="' . esc_url( $this->action_url( 'optimize', $attachment_id ) ) . '" class="capms-btn-action capms-btn--primary capms-btn-optimize" data-capms-action="optimize" data-capms-id="' . absint( $attachment_id ) . '" data-context="modal">' . $this->icon_zap() . '<span class="capms-btn-label">' . esc_html( $opt_btn_text ) . '</span></a>';
@@ -466,7 +517,11 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 			$html .= '<button type="button" class="capms-preset-pill' . ( 50 === $active_q ? ' is-active' : '' ) . '" data-q="50" title="' . esc_attr__( 'High compression', 'captain-media-shield' ) . '">50%</button>';
 			$html .= '<button type="button" class="capms-preset-pill' . ( 65 === $active_q ? ' is-active' : '' ) . '" data-q="65" title="' . esc_attr__( 'Balanced quality', 'captain-media-shield' ) . '">65%</button>';
 			$html .= '<button type="button" class="capms-preset-pill' . ( 75 === $active_q ? ' is-active' : '' ) . '" data-q="75" title="' . esc_attr__( 'Standard quality', 'captain-media-shield' ) . '">75%</button>';
-			$html .= '<button type="button" class="capms-preset-pill capms-preset-pill--default' . ( ! $is_custom ? ' is-active' : '' ) . '" data-q="' . esc_attr( $global_q ) . '" title="' . esc_attr( sprintf( __( 'Reset to global default (%d%%)', 'captain-media-shield' ), $global_q ) ) . '">' . esc_html( sprintf( __( 'Default (%d%%)', 'captain-media-shield' ), $global_q ) ) . '</button>';
+			/* translators: %d: default compression quality percentage. */
+			$reset_title = sprintf( __( 'Reset to global default (%d%%)', 'captain-media-shield' ), $global_q );
+			/* translators: %d: default compression quality percentage. */
+			$reset_label = sprintf( __( 'Default (%d%%)', 'captain-media-shield' ), $global_q );
+			$html .= '<button type="button" class="capms-preset-pill capms-preset-pill--default' . ( ! $is_custom ? ' is-active' : '' ) . '" data-q="' . esc_attr( $global_q ) . '" title="' . esc_attr( $reset_title ) . '">' . esc_html( $reset_label ) . '</button>';
 			$html .= '</div>';
 
 			$html .= '</div>';
@@ -508,7 +563,8 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				if ( $row && 'optimized' === $row['status'] ) {
 					$saved      = max( 0, (int) $row['original_size'] - (int) $row['optimized_size'] );
 					$pct        = (int) $row['original_size'] > 0 ? round( $saved / (int) $row['original_size'] * 100, 1 ) : 0;
-					$saved_text = sprintf( __( 'Saved %s (-%s%%)', 'captain-media-shield' ), size_format( $saved, 1 ), $pct );
+					/* translators: 1: formatted size saved (e.g. 50 KB), 2: percentage saved (e.g. 20.5) */
+					$saved_text = sprintf( __( 'Saved %1$s (-%2$s%%)', 'captain-media-shield' ), size_format( $saved, 1 ), $pct );
 				}
 
 				$actions['capms_quality'] = sprintf(
@@ -663,6 +719,83 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 		}
 
 		/**
+		 * Display Nginx backup protection notice if Nginx is detected and backups are potentially exposed.
+		 *
+		 * @since 1.0.4
+		 * @return void
+		 */
+		public function capms_nginx_backup_notice() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			// Apache/LiteSpeed handle .htaccess automatically.
+			if ( Capms_Environment::is_apache() ) {
+				return;
+			}
+
+			// Check dismissal.
+			if ( get_user_meta( get_current_user_id(), 'capms_dismiss_nginx_backup_notice', true ) ) {
+				return;
+			}
+
+			// Automatically detect if deny rule is already active on Nginx via cached probe.
+			$probe = get_transient( 'capms_nginx_deny_active' );
+			if ( 1 === (int) $probe ) {
+				return;
+			}
+			if ( false === $probe ) {
+				$uploads  = wp_get_upload_dir();
+				$test_url = trailingslashit( $uploads['baseurl'] ) . 'captain-ms-backups/index.html';
+				$ssl_verify = ! ( function_exists( 'wp_get_environment_type' ) && 'local' === wp_get_environment_type() );
+				$resp       = wp_remote_head(
+					$test_url,
+					array(
+						'timeout'   => 2,
+						'sslverify' => $ssl_verify,
+					)
+				);
+				if ( ! is_wp_error( $resp ) && 403 === (int) wp_remote_retrieve_response_code( $resp ) ) {
+					set_transient( 'capms_nginx_deny_active', 1, 12 * HOUR_IN_SECONDS );
+					return;
+				}
+				set_transient( 'capms_nginx_deny_active', 0, 12 * HOUR_IN_SECONDS );
+			}
+
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || ( 'upload' !== $screen->base && false === strpos( $screen->base, 'captain-media-shield' ) ) ) {
+				return;
+			}
+
+			$rule_url      = admin_url( 'admin.php?page=captain-media-shield#/images' );
+			$dismiss_nonce = wp_create_nonce( 'capms_dismiss_nginx_notice' );
+
+			printf(
+				'<div class="notice notice-warning is-dismissible capms-nginx-backup-notice" data-nonce="%s"><p><strong>%s</strong> %s <a href="%s" class="button button-small button-secondary" style="margin-left: 8px;">%s</a></p></div>',
+				esc_attr( $dismiss_nonce ),
+				esc_html__( 'Captain Media Shield Security Notice (Nginx):', 'captain-media-shield' ),
+				esc_html__( 'Nginx bypasses .htaccess protection. To protect untouched original backups and deleted media in wp-content/uploads/captain-ms-backups/, add the deny rule to your Nginx server block.', 'captain-media-shield' ),
+				esc_url( $rule_url ),
+				esc_html__( 'View Nginx Rules', 'captain-media-shield' )
+			);
+		}
+
+		/**
+		 * AJAX handler to dismiss the Nginx backup notice.
+		 *
+		 * @since 1.0.4
+		 * @return void
+		 */
+		public function capms_ajax_dismiss_nginx_backup_notice() {
+			check_ajax_referer( 'capms_dismiss_nginx_notice', 'nonce' );
+			if ( current_user_can( 'manage_options' ) ) {
+				update_user_meta( get_current_user_id(), 'capms_dismiss_nginx_backup_notice', 1 );
+				wp_send_json_success();
+			}
+			wp_send_json_error();
+		}
+
+		/**
 		 * AJAX handler for Optimize / Restore from media library and attachment details modal.
 		 *
 		 * @since 0.1.0
@@ -727,12 +860,26 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 				return;
 			}
 
-			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-			if ( $screen ) {
-				$allowed_bases = array( 'upload', 'media', 'post', 'page', 'edit', 'async-upload' );
-				$is_plugin     = false !== strpos( (string) $screen->id, 'captain-media-shield' );
-				if ( ! in_array( $screen->base, $allowed_bases, true ) && ! $is_plugin ) {
-					return;
+			// Don't restrict if called directly from media modal or Elementor editor hooks.
+			$current_action = current_action();
+			$is_direct_hook = in_array(
+				$current_action,
+				array( 'wp_enqueue_media', 'elementor/editor/after_enqueue_styles', 'elementor/editor/after_enqueue_scripts' ),
+				true
+			);
+
+			if ( ! $is_direct_hook ) {
+				$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+				if ( $screen ) {
+					$allowed_bases = array( 'upload', 'media', 'post', 'page', 'edit', 'async-upload', 'elementor' );
+					$is_plugin     = false !== strpos( (string) $screen->id, 'captain-media-shield' );
+					$is_elementor  = ( isset( $_GET['action'] ) && 'elementor' === $_GET['action'] )
+						|| isset( $_GET['elementor-preview'] )
+						|| false !== strpos( (string) $screen->id, 'elementor' );
+
+					if ( ! in_array( $screen->base, $allowed_bases, true ) && ! $is_plugin && ! $is_elementor ) {
+						return;
+					}
 				}
 			}
 
@@ -746,8 +893,9 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 			wp_set_script_translations( 'capms-media-library', 'captain-media-shield' );
 			$max_bytes     = wp_max_upload_size();
 			$max_formatted = size_format( $max_bytes );
-			$php_ini_file  = ( current_user_can( 'manage_options' ) && function_exists( 'php_ini_loaded_file' ) ) ? (string) php_ini_loaded_file() : '';
-			$is_wamp       = false !== stripos( $php_ini_file, 'wamp' ) || false !== stripos( (string) ( $_SERVER['SERVER_SOFTWARE'] ?? '' ), 'wamp' );
+			$php_ini_file    = ( current_user_can( 'manage_options' ) && function_exists( 'php_ini_loaded_file' ) ) ? (string) php_ini_loaded_file() : '';
+			$server_software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
+			$is_wamp         = false !== stripos( $php_ini_file, 'wamp' ) || false !== stripos( $server_software, 'wamp' );
 
 			wp_localize_script(
 				'capms-media-library',
@@ -762,14 +910,20 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 					'php_ini'              => $php_ini_file,
 					'i18n'                 => array(
 						'compress_btn'         => __( 'Compress & Upload with Media Shield', 'captain-media-shield' ),
+						/* translators: 1: current index, 2: total count, 3: filename */
 						'compressing'          => __( 'Compressing %1$d of %2$d (%3$s)…', 'captain-media-shield' ),
+						/* translators: 1: current index, 2: total count, 3: filename */
 						'uploading'            => __( 'Uploading %1$d of %2$d (%3$s)…', 'captain-media-shield' ),
+						/* translators: %d: total number of compressed images */
 						'all_done'             => __( 'All %d image(s) compressed and uploaded successfully!', 'captain-media-shield' ),
+						/* translators: %s: formatted max upload size (e.g. 2 MB) */
 						'fits_under'           => sprintf( __( 'Fits under %s', 'captain-media-shield' ), $max_formatted ),
+						/* translators: %s: formatted upload limit (e.g. 2 MB) */
 						'increase_limit_btn'   => sprintf( __( 'Increase %s Limit', 'captain-media-shield' ), $max_formatted ),
 						'select_files_to_comp' => __( 'Select File(s) to Compress & Upload', 'captain-media-shield' ),
 						'saving'               => __( 'Saving…', 'captain-media-shield' ),
 						'save_quality_only'    => __( 'Save Quality Only', 'captain-media-shield' ),
+						/* translators: %d: default compression quality percentage. */
 						'default_preset'       => __( 'Default (%d%%)', 'captain-media-shield' ),
 						'opt_failed'           => __( 'Optimization failed.', 'captain-media-shield' ),
 						'server_error'         => __( 'Server error occurred during optimization.', 'captain-media-shield' ),
@@ -923,6 +1077,7 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 			}
 
 			$upload_overrides = array( 'test_form' => false );
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload verifies file type and sanitizes filename internally.
 			$uploaded_file    = wp_handle_upload( $_FILES['file'], $upload_overrides );
 
 			if ( isset( $uploaded_file['error'] ) ) {
@@ -960,46 +1115,20 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 					'title'    => get_the_title( $attachment_id ),
 					'url'      => $url,
 					'thumb'    => wp_get_attachment_image_url( $attachment_id, 'thumbnail' ),
-					'filename' => basename( $filename ),
-					'filesize' => $size_formatted,
+					'filename' => esc_html( basename( $filename ) ),
+					'filesize' => esc_html( $size_formatted ),
 					'message'  => sprintf(
 						/* translators: 1: file name, 2: file size */
 						__( '%1$s compressed & uploaded successfully (%2$s)!', 'captain-media-shield' ),
-						basename( $filename ),
-						$size_formatted
+						esc_html( basename( $filename ) ),
+						esc_html( $size_formatted )
 					),
 				)
 			);
 		}
 
 		/**
-		 * Clean up any legacy .htaccess or .user.ini blocks to prevent 500 errors.
-		 *
-		 * @since 1.0.2
-		 * @return void
-		 */
-		public static function cleanup_legacy_server_blocks() {
-			$htaccess_file = ABSPATH . '.htaccess';
-			if ( file_exists( $htaccess_file ) && is_writable( $htaccess_file ) ) {
-				$content = (string) @file_get_contents( $htaccess_file );
-				if ( false !== strpos( $content, '# BEGIN Captain Media Shield Upload Limit' ) ) {
-					$content = preg_replace( '/\s*# BEGIN Captain Media Shield Upload Limit.*?# END Captain Media Shield Upload Limit\s*/s', "\n", $content );
-					@file_put_contents( $htaccess_file, $content );
-				}
-			}
-
-			$user_ini = ABSPATH . '.user.ini';
-			if ( file_exists( $user_ini ) && is_writable( $user_ini ) ) {
-				$ini_content = (string) @file_get_contents( $user_ini );
-				if ( false !== strpos( $ini_content, '; BEGIN Captain Media Shield Upload Limit' ) ) {
-					$ini_content = preg_replace( '/\s*; BEGIN Captain Media Shield Upload Limit.*?; END Captain Media Shield Upload Limit\s*/s', "\n", $ini_content );
-					@file_put_contents( $user_ini, $ini_content );
-				}
-			}
-		}
-
-		/**
-		 * AJAX handler to get current upload limit and clean up any legacy server blocks.
+		 * AJAX handler to get current upload limit.
 		 *
 		 * @since 1.0.2
 		 * @return void
@@ -1010,8 +1139,6 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to modify settings.', 'captain-media-shield' ) ) );
 			}
-
-			self::cleanup_legacy_server_blocks();
 
 			$new_max = wp_max_upload_size();
 			wp_send_json_success(
@@ -1043,7 +1170,7 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 
 			$current_limit_str = size_format( wp_max_upload_size() );
 			$php_ini_file      = function_exists( 'php_ini_loaded_file' ) ? (string) php_ini_loaded_file() : '';
-			$server_soft       = isset( $_SERVER['SERVER_SOFTWARE'] ) ? (string) $_SERVER['SERVER_SOFTWARE'] : '';
+			$server_soft       = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
 			$is_wamp           = false !== stripos( $php_ini_file, 'wamp' ) || false !== stripos( $server_soft, 'wamp' );
 			?>
 			<div id="capms-increase-limit-modal" class="capms-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="capms-inc-heading">
@@ -1053,6 +1180,7 @@ if ( ! class_exists( 'Capms_Media_Library' ) ) {
 							<span class="capms-modal-icon"><?php echo $this->icon_shield(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<div>
 								<h3 id="capms-inc-heading" class="capms-modal-heading"><?php esc_html_e( 'How to Increase Server Upload Limit', 'captain-media-shield' ); ?></h3>
+								<?php /* translators: %s: current maximum upload file size formatted string (e.g. 2 MB) */ ?>
 								<p class="capms-modal-sub"><?php printf( esc_html__( 'Current maximum file size: %s', 'captain-media-shield' ), '<strong>' . esc_html( $current_limit_str ) . '</strong>' ); ?></p>
 							</div>
 						</div>

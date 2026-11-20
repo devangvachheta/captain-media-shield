@@ -283,11 +283,19 @@
 
     .capms-settings-section-header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 14px;
         padding: 20px 24px;
         border-bottom: 1px solid var(--capms-border);
         background: linear-gradient(160deg, var(--capms-info-bg) 0%, var(--capms-bg-hover) 100%);
+    }
+
+    .capms-settings-section-actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
     }
 
     .capms-settings-section-icon {

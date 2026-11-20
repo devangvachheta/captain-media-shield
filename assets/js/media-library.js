@@ -998,17 +998,30 @@
         }).done(function (res) {
             $btn.removeClass('is-busy').prop('disabled', false).text(originalText);
             if (res && res.success) {
-                $feedback.html('<div class="notice notice-success inline"><p><strong>✓ Success!</strong> ' + res.data.message + ' Refreshing…</p></div>').slideDown(180);
+                var safeSuccessMsg = $('<div>').text(res.data && res.data.message ? res.data.message : 'Success!').html();
+                $feedback.html('<div class="notice notice-success inline"><p><strong>✓ Success!</strong> ' + safeSuccessMsg + ' Refreshing…</p></div>').slideDown(180);
                 setTimeout(function () {
                     window.location.reload();
                 }, 1200);
             } else {
                 var msg = (res && res.data && res.data.message) ? res.data.message : 'Could not automatically edit server files.';
-                $feedback.html('<div class="notice notice-warning inline"><p>' + msg + '</p></div>').slideDown(180);
+                var safeMsg = $('<div>').text(msg).html();
+                $feedback.html('<div class="notice notice-warning inline"><p>' + safeMsg + '</p></div>').slideDown(180);
             }
         }).fail(function () {
             $btn.removeClass('is-busy').prop('disabled', false).text(originalText);
             $feedback.html('<div class="notice notice-error inline"><p>Request failed. Please use manual guide below.</p></div>').slideDown(180);
+        });
+    });
+
+    $(document).on('click', '.capms-nginx-backup-notice .notice-dismiss', function () {
+        var nonce = $(this).closest('.capms-nginx-backup-notice').data('nonce');
+        var ajaxUrl = (window.capms_media_vars && window.capms_media_vars.ajax_url)
+            ? window.capms_media_vars.ajax_url
+            : (window.ajaxurl || '/wp-admin/admin-ajax.php');
+        $.post(ajaxUrl, {
+            action: 'capms_dismiss_nginx_backup_notice',
+            nonce: nonce
         });
     });
 

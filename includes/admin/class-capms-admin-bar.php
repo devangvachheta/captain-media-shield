@@ -104,13 +104,16 @@ if ( ! class_exists( 'Capms_Admin_Bar' ) ) {
 							'partially_optimized' => esc_html__( 'Needs Optimization', 'captain-media-shield' ),
 							'scanning'            => esc_html__( 'Scanning page media...', 'captain-media-shield' ),
 							'all_optimized_desc'  => esc_html__( 'All images on this page are delivered in Next Generation formats.', 'captain-media-shield' ),
+							/* translators: %d: number of unoptimized original images. */
 							'needs_optimize_desc' => esc_html__( '%d original image(s) on this page can be optimized.', 'captain-media-shield' ),
 							'no_images_desc'      => esc_html__( 'No uploaded media images found on this page.', 'captain-media-shield' ),
+							/* translators: %d: number of images to optimize. */
 							'optimize_btn'        => esc_html__( '⚡ Optimize Page Images (%d)', 'captain-media-shield' ),
 							'optimizing_btn'      => esc_html__( '⏳ Optimizing Images...', 'captain-media-shield' ),
 							'done_btn'            => esc_html__( '✅ Done! Refreshing...', 'captain-media-shield' ),
 							'highlight_on_page'   => esc_html__( 'Highlight on Page', 'captain-media-shield' ),
 							'highlights_active'   => esc_html__( 'Highlights Active', 'captain-media-shield' ),
+							/* translators: %d: number of images. */
 							'view_unoptimized'    => esc_html__( 'View Images (%d)', 'captain-media-shield' ),
 							'hide_unoptimized'    => esc_html__( 'Hide List', 'captain-media-shield' ),
 							'locate'              => esc_html__( 'Locate', 'captain-media-shield' ),
@@ -262,16 +265,22 @@ if ( ! class_exists( 'Capms_Admin_Bar' ) ) {
 				wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'captain-media-shield' ) ) );
 			}
 
-			$attachment_ids = isset( $_POST['attachment_ids'] ) ? array_map( 'absint', (array) $_POST['attachment_ids'] ) : array();
-			$image_urls     = isset( $_POST['image_urls'] ) ? (array) $_POST['image_urls'] : array();
+			$raw_ids        = isset( $_POST['attachment_ids'] ) && is_array( $_POST['attachment_ids'] ) ? array_map( 'absint', wp_unslash( $_POST['attachment_ids'] ) ) : array();
+			$attachment_ids = array();
+			foreach ( $raw_ids as $id ) {
+				if ( $id > 0 && 'attachment' === get_post_type( $id ) ) {
+					$attachment_ids[] = $id;
+				}
+			}
+
+			$image_urls = isset( $_POST['image_urls'] ) && is_array( $_POST['image_urls'] ) ? array_map( 'esc_url_raw', wp_unslash( $_POST['image_urls'] ) ) : array();
 
 			// Fallback: translate any image URLs to attachment IDs if they didn't have wp-image-* class.
 			if ( ! empty( $image_urls ) ) {
-				foreach ( $image_urls as $raw_url ) {
-					$url = esc_url_raw( wp_unslash( $raw_url ) );
+				foreach ( $image_urls as $url ) {
 					if ( $url ) {
 						$id = attachment_url_to_postid( $url );
-						if ( $id && ! in_array( $id, $attachment_ids, true ) ) {
+						if ( $id && 'attachment' === get_post_type( $id ) && ! in_array( $id, $attachment_ids, true ) ) {
 							$attachment_ids[] = $id;
 						}
 					}

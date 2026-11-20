@@ -29,18 +29,13 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 	class Capms_Backup {
 
 		/**
-		 * Get the unique, secure backup directory name.
+		 * Get the backup directory name.
 		 *
 		 * @since 1.0.2
 		 * @return string
 		 */
 		public static function get_backup_dir_name() {
-			$salt = get_option( 'capms_backup_salt' );
-			if ( empty( $salt ) ) {
-				$salt = wp_generate_password( 16, false, false );
-				update_option( 'capms_backup_salt', $salt );
-			}
-			return CAPMS_BACKUP_DIR_NAME . '-' . $salt;
+			return CAPMS_BACKUP_DIR_NAME;
 		}
 
 		/**
@@ -50,26 +45,64 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 		 * @return string
 		 */
 		public static function get_root() {
-			$uploads  = wp_get_upload_dir();
-			$base     = untrailingslashit( $uploads['basedir'] );
-			$dir_name = self::get_backup_dir_name();
-			$root     = $base . '/' . $dir_name;
+			$uploads = wp_get_upload_dir();
+			$base    = untrailingslashit( $uploads['basedir'] );
+			$root    = $base . '/' . CAPMS_BACKUP_DIR_NAME;
 
-			// One-time migration of plain or legacy backup folder to salted secure folder.
+			// One-time migration of legacy or salted backup folder to official folder.
 			static $migrated = false;
 			if ( ! $migrated ) {
 				$migrated = true;
-				$plain    = $base . '/' . CAPMS_BACKUP_DIR_NAME;
-				if ( is_dir( $plain ) && ! file_exists( $root ) ) {
-					@rename( $plain, $root ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename
-				}
-				$legacy = $base . '/' . CAPMS_LEGACY_BACKUP_DIR_NAME;
+				$legacy   = $base . '/' . CAPMS_LEGACY_BACKUP_DIR_NAME;
 				if ( is_dir( $legacy ) && ! file_exists( $root ) ) {
 					@rename( $legacy, $root ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename
+				}
+				$salt = get_option( 'capms_backup_salt' );
+				if ( ! empty( $salt ) ) {
+					$salted = $base . '/' . CAPMS_BACKUP_DIR_NAME . '-' . $salt;
+					if ( is_dir( $salted ) && ! file_exists( $root ) ) {
+						@rename( $salted, $root ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename
+					}
+					delete_option( 'capms_backup_salt' );
 				}
 			}
 
 			return $root;
+		}
+
+		/**
+		 * Lock a folder from direct web access across Apache, Nginx, and IIS.
+		 *
+		 * @since 1.0.4
+		 * @param string $dir Target directory path.
+		 * @return bool
+		 */
+		public static function lock_dir( $dir ) {
+			if ( ! wp_mkdir_p( $dir ) ) {
+				return false;
+			}
+
+			// 1. PHP silence + 403 header
+			if ( ! file_exists( $dir . '/index.php' ) ) {
+				file_put_contents( $dir . '/index.php', "<?php\nif ( function_exists( 'status_header' ) ) { status_header( 403 ); }\nexit;\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+
+			// 2. Empty HTML file
+			if ( ! file_exists( $dir . '/index.html' ) ) {
+				file_put_contents( $dir . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+
+			// 3. Apache / LiteSpeed .htaccess
+			if ( ! file_exists( $dir . '/.htaccess' ) ) {
+				file_put_contents( $dir . '/.htaccess', "Options -Indexes\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+
+			// 4. IIS web.config
+			if ( ! file_exists( $dir . '/web.config' ) ) {
+				file_put_contents( $dir . '/web.config', "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n\t<system.webServer>\n\t\t<authorization>\n\t\t\t<deny users=\"*\" />\n\t\t</authorization>\n\t</system.webServer>\n</configuration>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+
+			return true;
 		}
 
 		/**
@@ -80,28 +113,16 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 		 */
 		public static function ensure_root() {
 			$root = self::get_root();
-			if ( ! wp_mkdir_p( $root ) ) {
+			if ( ! self::lock_dir( $root ) ) {
 				return false;
 			}
 
-			// 1. PHP silence + 403 header
-			if ( ! file_exists( $root . '/index.php' ) ) {
-				file_put_contents( $root . '/index.php', "<?php\nif ( function_exists( 'status_header' ) ) { status_header( 403 ); }\nexit;\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			}
-
-			// 2. Empty HTML file
-			if ( ! file_exists( $root . '/index.html' ) ) {
-				file_put_contents( $root . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			}
-
-			// 3. Apache / LiteSpeed .htaccess
-			if ( ! file_exists( $root . '/.htaccess' ) ) {
-				file_put_contents( $root . '/.htaccess', "Options -Indexes\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			}
-
-			// 4. IIS web.config
-			if ( ! file_exists( $root . '/web.config' ) ) {
-				file_put_contents( $root . '/web.config', "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n\t<system.webServer>\n\t\t<authorization>\n\t\t\t<deny users=\"*\" />\n\t\t</authorization>\n\t</system.webServer>\n</configuration>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			// Clean up any redundant protection files from deleted/ subfolder (covered by parent .htaccess).
+			foreach ( array( '.htaccess', 'web.config', 'index.php', 'index.html' ) as $prot_file ) {
+				$sub = $root . '/deleted/' . $prot_file;
+				if ( file_exists( $sub ) ) {
+					@unlink( $sub );
+				}
 			}
 
 			return true;
@@ -170,6 +191,15 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 
 			if ( ! wp_mkdir_p( dirname( $dest ) ) || ! @copy( $file, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 				return false;
+			}
+
+			// Privacy protection: strip GPS / EXIF metadata from the safety backup if strip_metadata is active.
+			if ( Capms_Settings::get( 'strip_metadata' ) && class_exists( 'Capms_Image_Optimizer' ) ) {
+				$filetype = wp_check_filetype( $file );
+				$mime     = ! empty( $filetype['type'] ) ? $filetype['type'] : '';
+				if ( in_array( $mime, array( 'image/jpeg', 'image/png' ), true ) ) {
+					Capms_Image_Optimizer::strip_metadata( $dest, $mime );
+				}
 			}
 
 			return $relative;
@@ -399,7 +429,7 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 		}
 
 		/**
-		 * Real on-disk size of the backup folder.
+		 * Real on-disk size of the backup folder (excluding deleted/ safety copies).
 		 *
 		 * @since 0.0.1
 		 * @return array { files: int, bytes: int }
@@ -410,9 +440,14 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 			$root  = self::get_root();
 
 			if ( is_dir( $root ) ) {
-				$iterator = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
+				$deleted_dir = wp_normalize_path( trailingslashit( $root ) . 'deleted' );
+				$iterator    = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
 				foreach ( $iterator as $item ) {
-					if ( $item->isFile() && ! in_array( $item->getFilename(), array( 'index.php', '.htaccess' ), true ) ) {
+					$normalized = wp_normalize_path( $item->getPathname() );
+					if ( 0 === strpos( $normalized, $deleted_dir ) ) {
+						continue;
+					}
+					if ( $item->isFile() && ! in_array( $item->getFilename(), array( 'index.php', 'index.html', '.htaccess', 'web.config' ), true ) ) {
 						++$files;
 						$bytes += (int) $item->getSize();
 					}
@@ -423,6 +458,17 @@ if ( ! class_exists( 'Capms_Backup' ) ) {
 				'files' => $files,
 				'bytes' => $bytes,
 			);
+		}
+
+		/**
+		 * Real on-disk byte size of the backup folder.
+		 *
+		 * @since 1.0.4
+		 * @return int Total bytes.
+		 */
+		public static function get_directory_size() {
+			$usage = self::get_disk_usage();
+			return isset( $usage['bytes'] ) ? (int) $usage['bytes'] : 0;
 		}
 	}
 }

@@ -3,12 +3,13 @@
  * Plugin Name: Captain Media Shield
  * Plugin URI: https://wordpress.org/plugins/captain-media-shield/
  * Description: All-in-one free Image & Video Optimizer, WebP/AVIF Converter, Video Compressor (WebM/Fast Start), Metadata Stripper, and Server Storage Saver for WordPress.
- * Version: 1.0.3
- * Requires at least: 6.6
+ * Version: 1.0.4
+ * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: devangvachheta
  * Author URI: https://profiles.wordpress.org/devangvachheta/
  * Text Domain: captain-media-shield
+ * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -22,10 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CAPMS_VERSION', '1.0.3' );
+define( 'CAPMS_VERSION', '1.0.4' );
 define( 'CAPMS_FILE', __FILE__ );
 define( 'CAPMS_URL', plugins_url( '/', __FILE__ ) );
 define( 'CAPMS_PATH', plugin_dir_path( __FILE__ ) );
+define( 'CAPMS_API_BASE', 'https://captain-data-4o8w.onrender.com/api/' );
 
 // Folder (inside wp-content/uploads) where untouched originals are kept
 // before any optimization runs - restore and the retention cron both

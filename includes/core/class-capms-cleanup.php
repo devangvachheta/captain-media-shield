@@ -336,6 +336,28 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 		}
 
 		/**
+		 * Retrieve attachment usage status and reclaimable bytes.
+		 *
+		 * @since 1.0.4
+		 * @param int  $id     Attachment ID.
+		 * @param bool $strict Strict mode.
+		 * @return array { used: bool, in_use: bool, reasons: array, bytes: int }
+		 */
+		public static function get_attachment_usage( $id, $strict = false ) {
+			$usage       = self::check_usage( $id, $strict );
+			$bytes       = self::get_bytes( $id );
+			$total_bytes = (int) ( $bytes['main'] + $bytes['sizes'] + $bytes['extras'] );
+			$in_use      = ! empty( $usage['used'] );
+
+			return array(
+				'used'    => $in_use,
+				'in_use'  => $in_use,
+				'reasons' => isset( $usage['reasons'] ) ? $usage['reasons'] : array(),
+				'bytes'   => $total_bytes,
+			);
+		}
+
+		/**
 		 * Basic card data for the UI.
 		 *
 		 * @since 0.1.0
@@ -723,6 +745,14 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 
 			$copied = copy( $file, $target ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 
+			// Privacy protection: strip GPS / EXIF metadata from the safety backup if strip_metadata is active.
+			if ( $copied && Capms_Settings::get( 'strip_metadata' ) && class_exists( 'Capms_Image_Optimizer' ) ) {
+				$mime = (string) get_post_mime_type( $id );
+				if ( in_array( $mime, array( 'image/jpeg', 'image/png' ), true ) ) {
+					Capms_Image_Optimizer::strip_metadata( $target, $mime );
+				}
+			}
+
 			// Also preserve all intermediate thumbnail sizes in the safety backup folder.
 			$meta = wp_get_attachment_metadata( $id );
 			if ( is_array( $meta ) && ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
@@ -731,9 +761,16 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 				foreach ( $meta['sizes'] as $size_data ) {
 					if ( ! empty( $size_data['file'] ) ) {
 						$sub_source = trailingslashit( $source_dir ) . $size_data['file'];
-						$sub_target = trailingslashit( $target_dir ) . $size_data['file'];
+						$sub_target = trailingslashit( $target_dir ) . $id . '-' . $size_data['file'];
 						if ( is_file( $sub_source ) ) {
-							@copy( $sub_source, $sub_target );
+							if ( @copy( $sub_source, $sub_target ) ) {
+								if ( Capms_Settings::get( 'strip_metadata' ) && class_exists( 'Capms_Image_Optimizer' ) ) {
+									$sub_mime = (string) get_post_mime_type( $id );
+									if ( in_array( $sub_mime, array( 'image/jpeg', 'image/png' ), true ) ) {
+										Capms_Image_Optimizer::strip_metadata( $sub_target, $sub_mime );
+									}
+								}
+							}
 						}
 					}
 				}
@@ -774,14 +811,27 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 				$mtime           = $file_info->getMTime();
 				$is_thumb        = ( 0 === strpos( $relative_path, 'thumbnails/' ) );
 
+				// Always skip server protection files.
+				if ( in_array( $filename, array( '.htaccess', 'web.config', 'index.php', 'index.html' ), true ) ) {
+					continue;
+				}
+
 				// Extract ID if prefix like "855-" exists.
 				$base_target = $is_thumb ? substr( $relative_path, 11 ) : $relative_path;
 				$id          = 0;
 				if ( preg_match( '/^(\d+)-(.*)$/', $base_target, $matches ) ) {
-					$id          = (int) $matches[1];
-					$orig_name   = $matches[2];
+					$id        = (int) $matches[1];
+					$orig_name = $matches[2];
 				} else {
-					$orig_name   = $filename;
+					$orig_name = $filename;
+				}
+
+				// Only hide intermediate sub-sizes if an actual parent original exists for this ID.
+				if ( ! $is_thumb && $id > 0 && preg_match( '/^(.+)-(\d+x\d+)\.([a-z0-9]+)$/i', $orig_name, $m ) ) {
+					$parent_candidate = $file_info->getPath() . '/' . $id . '-' . $m[1] . '.' . $m[3];
+					if ( is_file( $parent_candidate ) ) {
+						continue;
+					}
 				}
 
 				$items[] = array(
@@ -816,6 +866,11 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 				return array( 'success' => false, 'message' => __( 'Invalid file path.', 'captain-media-shield' ) );
 			}
 
+			$base_file = basename( $relative_path );
+			if ( in_array( $base_file, array( '.htaccess', 'web.config', 'index.php', 'index.html' ), true ) ) {
+				return array( 'success' => false, 'message' => __( 'Security error: system configuration files cannot be restored.', 'captain-media-shield' ) );
+			}
+
 			$root = trailingslashit( Capms_Backup::get_root() ) . 'deleted/';
 			$source_file = wp_normalize_path( $root . ltrim( $relative_path, '/' ) );
 
@@ -842,6 +897,7 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 
 				return array(
 					'success' => true,
+					/* translators: %s: thumbnail filename */
 					'message' => sprintf( __( 'Restored thumbnail %s successfully.', 'captain-media-shield' ), basename( $dest_file ) ),
 				);
 			}
@@ -897,6 +953,9 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 						wp_untrash_post( $attach_id );
 					}
 					update_attached_file( $attach_id, $dest_file );
+					require_once ABSPATH . 'wp-admin/includes/image.php';
+					$meta = wp_generate_attachment_metadata( $attach_id, $dest_file );
+					wp_update_attachment_metadata( $attach_id, $meta );
 				} else {
 					// Re-create attachment entry in Media Library.
 					$filetype = wp_check_filetype( basename( $dest_file ), null );
@@ -920,6 +979,7 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 
 			return array(
 				'success' => true,
+				/* translators: %s: media filename */
 				'message' => sprintf( __( 'Successfully restored %s to Media Library.', 'captain-media-shield' ), basename( $dest_file ) ),
 			);
 		}
@@ -947,6 +1007,10 @@ if ( ! class_exists( 'Capms_Cleanup' ) ) {
 				if ( $file->isDir() ) {
 					@rmdir( $file->getRealPath() );
 				} else {
+					$fname = $file->getFilename();
+					if ( in_array( $fname, array( '.htaccess', 'web.config', 'index.php', 'index.html' ), true ) ) {
+						continue;
+					}
 					$bytes += $file->getSize();
 					$count++;
 					@unlink( $file->getRealPath() );

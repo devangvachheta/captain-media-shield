@@ -1,0 +1,918 @@
+@use '../../style/variables.scss' as *;
+
+/* ─────────────────────────────────────────────────────────────
+   MCP Page Container (Scoped to Captain Media Shield Design)
+───────────────────────────────────────────────────────────── */
+.capms-mcp-container {
+    max-width: none !important;
+    width: 100% !important;
+    gap: 0;
+    padding-bottom: 32px;
+}
+
+.capms-mcp-content {
+    max-width: 1180px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Toast Notification (Top Floating)
+───────────────────────────────────────────────────────────── */
+.capms-mcp-toast {
+    position: fixed;
+    top: 48px;
+    right: 32px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    animation: capmsToastFade 0.25s ease-out;
+
+    svg {
+        color: #10b981;
+        flex-shrink: 0;
+    }
+}
+
+@keyframes capmsToastFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Header & Sticky Navigation Bar (Tabs + Light Agent Access Switch)
+───────────────────────────────────────────────────────────── */
+.capms-mcp-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: -10px;
+
+    .capms-mcp-header-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* ── Sticky Top Bar: Tabs + Agent Access Switch ── */
+.capms-mcp-sticky-bar {
+    position: sticky;
+    top: var(--capms-adminbar-h, 32px);
+    z-index: 95;
+    height: 64px !important;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--capms-bg-primary);
+    padding: 0 28px;
+    margin-left: -28px;
+    margin-right: -28px;
+    width: calc(100% + 56px);
+    border-bottom: 1px solid var(--capms-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+    .capms-settings-tabs {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    @media screen and (max-width: 960px) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px;
+        margin-left: -16px;
+        margin-right: -16px;
+    }
+
+    @media screen and (max-width: 782px) {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 12px;
+        padding-right: 12px;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        flex-wrap: wrap;
+    }
+}
+
+/* ── Clean Lightweight Agent Access Toggle (Light Version) ── */
+.capms-mcp-light-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    user-select: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    transition: all 0.25s ease;
+
+    &__label {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--capms-text-primary);
+        letter-spacing: -0.01em;
+        line-height: 1;
+        transition: color 0.2s ease;
+    }
+
+    .capms-switcher {
+        cursor: pointer;
+    }
+
+    &--pinged {
+        border-color: var(--capms-primary);
+        background: color-mix(in srgb, var(--capms-primary) 14%, var(--capms-bg-primary));
+        box-shadow: 0 0 0 4px rgba(var(--capms-primary-rgb), 0.22);
+        animation: capmsTogglePing 0.9s ease-out 4;
+
+        .capms-mcp-light-toggle__label {
+            color: var(--capms-primary);
+        }
+    }
+}
+
+@keyframes capmsTogglePing {
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(var(--capms-primary-rgb), 0.55); }
+    50%  { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(var(--capms-primary-rgb), 0.15); }
+    100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(var(--capms-primary-rgb), 0); }
+}
+
+/* ── Pill Tabs ── */
+.capms-settings-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    background: transparent !important;
+}
+
+.capms-settings-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: var(--capms-bg-primary);
+    border: 1px solid var(--capms-border);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--capms-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: var(--capms-primary);
+        color: var(--capms-primary);
+    }
+
+    &.active {
+        border-color: var(--capms-primary);
+        color: var(--capms-primary);
+        background: color-mix(in srgb, var(--capms-primary) 8%, var(--capms-bg-primary));
+    }
+}
+
+.capms-settings-tab-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Status Banners
+───────────────────────────────────────────────────────────── */
+.capms-ai-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    strong {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        font-weight: 500;
+    }
+
+    &--ok {
+        background: var(--capms-success-bg, #dcfce7);
+        color: var(--capms-success-text, #166534);
+        border: 1px solid var(--capms-success-border, #bbf7d0);
+        svg { color: var(--capms-success-text, #166534); }
+    }
+
+    &--warn {
+        background: var(--capms-warning-bg, #fef9c3);
+        color: var(--capms-warning-text, #854d0e);
+        border: 1px solid var(--capms-warning-border, #fef08a);
+        svg { color: var(--capms-warning-text, #854d0e); }
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Step Section Cards
+───────────────────────────────────────────────────────────── */
+.capms-mcp-step {
+    .capms-settings-section-header {
+        align-items: center;
+        gap: 16px;
+    }
+
+    .capms-mcp-step-num {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 50%;
+        background: var(--capms-primary);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .capms-mcp-step-heading {
+        flex: 1;
+    }
+
+    &--disabled {
+        opacity: 0.55;
+        cursor: pointer !important;
+        position: relative;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.7;
+        }
+
+        * {
+            cursor: pointer !important;
+        }
+    }
+}
+
+.capms-mcp-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--capms-success-bg, #dcfce7);
+    color: var(--capms-success-text, #166534);
+    border: 1px solid var(--capms-success-border, #bbf7d0);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: auto;
+
+    svg {
+        color: var(--capms-success-text, #166534);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Step Body & Client Selector
+───────────────────────────────────────────────────────────── */
+.capms-mcp-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.capms-mcp-client-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.capms-mcp-client-btn {
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--capms-border);
+    background: var(--capms-bg-primary);
+    color: var(--capms-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: var(--capms-primary);
+        color: var(--capms-primary);
+    }
+
+    &.active {
+        background: color-mix(in srgb, var(--capms-primary) 10%, var(--capms-bg-primary));
+        border-color: var(--capms-primary);
+        color: var(--capms-primary);
+        font-weight: 600;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Automatic Flow Layout
+───────────────────────────────────────────────────────────── */
+.capms-mcp-auto-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    align-items: start;
+
+    @media (max-width: $bp_tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.capms-mcp-auto-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.capms-mcp-target-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+}
+
+.capms-mcp-target-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--capms-text-secondary);
+    line-height: 1.6;
+}
+
+.capms-mcp-consent-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--capms-bg-secondary);
+    border: 1px solid var(--capms-border);
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--capms-text-secondary);
+    line-height: 1.5;
+    cursor: pointer;
+
+    input {
+        margin-top: 2px;
+        cursor: pointer;
+    }
+}
+
+.capms-mcp-action-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+/* ── Buttons ── */
+.capms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--primary {
+        background: var(--capms-primary);
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background: var(--capms-primary-hover);
+        }
+    }
+
+    &--block {
+        width: 100%;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.capms-mcp-link-btn {
+    background: none;
+    border: none;
+    color: var(--capms-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    white-space: nowrap;
+    line-height: 1.2;
+
+    &:hover {
+        color: var(--capms-primary-hover);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Code Block (Prompt View)
+───────────────────────────────────────────────────────────── */
+.capms-mcp-code-block {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    &--compact {
+        margin-top: 8px;
+        max-height: 220px;
+    }
+}
+
+.capms-mcp-code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.capms-mcp-code-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+
+.capms-mcp-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #334155;
+        color: #ffffff;
+    }
+}
+
+.capms-mcp-code-view {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 360px;
+
+    code {
+        font-family: inherit;
+        background: transparent;
+        padding: 0;
+        color: inherit;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Manual Flow (3 Columns)
+───────────────────────────────────────────────────────────── */
+.capms-mcp-manual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: 20px;
+    align-items: start;
+
+    @media (max-width: $bp_tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.capms-mcp-manual-card {
+    background: var(--capms-bg-secondary);
+    border: 1px solid var(--capms-border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.capms-mcp-manual-badge {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--capms-primary);
+}
+
+.capms-mcp-manual-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+}
+
+.capms-mcp-manual-subtext {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--capms-text-secondary);
+    line-height: 1.5;
+}
+
+.capms-mcp-path-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.capms-mcp-path-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--capms-text-secondary);
+}
+
+.capms-mcp-path-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--capms-bg-primary);
+    border: 1px solid var(--capms-border);
+    border-radius: 4px;
+    padding: 6px 10px;
+
+    code {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: monospace;
+        font-size: 11.5px;
+        color: var(--capms-text-primary);
+    }
+
+    button {
+        background: var(--capms-bg-secondary);
+        border: 1px solid var(--capms-border);
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--capms-text-primary);
+        cursor: pointer;
+        flex-shrink: 0;
+
+        &:hover {
+            background: var(--capms-bg-hover);
+        }
+    }
+}
+
+.capms-mcp-pwd-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.capms-mcp-pwd-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--capms-text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Step 2: Test Verification Grid
+───────────────────────────────────────────────────────────── */
+.capms-mcp-test-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 28px !important;
+    align-items: start !important;
+    width: 100% !important;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.capms-mcp-test-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.capms-mcp-test-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+}
+
+.capms-mcp-test-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--capms-text-secondary);
+    line-height: 1.5;
+}
+
+.capms-mcp-textarea {
+    width: 100%;
+    border: 1px solid var(--capms-border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--capms-text-primary);
+    background: var(--capms-bg-primary);
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 110px;
+
+    &:focus {
+        outline: none;
+        border-color: var(--capms-primary);
+        box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.12);
+    }
+}
+
+.capms-mcp-test-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Abilities & Permissions
+───────────────────────────────────────────────────────────── */
+.capms-mcp-ability-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.capms-mcp-ability-key {
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--capms-text-muted, #94a3b8);
+    background: var(--capms-bg-secondary);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--capms-border);
+}
+
+.capms-mcp-badge {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &--read {
+        background: var(--capms-info-bg, #e0f2fe);
+        color: var(--capms-primary);
+    }
+
+    &--write {
+        background: var(--capms-warning-bg, #fef9c3);
+        color: var(--capms-warning-text, #854d0e);
+    }
+
+    &--destructive {
+        background: var(--capms-error-bg, #fee2e2);
+        color: var(--capms-error-text, #b91c1c);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Guide & Documentation
+───────────────────────────────────────────────────────────── */
+.capms-mcp-guide-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--capms-text-secondary);
+
+    p { margin: 0; }
+}
+
+.capms-mcp-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+
+    @media (max-width: $bp_tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.capms-mcp-guide-step {
+    background: var(--capms-bg-secondary);
+    border: 1px solid var(--capms-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--capms-text-secondary);
+        line-height: 1.55;
+    }
+}
+
+.capms-mcp-guide-step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h4 {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--capms-text-primary);
+    }
+}
+
+.capms-mcp-guide-step-badge {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background: var(--capms-primary);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(34, 113, 177, 0.25);
+    flex-shrink: 0;
+}
+
+.capms-mcp-prompts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @media (max-width: $bp_tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.capms-mcp-prompt-item {
+    background: var(--capms-bg-secondary);
+    border: 1px solid var(--capms-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--capms-primary) 35%, var(--capms-border));
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+}
+
+.capms-mcp-prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.capms-mcp-prompt-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--capms-primary);
+    letter-spacing: 0.05em;
+}
+
+.capms-mcp-prompt-copy-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background: var(--capms-bg-primary) !important;
+    border: 1px solid var(--capms-border) !important;
+    color: var(--capms-text-primary) !important;
+    border-radius: 6px !important;
+    padding: 0 12px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    line-height: 26px !important;
+    flex-shrink: 0 !important;
+    align-self: center !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+
+    svg {
+        flex-shrink: 0;
+        color: var(--capms-text-secondary);
+        transition: color 0.2s ease;
+    }
+
+    &:hover {
+        background: var(--capms-bg-hover, #f1f5f9) !important;
+        border-color: var(--capms-primary) !important;
+        color: var(--capms-primary) !important;
+
+        svg {
+            color: var(--capms-primary);
+        }
+    }
+}
+
+.capms-mcp-prompt-text {
+    margin: 0;
+    font-size: 13px;
+    color: var(--capms-text-primary);
+    font-style: italic;
+    line-height: 1.5;
+}

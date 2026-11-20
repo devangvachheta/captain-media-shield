@@ -179,12 +179,22 @@ if ( ! class_exists( 'Capms_Settings' ) ) {
 
 				switch ( $key ) {
 					case 'image_quality':
-						$clean[ $key ] = max( 1, min( 100, absint( $value ) ) );
+						if ( ! is_numeric( $value ) ) {
+							$clean[ $key ] = isset( $current[ $key ] ) ? (int) $current[ $key ] : $defaults[ $key ];
+						} else {
+							$int_val       = (int) $value;
+							$clean[ $key ] = ( $int_val < 1 || $int_val > 100 ) ? ( isset( $current[ $key ] ) ? (int) $current[ $key ] : $defaults[ $key ] ) : $int_val;
+						}
 						break;
 
 					case 'max_width':
 					case 'max_height':
-						$clean[ $key ] = max( 320, min( 10000, absint( $value ) ) );
+						if ( ! is_numeric( $value ) ) {
+							$clean[ $key ] = isset( $current[ $key ] ) ? (int) $current[ $key ] : $defaults[ $key ];
+						} else {
+							$int_val       = (int) $value;
+							$clean[ $key ] = ( $int_val < 320 || $int_val > 10000 ) ? ( isset( $current[ $key ] ) ? (int) $current[ $key ] : $defaults[ $key ] ) : $int_val;
+						}
 						break;
 
 					case 'delivery_method':
@@ -246,7 +256,7 @@ if ( ! class_exists( 'Capms_Settings' ) ) {
 			foreach ( (array) $lines as $line ) {
 				$line = trim( sanitize_text_field( $line ) );
 				$line = str_replace( '\\', '/', $line );
-				$line = preg_replace( '#[^A-Za-z0-9_\-\./\*\?\s]#', '', $line );
+				$line = preg_replace( '#[^\p{L}\p{N}_\-\./\*\?\s]#u', '', $line );
 				$line = ltrim( (string) $line, '/' );
 
 				if ( '' === $line || false !== strpos( $line, '..' ) ) {

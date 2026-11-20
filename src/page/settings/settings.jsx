@@ -91,7 +91,7 @@ const Settings = () => {
                         hint={
                             <div className="capms-uninstall-hint">
                                 <span>
-                                    { __( 'Permanently deletes all plugin database tables (capms_media), stored settings, post meta, and scheduled cron jobs when uninstalled. ', 'captain-media-shield' ) }
+                                    { __( 'Permanently deletes all plugin database tables (capms_media), stored settings, post meta, scheduled cron jobs, and original safety backups in wp-content/uploads/captain-ms-backups/ when uninstalled. Live media library files are always kept safe. ', 'captain-media-shield' ) }
                                     <strong className="capms-settings-warning-text">{ __( 'This action cannot be undone.', 'captain-media-shield' ) }</strong>
                                 </span>
                                 { draft.clear_on_uninstall && (
@@ -99,7 +99,7 @@ const Settings = () => {
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
                                             <path fillRule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
                                         </svg>
-                                        { __( 'All plugin data will be deleted on uninstall!', 'captain-media-shield' ) }
+                                        { __( 'All plugin tables and backup archives will be permanently removed on uninstall!', 'captain-media-shield' ) }
                                     </div>
                                 ) }
                             </div>

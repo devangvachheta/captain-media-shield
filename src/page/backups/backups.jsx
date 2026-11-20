@@ -4,7 +4,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import useSettings from '../../hooks/useSettings.js';
 import { ajax } from '../../services/api.js';
 import { setStats } from '../../redux/slice.jsx';
-import { PageHeader, Section, ToggleRow, SelectRow, Row, Notice, ConfirmModal, StatCard, Skeleton } from '../../components/ui.jsx';
+import { PageHeader, Section, ToggleRow, SelectRow, Row, Notice, ConfirmModal, StatCard, Skeleton, SaveActions } from '../../components/ui.jsx';
 import { IconBackup, IconClock, IconTrash, IconRestore, IconDatabase, IconRefresh } from '../../components/icons.jsx';
 
 const KEYS = [ 'backup_enabled', 'delete_originals', 'backup_retention' ];
@@ -30,10 +30,11 @@ const formatWhen = ( ts, now ) => {
     return diff >= 0 ? sprintf( /* translators: %s: a time span such as "5 min" or "2 days". */ __( 'in %s', 'captain-media-shield' ), text ) : sprintf( /* translators: %s: a time span such as "5 min" or "2 days". */ __( '%s ago', 'captain-media-shield' ), text );
 };
 
-const Backups = () => {
+const Backups = ( { embedded = false, settings = null } ) => {
     const dispatch = useDispatch();
     const stats    = useSelector( state => state.stats );
-    const { draft, saved, set, save, reset, discard, dirty, saving, message, tone } = useSettings( KEYS );
+    const fallbackSettings = useSettings( KEYS );
+    const { draft, saved, set, save, reset, discard, dirty, saving, message, tone } = settings || fallbackSettings;
 
     const [ confirmPurge, setConfirmPurge ] = useState( false );
     const [ busy, setBusy ]                 = useState( false );
@@ -78,6 +79,9 @@ const Backups = () => {
     };
 
     if ( ! draft ) {
+        if ( embedded ) {
+            return <Skeleton height={ 220 } />;
+        }
         return (
             <div className="capms-settings-wrapper">
                 <PageHeader title={ __( 'Original Backup & Retention Policy', 'captain-media-shield' ) } />
@@ -89,34 +93,23 @@ const Backups = () => {
     const disk = stats?.backup_disk;
     const now  = stats?.now || Math.floor( Date.now() / 1000 );
 
-    return (
-        <div className="capms-settings-wrapper">
-            <PageHeader
-                title={ __( 'Original Backup & Retention Policy', 'captain-media-shield' ) }
-                subtitle={ sprintf( /* translators: %s: backup folder path. */ __( 'Untouched originals are kept in %s so any file can be restored. Decide how long they stay.', 'captain-media-shield' ), capms_data?.backup_dir || 'wp-content/uploads/captain-ms-backups/' ) }
-                saveProps={ { dirty, saving, onSave: save, onReset: reset, onDiscard: discard, message, messageTone: tone } }
-            />
-
+    const content = (
+        <>
+            <div className="capms-settings-sections">
             <div className="capms-stat-grid capms-stat-grid--3">
                 <StatCard icon={ <IconDatabase /> } label={ __( 'Backup storage used', 'captain-media-shield' ) } value={ disk ? disk.human : '…' } sub={ disk ? sprintf( /* translators: %d: number of backed-up original files. */ __( '%d original file(s)', 'captain-media-shield' ), disk.files ) : '' } />
                 <StatCard icon={ <IconClock /> } tone="purple" label={ __( 'Next scheduled cleanup', 'captain-media-shield' ) } value={ saved?.backup_retention === 'never' ? __( 'Disabled', 'captain-media-shield' ) : formatWhen( stats?.cleanup_next, now ) } sub={ __( 'WP-Cron · runs hourly', 'captain-media-shield' ) } />
                 <StatCard icon={ <IconTrash /> } tone="orange" label={ __( 'Last cleanup', 'captain-media-shield' ) } value={ stats?.cleanup_last?.time ? formatWhen( stats.cleanup_last.time, now ) : __( 'Not yet', 'captain-media-shield' ) } sub={ stats?.cleanup_last?.time ? sprintf( /* translators: %d: number of backups that were removed. */ __( '%d backup(s) removed', 'captain-media-shield' ), stats.cleanup_last.removed || 0 ) : '' } />
             </div>
 
-            <div className="capms-settings-sections">
-                <Section
-                    icon={ <IconBackup /> }
-                    title={ __( 'Original Backups', 'captain-media-shield' ) }
-                    description={ __( 'The backup folder is protected from direct web access on Apache/LiteSpeed (.htaccess) and IIS (web.config). On Nginx, add a deny rule or rely on the randomized folder name.', 'captain-media-shield' ) }
-                >
+            <Section>
+                <ToggleRow
+                    label={ sprintf( /* translators: %s: backup folder path. */ __( 'Save Original Backup in %s', 'captain-media-shield' ), capms_data?.backup_dir || 'wp-content/uploads/captain-ms-backups/' ) }
+                    hint={ __( 'Required for "Restore Original". Without a backup, optimization cannot be undone.', 'captain-media-shield' ) }
+                    checked={ !! draft.backup_enabled }
+                    onChange={ ( v ) => set( 'backup_enabled', v ) }
+                />
                     <ToggleRow
-                        label={ sprintf( /* translators: %s: backup folder path. */ __( 'Save Original Backup in %s', 'captain-media-shield' ), capms_data?.backup_dir || 'wp-content/uploads/captain-ms-backups/' ) }
-                        hint={ __( 'Required for "Restore Original". Without a backup, optimization cannot be undone.', 'captain-media-shield' ) }
-                        checked={ !! draft.backup_enabled }
-                        onChange={ ( v ) => set( 'backup_enabled', v ) }
-                    />
-                    <ToggleRow
-                        last
                         danger
                         label={ __( 'Immediate Auto-Delete Originals after WebP/AVIF/WebM conversion', 'captain-media-shield' ) }
                         hint={ __( 'Maximum storage saving: the backed-up original is deleted as soon as conversion succeeds, ignoring the schedule below. Restore will not be possible for those files.', 'captain-media-shield' ) }
@@ -124,13 +117,6 @@ const Backups = () => {
                         onChange={ ( v ) => set( 'delete_originals', v ) }
                         disabled={ ! draft.backup_enabled }
                     />
-                </Section>
-
-                <Section
-                    icon={ <IconClock /> }
-                    title={ __( 'Scheduled Backup Auto-Cleanup', 'captain-media-shield' ) }
-                    description={ __( 'A WP-Cron job checks every hour and deletes backups older than the selected period.', 'captain-media-shield' ) }
-                >
                     <SelectRow
                         label={ __( 'Delete backups', 'captain-media-shield' ) }
                         hint={ draft.backup_retention === 'immediate'
@@ -141,18 +127,12 @@ const Backups = () => {
                         options={ RETENTION_OPTIONS }
                         disabled={ ! draft.backup_enabled }
                     />
-                    <Row last label={ __( 'Run cleanup now', 'captain-media-shield' ) } hint={ __( 'Apply the saved retention period immediately instead of waiting for the next cron run.', 'captain-media-shield' ) }>
+                    <Row label={ __( 'Run cleanup now', 'captain-media-shield' ) } hint={ __( 'Apply the saved retention period immediately instead of waiting for the next cron run.', 'captain-media-shield' ) }>
                         <button type="button" className="capms-btn capms-btn--ghost" onClick={ runCleanup } disabled={ busy || saved?.backup_retention === 'never' }>
                             <IconRefresh />
                             { __( 'Run Cleanup', 'captain-media-shield' ) }
                         </button>
                     </Row>
-                </Section>
-
-                <Section
-                    icon={ <IconTrash /> }
-                    title={ __( 'Manual Controls', 'captain-media-shield' ) }
-                >
                     <Row label={ __( 'Purge All Backups Now', 'captain-media-shield' ) } hint={ __( 'Permanently deletes every original in the backup folder and frees that space. Optimized files and WebP/AVIF/WebM copies are not affected.', 'captain-media-shield' ) }>
                         <button type="button" className="capms-btn capms-btn--danger" onClick={ () => setConfirmPurge( true ) } disabled={ busy || ( disk && disk.files === 0 ) }>
                             <IconTrash />
@@ -187,6 +167,21 @@ const Backups = () => {
                     <strong className="capms-settings-warning-text">{ __( 'This action cannot be undone.', 'captain-media-shield' ) }</strong>
                 </ConfirmModal>
             ) }
+        </>
+    );
+
+    if ( embedded ) {
+        return content;
+    }
+
+    return (
+        <div className="capms-settings-wrapper">
+            <PageHeader
+                title={ __( 'Original Backup & Retention Policy', 'captain-media-shield' ) }
+                subtitle={ sprintf( /* translators: %s: backup directory path. */ __( 'Untouched originals are kept in %s so any file can be restored. Decide how long they stay.', 'captain-media-shield' ), capms_data?.backup_dir || 'wp-content/uploads/captain-ms-backups/' ) }
+                saveProps={ { dirty, saving, onSave: save, onReset: reset, onDiscard: discard, message, messageTone: tone } }
+            />
+            { content }
         </div>
     );
 };

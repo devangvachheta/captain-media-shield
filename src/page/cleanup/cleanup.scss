@@ -33,10 +33,34 @@
 .capms-snippet-box--edit { font-size: 13px; }
 
 .capms-cl-safety-tab {
+    .capms-cl-safety-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .capms-stat-grid {
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .capms-table-responsive {
+            margin: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--capms-border);
+        }
+    }
+
     .capms-cl-empty {
         text-align: center;
         padding: 40px 20px;
         color: var(--capms-text-muted);
+        background: var(--capms-bg-card);
+        border: 1px dashed var(--capms-border);
+        border-radius: 10px;
         svg {
             width: 44px;
             height: 44px;

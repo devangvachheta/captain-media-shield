@@ -74,15 +74,25 @@ const Bulk = () => {
         return library.image.total + library.video.total;
     }, [ library, scope ] );
 
-    // Detect when all media in the chosen scope is already optimized
+    const optimizedForScope = useMemo( () => {
+        if ( ! library ) return 0;
+        if ( scope === 'image' ) return library.image.optimized;
+        if ( scope === 'video' ) return library.video.optimized;
+        return library.image.optimized + library.video.optimized;
+    }, [ library, scope ] );
+
+    // Detect when all media in the chosen scope is genuinely already optimized
     const isAllOptimized = ! active && run.status !== 'error' && run.status !== 'stopped' && (
-        ( remainingForScope === 0 && totalForScope > 0 && run.processed === 0 ) ||
-        ( run.status === 'done' && run.total === 0 && run.processed === 0 && ! run.errorMessage )
+        ( remainingForScope === 0 && totalForScope > 0 && optimizedForScope >= totalForScope && run.processed === 0 ) ||
+        ( run.status === 'done' && run.total === 0 && run.processed === 0 && optimizedForScope >= totalForScope && ! run.errorMessage )
     );
 
     const pct = isAllOptimized
         ? 100
-        : ( run.total ? Math.round( ( run.processed / run.total ) * 100 ) : ( run.status === 'done' ? 100 : 0 ) );
+        : ( run.total
+            ? Math.round( ( run.processed / run.total ) * 100 )
+            : ( totalForScope > 0 ? Math.round( ( optimizedForScope / totalForScope ) * 100 ) : 0 )
+        );
 
     let statusLabel = {
         idle:    __( 'Ready', 'captain-media-shield' ),
@@ -271,7 +281,7 @@ const Bulk = () => {
                                     </div>
 
                                     <div className="capms-live-filename" title={ run.currentTitle }>
-                                        { run.currentTitle || sprintf( __( 'Processing Attachment #%d…', 'captain-media-shield' ), run.current ) }
+                                        { run.currentTitle || sprintf( /* translators: %d: attachment ID number. */ __( 'Processing Attachment #%d…', 'captain-media-shield' ), run.current ) }
                                     </div>
 
                                     <div className={ `capms-live-ai-msg ${ fadeAnim ? 'is-visible' : 'is-fading' }` }>
@@ -331,11 +341,11 @@ const Bulk = () => {
                                     </button>
 
                                     <a
-                                        href="#/"
+                                        href="#/storage"
                                         className="capms-btn capms-btn--ghost"
                                     >
                                         <IconDatabase />
-                                        { __( 'View Dashboard Stats', 'captain-media-shield' ) }
+                                        { __( 'View Storage Report', 'captain-media-shield' ) }
                                     </a>
 
                                     <button
@@ -373,11 +383,11 @@ const Bulk = () => {
                                     ) }
 
                                     <a
-                                        href="#/"
+                                        href="#/storage"
                                         className="capms-btn capms-btn--ghost"
                                     >
                                         <IconDatabase />
-                                        { __( 'View Dashboard Stats', 'captain-media-shield' ) }
+                                        { __( 'View Storage Report', 'captain-media-shield' ) }
                                     </a>
 
                                     <button

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, forwardRef, useImperativeHandle } from 'react';
 import { __ } from '@wordpress/i18n';
 import { ajax } from '../../services/api.js';
 import { PageHeader, Section, StatusPill, Notice, Skeleton } from '../../components/ui.jsx';
@@ -14,7 +14,7 @@ const Line = ( { label, children, hint } ) => (
     </li>
 );
 
-const Health = () => {
+const Health = forwardRef( ( { embedded = false }, ref ) => {
     const [ env, setEnv ]         = useState( null );
     const [ loading, setLoading ] = useState( false );
     const [ error, setError ]     = useState( '' );
@@ -36,23 +36,23 @@ const Health = () => {
         }
     };
 
+    useImperativeHandle( ref, () => ( {
+        refresh: () => load( true ),
+    } ), [] );
+
     useEffect( () => {
         load();
     }, [] );
 
-    return (
-        <div className="capms-settings-wrapper">
-            <PageHeader
-                title={ __( 'Server Environment Status', 'captain-media-shield' ) }
-                subtitle={ __( 'Everything Captain Media Shield needs, checked live on this server.', 'captain-media-shield' ) }
-                actions={
-                    <button type="button" className="capms-btn capms-btn--ghost" onClick={ () => load( true ) } disabled={ loading }>
-                        <IconRefresh />
-                        { loading ? __( 'Checking…', 'captain-media-shield' ) : __( 'Re-run Checks', 'captain-media-shield' ) }
-                    </button>
-                }
-            />
+    const refreshBtn = (
+        <button type="button" className="capms-btn capms-btn--ghost" onClick={ () => load( true ) } disabled={ loading }>
+            <IconRefresh />
+            { loading ? __( 'Checking…', 'captain-media-shield' ) : __( 'Re-run Checks', 'captain-media-shield' ) }
+        </button>
+    );
 
+    const content = (
+        <>
             { error && <Notice tone="error">{ error }</Notice> }
 
             { ! env ? <Skeleton height={ 320 } /> : (
@@ -107,8 +107,23 @@ const Health = () => {
                     </Section>
                 </div>
             ) }
+        </>
+    );
+
+    if ( embedded ) {
+        return content;
+    }
+
+    return (
+        <div className="capms-settings-wrapper">
+            <PageHeader
+                title={ __( 'Server Environment Status', 'captain-media-shield' ) }
+                subtitle={ __( 'Everything Captain Media Shield needs, checked live on this server.', 'captain-media-shield' ) }
+                actions={ refreshBtn }
+            />
+            { content }
         </div>
     );
-};
+} );
 
 export default Health;

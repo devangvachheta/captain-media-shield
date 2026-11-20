@@ -66,7 +66,7 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 			add_action( 'capms_settings_updated', array( __CLASS__, 'sync_htaccess' ), 10, 0 );
 
 			if ( ! is_admin() ) {
-				add_action( 'wp_head', array( $this, 'capms_frontend_css' ), 100 );
+				add_action( 'wp_enqueue_scripts', array( $this, 'capms_frontend_css' ), 100 );
 			}
 
 			if ( ! is_admin() && 'picture' === Capms_Settings::get( 'delivery_method' ) ) {
@@ -106,7 +106,10 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 		 * @return void
 		 */
 		public function capms_frontend_css() {
-			echo "<style id=\"capms-frontend-css\">\n.capms-gif { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }\n.capms-picture { display: inline-block; max-width: 100%; }\n.capms-picture img { max-width: 100%; height: auto; }\n</style>\n";
+			$css = ".capms-gif { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }\n.capms-picture { display: inline-block; max-width: 100%; }\n.capms-picture.alignleft { float: left; margin: 0.5em 1.5em 1em 0; }\n.capms-picture.alignright { float: right; margin: 0.5em 0 1em 1.5em; }\n.capms-picture.aligncenter { display: block; margin-left: auto; margin-right: auto; clear: both; }\n.capms-picture img { max-width: 100%; height: auto; }";
+			wp_register_style( 'capms-frontend', false, array(), defined( 'CAPMS_VERSION' ) ? CAPMS_VERSION : '1.0.4' );
+			wp_enqueue_style( 'capms-frontend' );
+			wp_add_inline_style( 'capms-frontend', $css );
 		}
 
 		/**
@@ -178,6 +181,9 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 					'</IfModule>',
 					'<IfModule mod_headers.c>',
 					'Header append Vary Accept env=REDIRECT_capms_nextgen',
+					'<FilesMatch "\.(jpe?g|png|webp|avif)$">',
+					'Header append Vary Accept',
+					'</FilesMatch>',
 					'</IfModule>',
 					'<IfModule mod_mime.c>',
 					'AddType image/webp .webp',
@@ -255,7 +261,10 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 		 * @return WP_REST_Response
 		 */
 		public function capms_filter_rest_post( $response, $post, $request ) {
-			unset( $post, $request );
+			unset( $post );
+			if ( $request instanceof WP_REST_Request && 'edit' === $request->get_param( 'context' ) ) {
+				return $response;
+			}
 			if ( ! is_wp_error( $response ) && is_object( $response ) && method_exists( $response, 'get_data' ) && method_exists( $response, 'set_data' ) ) {
 				$data = $response->get_data();
 				if ( isset( $data['content']['rendered'] ) && is_string( $data['content']['rendered'] ) ) {
@@ -314,7 +323,20 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 				return $img;
 			}
 
-			return '<picture class="capms-picture">' . $sources . $img . '</picture>';
+			// Extract any alignment or float classes from the img to apply to the picture wrapper.
+			$img_class       = $this->get_attr( $img, 'class' );
+			$picture_classes = array( 'capms-picture' );
+			if ( $img_class ) {
+				$classes = preg_split( '/\s+/', trim( $img_class ) );
+				foreach ( array( 'alignleft', 'alignright', 'aligncenter', 'alignnone' ) as $align_class ) {
+					if ( in_array( $align_class, $classes, true ) ) {
+						$picture_classes[] = $align_class;
+					}
+				}
+			}
+			$picture_class_attr = esc_attr( implode( ' ', array_unique( $picture_classes ) ) );
+
+			return '<picture class="' . $picture_class_attr . '">' . $sources . $img . '</picture>';
 		}
 
 		/**
@@ -518,7 +540,7 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 			$webp = (bool) Capms_Settings::get( 'webp_enabled' );
 
 			if ( ! $avif && ! $webp ) {
-				return '# Turn on WebP and / or AVIF in Images & Formats to get Nginx rules.';
+				return '# Turn on WebP and / or AVIF in Image Settings to get Nginx rules.';
 			}
 
 			$uploads = wp_get_upload_dir();
@@ -556,7 +578,7 @@ if ( ! class_exists( 'Capms_Delivery' ) ) {
 			$lines[] = '}';
 			$lines[] = '';
 			$lines[] = '# 4) Block direct web access to original backups on Nginx:';
-			$lines[] = 'location ^~ ' . $path . '/captain-ms-backups {';
+			$lines[] = 'location ^~ ' . $path . '/' . CAPMS_BACKUP_DIR_NAME . ' {';
 			$lines[] = '    deny all;';
 			$lines[] = '    return 403;';
 			$lines[] = '}';

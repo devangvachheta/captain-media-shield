@@ -425,9 +425,11 @@
     .capms-bulk-actions-done {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 10px;
         flex-wrap: wrap;
         margin-top: 4px;
+        width: 100%;
     }
 
     .capms-btn--success-done {

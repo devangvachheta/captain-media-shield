@@ -1,8 +1,60 @@
 import React, { useEffect } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import routes from './router/routes.js';
 import Navigation from './page/navigation/navigation.jsx';
+
+/**
+ * ScrollToTop component:
+ * Whenever the route or menu item changes, immediately reset scroll
+ * position of the window, document, WordPress admin content container,
+ * and the app main content container to (0, 0).
+ */
+const ScrollToTop = () => {
+    const { pathname, search, hash } = useLocation();
+
+    useEffect( () => {
+        window.scrollTo( { top: 0, left: 0, behavior: 'instant' } );
+        if ( document.documentElement ) {
+            document.documentElement.scrollTop = 0;
+        }
+        if ( document.body ) {
+            document.body.scrollTop = 0;
+        }
+
+        const mainContent = document.querySelector( '.capms-app-main-content' );
+        if ( mainContent ) {
+            mainContent.scrollTop = 0;
+        }
+
+        const wpbody = document.getElementById( 'wpbody-content' );
+        if ( wpbody ) {
+            wpbody.scrollTop = 0;
+        }
+
+        const appWrapper = document.getElementById( 'captain-media-shield-app' );
+        if ( appWrapper ) {
+            appWrapper.scrollTop = 0;
+        }
+    }, [ pathname, search, hash ] );
+
+    useEffect( () => {
+        const handleHashChange = () => {
+            window.scrollTo( { top: 0, left: 0, behavior: 'instant' } );
+            if ( document.documentElement ) document.documentElement.scrollTop = 0;
+            if ( document.body ) document.body.scrollTop = 0;
+            const mainContent = document.querySelector( '.capms-app-main-content' );
+            if ( mainContent ) mainContent.scrollTop = 0;
+            const wpbody = document.getElementById( 'wpbody-content' );
+            if ( wpbody ) wpbody.scrollTop = 0;
+        };
+
+        window.addEventListener( 'hashchange', handleHashChange );
+        return () => window.removeEventListener( 'hashchange', handleHashChange );
+    }, [] );
+
+    return null;
+};
 
 const AppContent = () => {
     const theme            = useSelector( state => state.theme );
@@ -47,6 +99,7 @@ const AppContent = () => {
 
 const Captain_app = () => (
     <HashRouter>
+        <ScrollToTop />
         <AppContent />
     </HashRouter>
 );

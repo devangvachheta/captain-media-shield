@@ -32,8 +32,8 @@ export const Overview = () => (
                 rows={ [
                     [ __( 'Dashboard', T ), __( 'Savings summary, recent activity and a short server report.', T ) ],
                     [ __( 'Bulk Optimizer', T ), __( 'Optimize the whole existing library in one run.', T ) ],
-                    [ __( 'Images & Formats', T ), __( 'Quality, resize, WebP, AVIF and delivery method.', T ) ],
-                    [ __( 'Video & Streaming', T ), __( 'Compression, WebM, fast start, resolution, audio and FFmpeg path.', T ) ],
+                    [ __( 'Image Settings', T ), __( 'Quality, resize, WebP, AVIF and delivery method.', T ) ],
+                    [ __( 'Video Settings', T ), __( 'Compression, WebM, fast start, resolution, audio and FFmpeg path.', T ) ],
                     [ __( 'Backup & Retention', T ), __( 'How long originals are kept, purge and restore.', T ) ],
                     [ __( 'Server Health', T ), __( 'Live checks of image engines, FFmpeg, memory and folders.', T ) ],
                     [ __( 'Documentation', T ), __( 'This guide.', T ) ],
@@ -45,7 +45,7 @@ export const Overview = () => (
         <DocSection title={ __( 'Quick start (5 minutes)', T ) }>
             <DocSteps steps={ [
                 { title: __( 'Open Server Health', T ), text: __( 'Make sure GD or Imagick supports WebP. If you want AVIF, check the AVIF line too. For videos, FFmpeg must show as found.', T ) },
-                { title: __( 'Set your image options', T ), text: __( 'Open Images & Formats. Keep the defaults (quality 80, resize to 1920 px) or adjust them, then press Save.', T ) },
+                { title: __( 'Set your image options', T ), text: __( 'Open Image Settings. Keep the defaults (quality 80, resize to 1920 px) or adjust them, then press Save.', T ) },
                 { title: __( 'Run the Bulk Optimizer', T ), text: __( 'Open Bulk Optimizer and start a run so existing media is processed. New uploads are optimized automatically from now on.', T ) },
                 { title: __( 'Check the result on your site', T ), text: __( 'Open a page, go to DevTools → Network → Img and confirm the images load as webp or avif.', T ) },
             ] } />
@@ -92,7 +92,7 @@ export const Dashboard = () => (
 export const Images = () => (
     <DocArticle
         badge={ __( 'Images', T ) }
-        title={ __( 'Images & Formats Settings', T ) }
+        title={ __( 'Image Settings', T ) }
         intro={ __( 'These settings control how every JPG and PNG is handled when it is uploaded and when it is bulk optimized. Press Save after changing anything.', T ) }
     >
         <DocTable
@@ -158,7 +158,7 @@ export const WebpAvif = () => (
 export const Videos = () => (
     <DocArticle
         badge={ __( 'Videos', T ) }
-        title={ __( 'Video & Streaming', T ) }
+        title={ __( 'Video Settings', T ) }
         intro={ __( 'Videos are processed with FFmpeg in the background through WP-Cron, so uploading stays fast and the editor is never blocked.', T ) }
     >
         <DocTable
@@ -227,7 +227,7 @@ export const Delivery = () => (
             ] } />
             <p className="capms-doc-text">{ __( 'The rules are written to wp-content/uploads/.htaccess in a block named “Captain Media Shield”, together with the right content types and a Vary: Accept header so CDNs cache each format separately. The block is added or removed automatically when you save settings and when the plugin is deactivated.', T ) }</p>
             <DocSteps steps={ [
-                { title: __( 'Select the method', T ), text: __( 'Images & Formats → WebP/AVIF Delivery Method → .htaccess, then Save.', T ) },
+                { title: __( 'Select the method', T ), text: __( 'Image Settings → WebP/AVIF Delivery Method → .htaccess, then Save.', T ) },
                 { title: __( 'Confirm the rules', T ), text: __( 'Open wp-content/uploads/.htaccess. The Captain Media Shield block should be there.', T ) },
                 { title: __( 'Verify in the browser', T ), text: __( 'DevTools → Network → Img. The image Type should show webp or avif.', T ) },
             ] } />

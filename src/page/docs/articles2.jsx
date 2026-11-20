@@ -153,7 +153,7 @@ export const HowItWorks = () => (
         <DocDivider />
 
         <DocSection title={ __( 'Video upload', T ) }>
-            <p className="capms-doc-text">{ __( 'A video is queued and processed later by WP-Cron: MP4 files are re-encoded in place with H.264 and fast start, then an optional WebM copy is created. See the Video & Streaming guide.', T ) }</p>
+            <p className="capms-doc-text">{ __( 'A video is queued and processed later by WP-Cron: MP4 files are re-encoded in place with H.264 and fast start, then an optional WebM copy is created. See the Video Settings guide.', T ) }</p>
         </DocSection>
 
         <DocDivider />

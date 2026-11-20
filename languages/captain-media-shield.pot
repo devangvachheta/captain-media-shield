@@ -2,24 +2,26 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Media Shield 1.0.3\n"
+"Project-Id-Version: Captain Media Shield 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-media-shield\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T10:28:43+00:00\n"
+"POT-Creation-Date: 2026-11-20T05:36:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-media-shield\n"
 
 #. Plugin Name of the plugin
 #: captain-media-shield.php
-#: includes/admin/class-capms-admin-bar.php:149
-#: includes/admin/class-capms-menu.php:76
-#: includes/admin/class-capms-menu.php:77
-#: build/index.js:5
+#: includes/admin/class-capms-abilities.php:138
+#: includes/admin/class-capms-admin-bar.php:152
+#: includes/admin/class-capms-deactivate-feedback.php:105
+#: includes/admin/class-capms-menu.php:74
+#: includes/admin/class-capms-menu.php:75
+#: build/index.js:7
 msgid "Captain Media Shield"
 msgstr ""
 
@@ -43,6 +45,110 @@ msgstr ""
 msgid "https://profiles.wordpress.org/devangvachheta/"
 msgstr ""
 
+#: includes/admin/class-capms-abilities.php:139
+msgid "AI tools for WordPress image optimization, Next-Gen WebP/AVIF delivery, video compression, and storage cleanup."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:211
+msgid "Diagnose Media Shield System"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:212
+msgid "Checks server image/video optimization engines (GD, Imagick, FFmpeg), Next-Gen WebP/AVIF support, memory limits, and plugin health."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:226
+msgid "Get Storage & Optimization Stats"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:227
+msgid "Returns real-time media library statistics: total images and videos, bytes saved, WebP/AVIF file counts, and safety backup disk usage."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:241
+#: build/index.js:6
+msgid "List Media Attachments"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:242
+msgid "Inspects media library attachments with their compression status, original file size, optimized WebP/AVIF sizes, and dimensions."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:250
+msgid "Maximum number of items to return, default 20."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:255
+msgid "Filter by status: \"all\", \"optimized\", \"unoptimized\", or \"failed\"."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:260
+msgid "Filter by media type: \"all\", \"image\", or \"video\"."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:275
+#: build/index.js:6
+msgid "Scan Cleanable Media"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:276
+msgid "Scans for unused/orphan media files, unattached uploads, duplicate MD5 images, and leftover thumbnails that can be safely cleaned."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:284
+msgid "Type of scan: \"all\", \"unused\", \"duplicates\", or \"thumbnails\"."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:299
+msgid "Optimize Media Attachments"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:300
+msgid "Compresses image or video attachments and generates WebP and AVIF formats."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:309
+msgid "Array of attachment IDs to optimize."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:324
+#: build/index.js:6
+msgid "Restore Original Media"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:325
+msgid "Restores an optimized media file back to its original uncompressed version from the safety backup."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:333
+msgid "Attachment ID to restore."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:348
+#: build/index.js:6
+msgid "Clean & Purge Media"
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:349
+msgid "Permanently removes scanned unused files, duplicate media, or leftover thumbnails to reclaim disk space. Cannot be undone without backup."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:358
+msgid "Attachment IDs to delete permanently."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:550
+msgid "No valid attachment IDs provided."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:588
+msgid "Invalid attachment ID."
+msgstr ""
+
+#: includes/admin/class-capms-abilities.php:631
+msgid "No valid, deletable attachment IDs provided."
+msgstr ""
+
 #: includes/admin/class-capms-admin-bar.php:103
 msgid "WebP Active"
 msgstr ""
@@ -59,139 +165,142 @@ msgstr ""
 msgid "All images on this page are delivered in Next Generation formats."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:107
+#. translators: %d: number of unoptimized original images.
+#: includes/admin/class-capms-admin-bar.php:108
 #, php-format
 msgid "%d original image(s) on this page can be optimized."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:108
+#: includes/admin/class-capms-admin-bar.php:109
 msgid "No uploaded media images found on this page."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:109
+#. translators: %d: number of images to optimize.
+#: includes/admin/class-capms-admin-bar.php:111
 #, php-format
 msgid "⚡ Optimize Page Images (%d)"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:110
+#: includes/admin/class-capms-admin-bar.php:112
 msgid "⏳ Optimizing Images..."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:111
+#: includes/admin/class-capms-admin-bar.php:113
 msgid "✅ Done! Refreshing..."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:112
-#: includes/admin/class-capms-admin-bar.php:223
+#: includes/admin/class-capms-admin-bar.php:114
+#: includes/admin/class-capms-admin-bar.php:226
 msgid "Highlight on Page"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:113
+#: includes/admin/class-capms-admin-bar.php:115
 msgid "Highlights Active"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:114
+#. translators: %d: number of images.
+#: includes/admin/class-capms-admin-bar.php:117
 #, php-format
 msgid "View Images (%d)"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:115
+#: includes/admin/class-capms-admin-bar.php:118
 msgid "Hide List"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:116
+#: includes/admin/class-capms-admin-bar.php:119
 msgid "Locate"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:117
+#: includes/admin/class-capms-admin-bar.php:120
 msgid "Images already up to date."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:118
-#: includes/admin/class-capms-media-library.php:774
+#: includes/admin/class-capms-admin-bar.php:121
+#: includes/admin/class-capms-media-library.php:928
 msgid "Optimization failed."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:119
+#: includes/admin/class-capms-admin-bar.php:122
 msgid "Request failed. Check server."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:120
+#: includes/admin/class-capms-admin-bar.php:123
 msgid "Next-Gen delivery is active via server rewrite (.htaccess / Nginx). Images are served in WebP/AVIF automatically."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:148
-#: includes/admin/class-capms-media-library.php:77
-#: includes/admin/class-capms-media-library.php:268
-#: includes/admin/class-capms-media-library.php:292
-#: includes/admin/class-capms-media-library.php:369
-#: includes/admin/class-capms-media-library.php:379
-#: includes/admin/class-capms-media-library.php:549
+#: includes/admin/class-capms-admin-bar.php:151
+#: includes/admin/class-capms-media-library.php:84
+#: includes/admin/class-capms-media-library.php:301
+#: includes/admin/class-capms-media-library.php:325
+#: includes/admin/class-capms-media-library.php:415
+#: includes/admin/class-capms-media-library.php:425
+#: includes/admin/class-capms-media-library.php:605
 msgid "Media Shield"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:153
+#: includes/admin/class-capms-admin-bar.php:156
 msgid "Captain Media Shield - Media Optimizer & Storage Saver"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:189
+#: includes/admin/class-capms-admin-bar.php:192
 msgid "Page Media Inspector"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:191
+#: includes/admin/class-capms-admin-bar.php:194
 msgid "Scanning..."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:197
+#: includes/admin/class-capms-admin-bar.php:200
 msgid "Total Images"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:201
+#: includes/admin/class-capms-admin-bar.php:204
 msgid "WebP / AVIF"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:205
+#: includes/admin/class-capms-admin-bar.php:208
 msgid "Original"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:212
+#: includes/admin/class-capms-admin-bar.php:215
 msgid "Detecting images on this page..."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:217
+#: includes/admin/class-capms-admin-bar.php:220
 msgid "View unoptimized images"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:219
+#: includes/admin/class-capms-admin-bar.php:222
 msgid "View Images"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:221
+#: includes/admin/class-capms-admin-bar.php:224
 msgid "Toggle borders on page"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:229
+#: includes/admin/class-capms-admin-bar.php:232
 msgid "Click any image to locate on page:"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:237
+#: includes/admin/class-capms-admin-bar.php:240
 msgid "Optimize Images on this Page"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:243
+#: includes/admin/class-capms-admin-bar.php:246
 msgid "Open Media Shield Dashboard"
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:262
+#: includes/admin/class-capms-admin-bar.php:265
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-capms-admin-bar.php:284
+#: includes/admin/class-capms-admin-bar.php:293
 msgid "No valid media attachments found to optimize."
 msgstr ""
 
 #. translators: %d: number of optimized images
-#: includes/admin/class-capms-admin-bar.php:320
+#: includes/admin/class-capms-admin-bar.php:329
 #, php-format
 msgid "Successfully processed %d image(s)!"
 msgstr ""
@@ -209,600 +318,796 @@ msgid "Invalid Permission."
 msgstr ""
 
 #: includes/admin/class-capms-dashboard-ajax.php:63
-#: includes/admin/class-capms-media-library.php:596
-#: includes/admin/class-capms-media-library.php:675
+#: includes/admin/class-capms-media-library.php:652
+#: includes/admin/class-capms-media-library.php:808
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:107
-#: includes/admin/class-capms-dashboard-ajax.php:488
+#: includes/admin/class-capms-dashboard-ajax.php:119
+#: includes/admin/class-capms-dashboard-ajax.php:502
 msgid "Invalid type."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:107
+#: includes/admin/class-capms-dashboard-ajax.php:119
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:144
+#: includes/admin/class-capms-dashboard-ajax.php:156
 msgid "Invalid settings payload."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:151
+#: includes/admin/class-capms-dashboard-ajax.php:163
 msgid "Your server does not look like Apache/LiteSpeed - .htaccess rewrites may be ignored. Consider the <picture> tag method."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:153
+#: includes/admin/class-capms-dashboard-ajax.php:165
 msgid "Could not write uploads/.htaccess - check file permissions."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:158
-#: build/index.js:1
+#: includes/admin/class-capms-dashboard-ajax.php:170
+#: build/index.js:4
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:308
+#: includes/admin/class-capms-dashboard-ajax.php:322
 msgid "Invalid attachment."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:435
+#: includes/admin/class-capms-dashboard-ajax.php:449
 msgid "Invalid scan."
 msgstr ""
 
 #. translators: 1: number of files, 2: size
-#: includes/admin/class-capms-dashboard-ajax.php:450
+#: includes/admin/class-capms-dashboard-ajax.php:464
 #, php-format
 msgid "Deleted %1$d file(s), freed %2$s."
 msgstr ""
 
 #. translators: 1: count, 2: formatted size
-#: includes/admin/class-capms-dashboard-ajax.php:482
+#: includes/admin/class-capms-dashboard-ajax.php:496
 #, php-format
 msgid "Safety archive cleared: removed %1$d file(s) (%2$s freed)."
 msgstr ""
 
 #. translators: 1: number of files, 2: size
-#: includes/admin/class-capms-dashboard-ajax.php:502
+#: includes/admin/class-capms-dashboard-ajax.php:516
 #, php-format
 msgid "Purged %1$d backup file(s), freed %2$s."
 msgstr ""
 
-#: includes/admin/class-capms-dashboard-ajax.php:516
+#: includes/admin/class-capms-dashboard-ajax.php:530
 msgid "Retention is set to \"Never\" - nothing to clean up automatically."
 msgstr ""
 
 #. translators: %d: number of backups removed
-#: includes/admin/class-capms-dashboard-ajax.php:523
+#: includes/admin/class-capms-dashboard-ajax.php:537
 #, php-format
 msgid "Cleanup finished - %d expired backup(s) removed."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:126
-#: includes/admin/class-capms-media-library.php:269
-msgid "Not supported"
+#: includes/admin/class-capms-dashboard-ajax.php:560
+msgid "Application passwords are not available on this site."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:147
-#: includes/admin/class-capms-media-library.php:511
-#, php-format
-msgid "Saved %s (-%s%%)"
+#: includes/admin/class-capms-dashboard-ajax.php:563
+msgid "Application passwords are not available on this site. Your site may require HTTPS, or a plugin may have disabled them."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:147
-#: includes/admin/class-capms-media-library.php:305
-msgid "Already Optimal"
+#: includes/admin/class-capms-dashboard-ajax.php:566
+msgid "Application passwords are turned off for your user account. Enable them on your profile page before connecting."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:150
-#: includes/admin/class-capms-media-library.php:293
-#: includes/admin/class-capms-media-library.php:777
-#: build/index.js:1
-msgid "Optimized"
+#: includes/admin/class-capms-deactivate-feedback.php:97
+msgid "Quick Feedback"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:154
-msgid "Optimal"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:158
-#: includes/admin/class-capms-media-library.php:237
-#, php-format
-msgid "Custom Quality: %d%% (Click to change)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:158
-#: includes/admin/class-capms-media-library.php:237
-#, php-format
-msgid "Default Quality: %d%% (Click to customize)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:191
-#: includes/admin/class-capms-media-library.php:342
-msgid "View converted file"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:196
-#: includes/admin/class-capms-media-library.php:299
-#, php-format
-msgid "Saved %s"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:202
-#, php-format
-msgid "Re-optimize (%d%%)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:202
-#: includes/admin/class-capms-media-library.php:358
-msgid "Re-optimize"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:206
-#: includes/admin/class-capms-media-library.php:362
-msgid "Restore the original file? Optimized and WebP/AVIF/WebM versions will be removed."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:206
-#: build/index.js:5
-msgid "Restore"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:212
-msgid "Adjust quality & re-optimize"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:212
-#: includes/admin/class-capms-media-library.php:247
-msgid "Quality"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:218
-#: includes/admin/class-capms-media-library.php:370
-#: build/index.js:1
-msgid "Queued"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:227
-#: includes/admin/class-capms-media-library.php:382
-#: includes/admin/class-capms-media-library.php:778
-msgid "Failed"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:229
-#: includes/admin/class-capms-media-library.php:384
-#: includes/admin/class-capms-media-library.php:781
-msgid "Skipped"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:231
-#: includes/admin/class-capms-media-library.php:386
-#: includes/admin/class-capms-media-library.php:780
-msgid "Restored"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:233
-#: includes/admin/class-capms-media-library.php:388
-#: includes/admin/class-capms-media-library.php:779
-msgid "Not Optimized"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:242
-#: build/index.js:1
-msgid "Retry"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:242
-#, php-format
-msgid "Optimize (%d%%)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:242
-#: includes/admin/class-capms-media-library.php:423
-msgid "Optimize Now"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:247
-msgid "Set custom quality before optimizing"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:347
-msgid "Next Generation:"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:358
-#, php-format
-msgid "Re-optimize at %d%%"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:362
-#: includes/admin/class-capms-media-library.php:494
-msgid "Restore Original"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:410
-msgid "FFmpeg is not available on this server. Video compression, FastStart streaming, and WebM generation require FFmpeg."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:412
-msgid "Video is ready for optimization (H.264 compression & FastStart streaming)."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:415
-msgid "Check Server Health"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:422
-msgid "Retry Optimization"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:423
-#, php-format
-msgid "Optimize Now at %d%%"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:446
-#: includes/admin/class-capms-media-library.php:525
-msgid "Quality Setting"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:450
-msgid "Custom"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:452
-#: includes/admin/class-capms-media-library.php:858
-msgid "Global"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:465
-#: includes/admin/class-capms-media-library.php:870
-msgid "Aggressive compression (Maximum disk saving)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:466
-#: includes/admin/class-capms-media-library.php:871
-msgid "High compression"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:467
-msgid "Balanced quality"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:468
-#: includes/admin/class-capms-media-library.php:873
-msgid "Standard quality"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:469
-#, php-format
-msgid "Reset to global default (%d%%)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:469
-#: includes/admin/class-capms-media-library.php:773
-#: includes/admin/class-capms-media-library.php:874
-#, php-format
-msgid "Default (%d%%)"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:524
-msgid "Quickly adjust image quality setting"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:592
-msgid "Invalid request."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:611
-#: includes/admin/class-capms-media-library.php:688
-msgid "Original file restored."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:611
-#: includes/admin/class-capms-media-library.php:704
-msgid "File optimized."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:660
-msgid "Captain Media Shield:"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:683
-msgid "Invalid request or attachment ID."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:700
-#: includes/admin/class-capms-media-library.php:776
-msgid "Quality setting saved."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:764
-msgid "Compress & Upload with Media Shield"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:765
-#, php-format
-msgid "Compressing %1$d of %2$d (%3$s)…"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:766
-#, php-format
-msgid "Uploading %1$d of %2$d (%3$s)…"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:767
-#, php-format
-msgid "All %d image(s) compressed and uploaded successfully!"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:768
-#, php-format
-msgid "Fits under %s"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:769
-#, php-format
-msgid "Increase %s Limit"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:770
-msgid "Select File(s) to Compress & Upload"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:771
-msgid "Saving…"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:772
-#: includes/admin/class-capms-media-library.php:887
-msgid "Save Quality Only"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:775
-msgid "Server error occurred during optimization."
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:832
-#: build/index.js:1
-msgid "Image Quality Setting"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:833
-msgid "Quickly tune compression quality for this image"
-msgstr ""
-
-#: includes/admin/class-capms-media-library.php:836
-#: includes/admin/class-capms-media-library.php:1059
+#: includes/admin/class-capms-deactivate-feedback.php:98
+#: includes/admin/class-capms-media-library.php:990
+#: includes/admin/class-capms-media-library.php:1187
+#: includes/admin/class-capms-rating-prompt.php:165
+#: includes/admin/class-capms-rating-prompt.php:257
 #: build/index.js:1
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:855
+#: includes/admin/class-capms-deactivate-feedback.php:104
+msgid "If you have a moment, please share why you are deactivating"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:114
+msgid "Like it"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:121
+msgid "Not Like it"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:131
+msgid "Want to share anything else? (optional)"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:141
+msgid "Missing features / format support I need"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:147
+msgid "I found a better image/video optimizer"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:153
+msgid "Optimization was failing or taking too long"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:159
+msgid "Concerns about server disk storage or backups"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:165
+msgid "It’s a temporary deactivation"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:171
+msgid "Other"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:180
+msgid "Tell us a bit more (optional)"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:189
+msgid "Submit & Deactivate"
+msgstr ""
+
+#: includes/admin/class-capms-deactivate-feedback.php:193
+msgid "Skip & Deactivate"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:133
+#: includes/admin/class-capms-media-library.php:302
+msgid "Not supported"
+msgstr ""
+
+#. translators: 1: formatted size saved (e.g. 50 KB), 2: percentage saved (e.g. 20.5)
+#: includes/admin/class-capms-media-library.php:155
+#: includes/admin/class-capms-media-library.php:567
+#, php-format
+msgid "Saved %1$s (-%2$s%%)"
+msgstr ""
+
+#. translators: 1: formatted size saved (e.g. 50 KB), 2: percentage saved (e.g. 20.5)
+#: includes/admin/class-capms-media-library.php:155
+#: includes/admin/class-capms-media-library.php:338
+msgid "Already Optimal"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:158
+#: includes/admin/class-capms-media-library.php:326
+#: includes/admin/class-capms-media-library.php:931
+msgid "Optimized"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:162
+msgid "Optimal"
+msgstr ""
+
+#. translators: %d: image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:167
+#: includes/admin/class-capms-media-library.php:265
+#, php-format
+msgid "Custom Quality: %d%% (Click to change)"
+msgstr ""
+
+#. translators: %d: default compression quality percentage.
+#: includes/admin/class-capms-media-library.php:169
+#: includes/admin/class-capms-media-library.php:267
+#, php-format
+msgid "Default Quality: %d%% (Click to customize)"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:216
+#: includes/admin/class-capms-media-library.php:387
+msgid "View converted file"
+msgstr ""
+
+#. translators: %s: formatted file size saved (e.g. 120 KB).
+#: includes/admin/class-capms-media-library.php:222
+#: includes/admin/class-capms-media-library.php:332
+#, php-format
+msgid "Saved %s"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:229
+#, php-format
+msgid "Re-optimize (%d%%)"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:229
+#: includes/admin/class-capms-media-library.php:404
+msgid "Re-optimize"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:233
+#: includes/admin/class-capms-media-library.php:408
+msgid "Restore the original file? Optimized and WebP/AVIF/WebM versions will be removed."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:233
+#: build/index.js:6
+msgid "Restore"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:239
+msgid "Adjust quality & re-optimize"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:239
+#: includes/admin/class-capms-media-library.php:280
+msgid "Quality"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:245
+#: includes/admin/class-capms-media-library.php:416
+msgid "Queued"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:254
+#: includes/admin/class-capms-media-library.php:428
+#: includes/admin/class-capms-media-library.php:932
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:256
+#: includes/admin/class-capms-media-library.php:430
+#: includes/admin/class-capms-media-library.php:935
+msgid "Skipped"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:258
+#: includes/admin/class-capms-media-library.php:432
+#: includes/admin/class-capms-media-library.php:934
+msgid "Restored"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:260
+#: includes/admin/class-capms-media-library.php:434
+#: includes/admin/class-capms-media-library.php:933
+msgid "Not Optimized"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:275
+#: build/index.js:1
+msgid "Retry"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:275
+#, php-format
+msgid "Optimize (%d%%)"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:275
+#: includes/admin/class-capms-media-library.php:473
+msgid "Optimize Now"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:280
+msgid "Set custom quality before optimizing"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:388
+msgid "Converted for sub-sizes"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:392
+msgid "Next Generation:"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:404
+#, php-format
+msgid "Re-optimize at %d%%"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:408
+#: includes/admin/class-capms-media-library.php:549
+msgid "Restore Original"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:456
+msgid "FFmpeg is not available on this server. Video compression, FastStart streaming, and WebM generation require FFmpeg."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:458
+msgid "Video is ready for optimization (H.264 compression & FastStart streaming)."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:461
+msgid "Check Server Health"
+msgstr ""
+
+#. translators: %d: custom image compression quality percentage.
+#: includes/admin/class-capms-media-library.php:469
+#, php-format
+msgid "Optimize Now at %d%%"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:471
+msgid "Retry Optimization"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:497
+#: includes/admin/class-capms-media-library.php:581
+msgid "Quality Setting"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:501
+msgid "Custom"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:503
+#: includes/admin/class-capms-media-library.php:1012
+msgid "Global"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:516
+#: includes/admin/class-capms-media-library.php:1024
+msgid "Aggressive compression (Maximum disk saving)"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:517
+#: includes/admin/class-capms-media-library.php:1025
+msgid "High compression"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:518
+msgid "Balanced quality"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:519
+#: includes/admin/class-capms-media-library.php:1027
+msgid "Standard quality"
+msgstr ""
+
+#. translators: %d: default compression quality percentage.
+#: includes/admin/class-capms-media-library.php:521
+#, php-format
+msgid "Reset to global default (%d%%)"
+msgstr ""
+
+#. translators: %d: default compression quality percentage.
+#: includes/admin/class-capms-media-library.php:523
+#: includes/admin/class-capms-media-library.php:927
+#: includes/admin/class-capms-media-library.php:1028
+#, php-format
+msgid "Default (%d%%)"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:580
+msgid "Quickly adjust image quality setting"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:648
+msgid "Invalid request."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:667
+#: includes/admin/class-capms-media-library.php:821
+msgid "Original file restored."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:667
+#: includes/admin/class-capms-media-library.php:837
+msgid "File optimized."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:716
+msgid "Captain Media Shield:"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:776
+msgid "Captain Media Shield Security Notice (Nginx):"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:777
+msgid "Nginx bypasses .htaccess protection. To protect untouched original backups and deleted media in wp-content/uploads/captain-ms-backups/, add the deny rule to your Nginx server block."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:779
+msgid "View Nginx Rules"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:816
+msgid "Invalid request or attachment ID."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:833
+#: includes/admin/class-capms-media-library.php:930
+msgid "Quality setting saved."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:912
+msgid "Compress & Upload with Media Shield"
+msgstr ""
+
+#. translators: 1: current index, 2: total count, 3: filename
+#: includes/admin/class-capms-media-library.php:914
+#, php-format
+msgid "Compressing %1$d of %2$d (%3$s)…"
+msgstr ""
+
+#. translators: 1: current index, 2: total count, 3: filename
+#: includes/admin/class-capms-media-library.php:916
+#, php-format
+msgid "Uploading %1$d of %2$d (%3$s)…"
+msgstr ""
+
+#. translators: %d: total number of compressed images
+#: includes/admin/class-capms-media-library.php:918
+#, php-format
+msgid "All %d image(s) compressed and uploaded successfully!"
+msgstr ""
+
+#. translators: %s: formatted max upload size (e.g. 2 MB)
+#: includes/admin/class-capms-media-library.php:920
+#, php-format
+msgid "Fits under %s"
+msgstr ""
+
+#. translators: %s: formatted upload limit (e.g. 2 MB)
+#: includes/admin/class-capms-media-library.php:922
+#, php-format
+msgid "Increase %s Limit"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:923
+msgid "Select File(s) to Compress & Upload"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:924
+msgid "Saving…"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:925
+#: includes/admin/class-capms-media-library.php:1041
+msgid "Save Quality Only"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:929
+msgid "Server error occurred during optimization."
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:986
+#: build/index.js:4
+msgid "Image Quality Setting"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:987
+msgid "Quickly tune compression quality for this image"
+msgstr ""
+
+#: includes/admin/class-capms-media-library.php:1009
 msgid "Compression Quality Level:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:863
+#: includes/admin/class-capms-media-library.php:1017
 msgid "Max Saving (1%)"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:865
+#: includes/admin/class-capms-media-library.php:1019
 msgid "Max Quality (100%)"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:868
+#: includes/admin/class-capms-media-library.php:1022
 msgid "Quick Presets:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:872
+#: includes/admin/class-capms-media-library.php:1026
 msgid "Balanced quality & speed"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:880
+#: includes/admin/class-capms-media-library.php:1034
 msgid "Lower quality (e.g. 40-50%) maximizes disk savings for heavy images, while 75-85% preserves fine photo details. Original file is safely backed up."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:885
+#: includes/admin/class-capms-media-library.php:1039
 #: build/index.js:1
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:887
+#: includes/admin/class-capms-media-library.php:1041
 msgid "Save setting without re-compressing immediately"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:890
+#: includes/admin/class-capms-media-library.php:1044
 msgid "Save & Optimize Now"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:909
+#: includes/admin/class-capms-media-library.php:1063
 msgid "You do not have permission to upload files."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:913
+#: includes/admin/class-capms-media-library.php:1067
 msgid "No file data received."
 msgstr ""
 
 #. translators: 1: file name, 2: file size
-#: includes/admin/class-capms-media-library.php:967
+#: includes/admin/class-capms-media-library.php:1122
 #, php-format
 msgid "%1$s compressed & uploaded successfully (%2$s)!"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1011
+#: includes/admin/class-capms-media-library.php:1140
 msgid "You do not have permission to modify settings."
 msgstr ""
 
 #. translators: %s: current upload limit
-#: includes/admin/class-capms-media-library.php:1022
+#: includes/admin/class-capms-media-library.php:1149
 #, php-format
 msgid "Current upload limit: %s."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1055
+#: includes/admin/class-capms-media-library.php:1182
 msgid "How to Increase Server Upload Limit"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1056
+#. translators: %s: current maximum upload file size formatted string (e.g. 2 MB)
+#: includes/admin/class-capms-media-library.php:1184
 #, php-format
 msgid "Current maximum file size: %s"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1063
+#: includes/admin/class-capms-media-library.php:1191
 msgid "To permanently allow uploading larger files (e.g. 64 MB or 128 MB), choose your server environment below:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1069
+#: includes/admin/class-capms-media-library.php:1197
 msgid "Localhost / WAMP 3-Step Fix:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1072
+#: includes/admin/class-capms-media-library.php:1200
 msgid "Left-click the green WAMP icon in your Windows taskbar."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1073
+#: includes/admin/class-capms-media-library.php:1201
 msgid "Navigate to: PHP → PHP Settings → click upload_max_filesize and change to 64M (or 128M)."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1074
+#: includes/admin/class-capms-media-library.php:1202
 msgid "Navigate to: PHP → PHP Settings → click post_max_size and change to 64M."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1075
+#: includes/admin/class-capms-media-library.php:1203
 msgid "Click \"Restart All Services\". Refresh this page!"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1079
+#: includes/admin/class-capms-media-library.php:1207
 msgid "Your active PHP config file:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1088
+#: includes/admin/class-capms-media-library.php:1216
 msgid "Option 1: Apache / LiteSpeed (.htaccess)"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1090
+#: includes/admin/class-capms-media-library.php:1218
 msgid "Add this snippet to the top of your WordPress .htaccess file via cPanel File Manager or FTP:"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1095
-#: includes/admin/class-capms-media-library.php:1106
+#: includes/admin/class-capms-media-library.php:1223
+#: includes/admin/class-capms-media-library.php:1234
 msgid "Copy Code"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1100
+#: includes/admin/class-capms-media-library.php:1228
 msgid "Option 2: Nginx / FastCGI / Cloudways (.user.ini or php.ini)"
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1110
+#: includes/admin/class-capms-media-library.php:1238
 msgid "Tip: In cPanel, you can also search for \"MultiPHP INI Editor\" or \"Select PHP Version\" to adjust upload limits with one click."
 msgstr ""
 
-#: includes/admin/class-capms-media-library.php:1117
+#: includes/admin/class-capms-media-library.php:1245
 msgid "Got It"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:130
-#: build/index.js:5
+#: includes/admin/class-capms-menu.php:92
 msgid "Dashboard"
 msgstr ""
 
-#: includes/core/class-capms-backup.php:193
+#: includes/admin/class-capms-rating-prompt.php:145
+msgid "Sending…"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:146
+msgid "Thank you! ❤️"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:171
+msgid "Feedback"
+msgstr ""
+
+#. translators: %s: Plugin name
+#: includes/admin/class-capms-rating-prompt.php:175
+#, php-format
+msgid "How is your experience with %s?"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:179
+msgid "Your feedback helps us build a better product!"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:183
+msgid "Rate 1 to 5"
+msgstr ""
+
+#. translators: %d: rating score from 1 to 5
+#: includes/admin/class-capms-rating-prompt.php:187
+#, php-format
+msgid "Rate %d of 5"
+msgstr ""
+
+#. translators: %s: admin email
+#: includes/admin/class-capms-rating-prompt.php:201
+#, php-format
+msgid "Allow sharing email (%s) & site URL to follow up on feedback."
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:208
+msgid "Maybe Later"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:211
+msgid "Don't show again"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:219
+msgid "Thank You! 🎉"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:221
+msgid "Would you mind helping us with a review?"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:224
+msgid "Positive reviews on WordPress.org motivate us and help others discover Captain Media Shield!"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:230
+msgid "⭐ Leave a 5-Star Review"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:233
+msgid "I've already done it / Done"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:241
+msgid "We appreciate it"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:243
+msgid "How can we make it better?"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:246
+msgid "Tell us what was missing or what we should improve:"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:250
+msgid "What went wrong or what feature would help you? (optional)"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:254
+msgid "Send Feedback"
+msgstr ""
+
+#: includes/core/class-capms-backup.php:223
 msgid "No backup exists for this file."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:199
+#: includes/core/class-capms-backup.php:229
 msgid "The backup file is missing from the server."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:204
+#: includes/core/class-capms-backup.php:234
 msgid "Attachment file path not found."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:217
+#: includes/core/class-capms-backup.php:247
 msgid "Could not create destination directory. Check folder permissions."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:225
+#: includes/core/class-capms-backup.php:255
 msgid "Could not copy the backup back into place. Check folder permissions."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:232
+#: includes/core/class-capms-backup.php:262
 msgid "Restored file size mismatch. Restore aborted for safety."
 msgstr ""
 
-#: includes/core/class-capms-backup.php:288
+#: includes/core/class-capms-backup.php:318
 msgid "Original restored."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:816
+#: includes/core/class-capms-cleanup.php:866
 msgid "Invalid file path."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:823
+#: includes/core/class-capms-cleanup.php:871
+msgid "Security error: system configuration files cannot be restored."
+msgstr ""
+
+#: includes/core/class-capms-cleanup.php:878
 msgid "Safety copy file does not exist on disk."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:839
+#: includes/core/class-capms-cleanup.php:894
 msgid "Could not write thumbnail file to uploads."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:845
+#. translators: %s: thumbnail filename
+#: includes/core/class-capms-cleanup.php:901
 #, php-format
 msgid "Restored thumbnail %s successfully."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:855
+#: includes/core/class-capms-cleanup.php:911
 msgid "Could not copy file back to uploads directory."
 msgstr ""
 
-#: includes/core/class-capms-cleanup.php:923
+#. translators: %s: media filename
+#: includes/core/class-capms-cleanup.php:983
 #, php-format
 msgid "Successfully restored %s to Media Library."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:211
-#: includes/core/class-capms-processor.php:327
+#: includes/core/class-capms-processor.php:222
+#: includes/core/class-capms-processor.php:348
 msgid "Excluded by your exclude rules."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:262
+#: includes/core/class-capms-processor.php:273
 msgid "File not found on disk."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:308
+#: includes/core/class-capms-processor.php:329
 msgid "Could not restore original file from backup prior to re-optimization."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:400
+#: includes/core/class-capms-processor.php:423
 msgid "Unsupported file type."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:475
+#: includes/core/class-capms-processor.php:498
 msgid "GIF to video is turned off."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:477
+#: includes/core/class-capms-processor.php:500
 msgid "FFmpeg with H.264 is not available on this server - GIF skipped."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:479
+#: includes/core/class-capms-processor.php:502
 msgid "Not an animated GIF."
 msgstr ""
 
 #. translators: 1: MP4 size, 2: original GIF size
-#: includes/core/class-capms-processor.php:500
+#: includes/core/class-capms-processor.php:523
 #, php-format
 msgid "Visitors now get an MP4 (%1$s) instead of the %2$s GIF."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:648
+#: includes/core/class-capms-processor.php:672
 #: includes/core/class-capms-video-optimizer.php:83
 msgid "FFmpeg is not available on this server - video skipped."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:648
+#: includes/core/class-capms-processor.php:672
 msgid "Video optimization is turned off."
 msgstr ""
 
-#: includes/core/class-capms-processor.php:676
+#: includes/core/class-capms-processor.php:704
 msgid "Queued for background optimization."
 msgstr ""
 
@@ -861,7 +1166,6 @@ msgid "FFmpeg process timed out after %d seconds."
 msgstr ""
 
 #. translators: %s: last lines of ffmpeg error
-#. translators: %s: last lines of the ffmpeg error output
 #: includes/core/class-capms-video-optimizer.php:654
 #: includes/core/class-capms-video-optimizer.php:669
 #, php-format
@@ -894,813 +1198,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Working..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Failed to load dashboard data. Please try again."
-msgstr ""
-
-#: build/index.js:1
-msgid "Analytics & Server Health"
-msgstr ""
-
-#: build/index.js:1
-msgid "What Captain Media Shield has saved on your server so far."
-msgstr ""
-
-#: build/index.js:1
-msgid "Watch Plugin Overview & Tutorial"
-msgstr ""
-
-#: build/index.js:1
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:5
-msgid "Refreshing…"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:5
-msgid "Refresh"
-msgstr ""
-
-#: build/index.js:1
-msgid "Total Storage Saved"
-msgstr ""
-
-#. translators: %1$s: size before optimization, %2$s: size after optimization.
-#: build/index.js:1
-#, js-format
-msgid "%1$s → %2$s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Total Media Processed"
-msgstr ""
-
-#. translators: %1$d: number of images, %2$d: number of videos.
-#: build/index.js:1
-#, js-format
-msgid "%1$d images · %2$d videos"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compression Ratio"
-msgstr ""
-
-#: build/index.js:1
-msgid "Average size reduction"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backups on Disk"
-msgstr ""
-
-#. translators: %d: number of backed-up original files.
-#: build/index.js:1
-#, js-format
-msgid "%d original file(s)"
-msgstr ""
-
-#. translators: %d: number of files not optimized yet.
-#: build/index.js:1
-#, js-format
-msgid "%d file(s) in your Media Library are not optimized yet."
-msgstr ""
-
-#: build/index.js:1
-msgid "Run the Bulk Optimizer to compress them and create WebP/AVIF/WebM versions."
-msgstr ""
-
-#: build/index.js:1
-msgid "Open Bulk Optimizer"
-msgstr ""
-
-#: build/index.js:1
-msgid "Images"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saved"
-msgstr ""
-
-#: build/index.js:1
-msgid "Reduction"
-msgstr ""
-
-#: build/index.js:1
-msgid "WebP versions"
-msgstr ""
-
-#: build/index.js:1
-msgid "AVIF versions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Next Generation size"
-msgstr ""
-
-#: build/index.js:1
-msgid "Videos"
-msgstr ""
-
-#: build/index.js:1
-msgid "WebM versions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skipped / Failed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Recent Activity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Nothing processed yet. Upload a file or run the Bulk Optimizer."
-msgstr ""
-
-#: build/index.js:1
-msgid "Server Environment"
-msgstr ""
-
-#: build/index.js:1
-msgid "Full report →"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "GD Library"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Installed"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Missing"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Imagick"
-msgstr ""
-
-#: build/index.js:1
-msgid "WebP Support"
-msgstr ""
-
-#: build/index.js:1
-msgid "AVIF Support"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "FFmpeg Binary"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Detected"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Not found"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Server Memory Limit"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Max Upload Limit"
-msgstr ""
-
-#: build/index.js:1
-msgid "Could not save settings."
-msgstr ""
-
-#: build/index.js:1
-msgid "Formats & Quality"
-msgstr ""
-
-#: build/index.js:1
-msgid "Auto-Resize"
-msgstr ""
-
-#: build/index.js:1
-msgid "Delivery & Server"
-msgstr ""
-
-#: build/index.js:1
-msgid "Exclude Rules"
-msgstr ""
-
-#: build/index.js:1
-msgid "All Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image Optimization & Formats"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compress, resize and convert every image to Next Generation formats - right on your own server."
-msgstr ""
-
-#: build/index.js:1
-msgid "Next Generation Formats"
-msgstr ""
-
-#: build/index.js:1
-msgid "A WebP / AVIF copy is created for the original and every thumbnail size. A copy is only kept when it is smaller than the source."
-msgstr ""
-
-#: build/index.js:1
-msgid "Optimize images on upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Run the full pipeline automatically for every new upload. Turn off to optimize only through the Bulk Optimizer."
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable WebP Conversion"
-msgstr ""
-
-#: build/index.js:1
-msgid "25-35% smaller than JPEG/PNG at the same visual quality. Supported by every modern browser."
-msgstr ""
-
-#: build/index.js:1
-msgid "Not supported by server"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable AVIF Conversion"
-msgstr ""
-
-#: build/index.js:1
-msgid "Up to 50% smaller than JPEG. Needs Imagick or GD built with AVIF support."
-msgstr ""
-
-#: build/index.js:1
-msgid "Compression Quality"
-msgstr ""
-
-#: build/index.js:1
-msgid "Applies to recompressed JPEGs, generated thumbnails and WebP/AVIF output."
-msgstr ""
-
-#: build/index.js:1
-msgid "Global default compression quality (80 is the sweet spot). You can also override and set custom quality (e.g. 40-50%) for any single image directly in the Media Library attachment details."
-msgstr ""
-
-#: build/index.js:1
-msgid "Image quality"
-msgstr ""
-
-#: build/index.js:1
-msgid "Near-lossless"
-msgstr ""
-
-#: build/index.js:1
-msgid "Balanced (Recommended)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Aggressive"
-msgstr ""
-
-#: build/index.js:1
-msgid "Maximum compression"
-msgstr ""
-
-#: build/index.js:1
-msgid "Privacy & Metadata"
-msgstr ""
-
-#: build/index.js:1
-msgid "Camera details, GPS location and editing history are removed losslessly - pixels are not touched, the colour profile is kept."
-msgstr ""
-
-#: build/index.js:1
-msgid "Strip EXIF & GPS Metadata"
-msgstr ""
-
-#: build/index.js:1
-msgid "Photos are auto-rotated first, so removing the orientation tag never leaves them sideways."
-msgstr ""
-
-#: build/index.js:1
-msgid "Auto-Resize Large Uploads"
-msgstr ""
-
-#: build/index.js:1
-msgid "Huge camera photos (4000px+) are scaled down before thumbnails are generated. Aspect ratio is always kept."
-msgstr ""
-
-#: build/index.js:1
-msgid "Auto-Resize Large Image Uploads"
-msgstr ""
-
-#: build/index.js:1
-msgid "Maximum dimensions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Images larger than this (in either direction) are scaled down to fit."
-msgstr ""
-
-#: build/index.js:1
-msgid "Max Width"
-msgstr ""
-
-#: build/index.js:1
-msgid "Max Height"
-msgstr ""
-
-#: build/index.js:1
-msgid "WebP / AVIF Delivery"
-msgstr ""
-
-#: build/index.js:1
-msgid "How visitors receive the Next Generation files. Browsers without support always get the original JPEG/PNG."
-msgstr ""
-
-#: build/index.js:1
-msgid "WebP/AVIF Delivery Method"
-msgstr ""
-
-#: build/index.js:1
-msgid "Rules are written to uploads/.htaccess - the same image URL serves AVIF/WebP to browsers that accept it. Fastest, works with page caches. Apache / LiteSpeed only."
-msgstr ""
-
-#: build/index.js:1
-msgid "Each <img> in post content and featured images is wrapped in a <picture> tag with AVIF/WebP sources. Works on any server (Nginx included)."
-msgstr ""
-
-#: build/index.js:1
-msgid ".htaccess Rewrites"
-msgstr ""
-
-#: build/index.js:1
-msgid "HTML <picture> tag replacement"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:5
-msgid "Show in WordPress Admin Bar"
-msgstr ""
-
-#: build/index.js:1
-msgid "Displays a live Page Media Inspector, WebP delivery status badge, 1-click optimizer, and quick navigation links in the top toolbar when logged in."
-msgstr ""
-
-#: build/index.js:1
-msgid "Nginx Rules"
-msgstr ""
-
-#: build/index.js:1
-msgid "Running Nginx? Nginx ignores .htaccess, but these rules give you the same result: AVIF/WebP served from the original image URL, no HTML changes. Generated from your current format settings."
-msgstr ""
-
-#: build/index.js:1
-msgid "Nginx configuration snippet"
-msgstr ""
-
-#: build/index.js:1
-msgid "Copy it into your Nginx config and reload. The plugin cannot edit Nginx for you, so nothing changes until you do."
-msgstr ""
-
-#: build/index.js:1
-msgid "Hide rules"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Nginx rules"
-msgstr ""
-
-#: build/index.js:1
-msgid "Copied!"
-msgstr ""
-
-#: build/index.js:1
-msgid "Copy"
-msgstr ""
-
-#: build/index.js:1
-msgid "Nginx rules"
-msgstr ""
-
-#: build/index.js:1
-msgid "Your server does not appear to be Apache or LiteSpeed, so .htaccess rules may be ignored. The <picture> tag method works everywhere."
-msgstr ""
-
-#: build/index.js:1
-msgid "Files that match these rules are never resized, compressed or converted, and are skipped by the Bulk Optimizer. Handy for logos, print files or anything you want kept exactly as uploaded."
-msgstr ""
-
-#: build/index.js:1
-msgid "Folders and file patterns"
-msgstr ""
-
-#: build/index.js:1
-msgid "One per line, matched against the path inside your uploads folder (for example 2025/03/photo.jpg). Plain text matches anywhere in the path, so \"private/\" skips a whole folder. Use * as a wildcard, for example *-original.png."
-msgstr ""
-
-#: build/index.js:1
-msgid "Excluded folders and file patterns"
-msgstr ""
-
-#: build/index.js:1
-msgid "Attachment IDs"
-msgstr ""
-
-#: build/index.js:1
-msgid "Comma separated. Found in the Media Library URL (post=123). ID rules apply to the Bulk Optimizer and to WebP/AVIF creation; use a folder or file pattern to also keep a brand-new upload untouched."
-msgstr ""
-
-#: build/index.js:1
-msgid "FFmpeg Engine"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compression & Formats"
-msgstr ""
-
-#: build/index.js:1
-msgid "Streaming"
-msgstr ""
-
-#: build/index.js:1
-msgid "Audio & Metadata"
-msgstr ""
-
-#: build/index.js:1
-msgid "Video Optimization & Streaming"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compress uploads, generate WebM and enable instant playback with FFmpeg. Videos are processed in the background via WP-Cron."
-msgstr ""
-
-#: build/index.js:1
-msgid "All video features run through a local FFmpeg binary. Without it, videos are uploaded untouched - nothing breaks."
-msgstr ""
-
-#: build/index.js:1
-msgid "FFmpeg detected"
-msgstr ""
-
-#: build/index.js:1
-msgid "FFmpeg not found"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom FFmpeg binary path"
-msgstr ""
-
-#: build/index.js:1
-msgid "Optional. Leave empty to auto-detect from the system PATH. Example: /usr/bin/ffmpeg or C:\\ffmpeg\\bin\\ffmpeg.exe"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Checking…"
-msgstr ""
-
-#: build/index.js:1
-msgid "Re-check"
-msgstr ""
-
-#: build/index.js:1
-msgid "exec() is disabled on this server, so FFmpeg cannot be used. Ask your host to enable it - video settings below are saved but will not run until then."
-msgstr ""
-
-#: build/index.js:1
-msgid "FFmpeg was not found. Install it on the server (or set its path above and save) to enable video compression, Fast Start and WebM. Image optimization works without it."
-msgstr ""
-
-#: build/index.js:1
-msgid "MP4 / MOV files are re-encoded to H.264 in place and only kept when smaller. WebM (VP9) is added as an extra, lighter source."
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable Video Compression & Optimization"
-msgstr ""
-
-#: build/index.js:1
-msgid "Needs FFmpeg"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable WebM Format Generation"
-msgstr ""
-
-#: build/index.js:1
-msgid "The WebM copy is offered first in [video] players and video blocks; browsers fall back to the MP4."
-msgstr ""
-
-#: build/index.js:1
-msgid "Generate a Poster Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saves a lightweight JPEG frame next to each video and uses it as the poster, so the player shows a picture instantly instead of a black box. Players that already have a poster are left alone."
-msgstr ""
-
-#: build/index.js:1
-msgid "Animated GIF to Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Animated GIFs are huge. With this on, each one gets an MP4 (and WebM) copy and visitors see a muted, looping video that is usually 80-95% lighter. The GIF file stays as the fallback."
-msgstr ""
-
-#: build/index.js:1
-msgid "Convert Animated GIFs to Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Applies to GIFs inserted at full size in post content, widgets and featured images. Existing GIFs are converted by the Bulk Optimizer."
-msgstr ""
-
-#: build/index.js:1
-msgid "Settings that decide how fast a video starts and how heavy it is to stream."
-msgstr ""
-
-#: build/index.js:1
-msgid "Moov Atom \"Fast Start\" Optimization"
-msgstr ""
-
-#: build/index.js:1
-msgid "Moves the index to the start of the file so playback begins instantly instead of after the whole file downloads. Lossless."
-msgstr ""
-
-#: build/index.js:1
-msgid "Max Video Resolution"
-msgstr ""
-
-#: build/index.js:1
-msgid "Videos are never upscaled. Portrait videos are capped on their width."
-msgstr ""
-
-#: build/index.js:1
-msgid "1080p (Full HD)"
-msgstr ""
-
-#: build/index.js:1
-msgid "720p (HD)"
-msgstr ""
-
-#: build/index.js:1
-msgid "Keep Original"
-msgstr ""
-
-#: build/index.js:1
-msgid "Audio Bitrate Compression"
-msgstr ""
-
-#: build/index.js:1
-msgid "128 kbps (Stereo - Recommended)"
-msgstr ""
-
-#: build/index.js:1
-msgid "96 kbps"
-msgstr ""
-
-#: build/index.js:1
-msgid "Strip Video Metadata & Tags"
-msgstr ""
-
-#: build/index.js:1
-msgid "Removes recording device, GPS location, creation tool and chapter data."
-msgstr ""
-
-#: build/index.js:1
-msgid "Immediate (No Retention)"
-msgstr ""
-
-#: build/index.js:1
-msgid "After 1 Hour"
-msgstr ""
-
-#: build/index.js:1
-msgid "After 24 Hours / 1 Day"
-msgstr ""
-
-#: build/index.js:1
-msgid "After 7 Days"
-msgstr ""
-
-#: build/index.js:1
-msgid "After 30 Days"
-msgstr ""
-
-#: build/index.js:1
-msgid "Never (Manual Cleanup Only)"
-msgstr ""
-
-#: build/index.js:1
-msgid "less than a minute"
-msgstr ""
-
-#. translators: %d: number of minutes.
-#: build/index.js:1
-#: build/index.js:3
-#, js-format
-msgid "%d min"
-msgstr ""
-
-#. translators: %d: number of hours.
-#: build/index.js:1
-#, js-format
-msgid "%d h"
-msgstr ""
-
-#. translators: %d: number of days.
-#: build/index.js:1
-#, js-format
-msgid "%d days"
-msgstr ""
-
-#. translators: %s: a time span such as "5 min" or "2 days".
-#: build/index.js:1
-#, js-format
-msgid "in %s"
-msgstr ""
-
-#. translators: %s: a time span such as "5 min" or "2 days".
-#: build/index.js:1
-#, js-format
-msgid "%s ago"
-msgstr ""
-
-#: build/index.js:1
-msgid "Original Backup & Retention Policy"
-msgstr ""
-
-#. translators: %s: backup folder path.
-#: build/index.js:1
-#, js-format
-msgid "Untouched originals are kept in %s so any file can be restored. Decide how long they stay."
-msgstr ""
-
-#: build/index.js:1
-msgid "Backup storage used"
-msgstr ""
-
-#: build/index.js:1
-msgid "Next scheduled cleanup"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:4
-msgid "Disabled"
-msgstr ""
-
-#: build/index.js:1
-msgid "WP-Cron · runs hourly"
-msgstr ""
-
-#: build/index.js:1
-msgid "Last cleanup"
-msgstr ""
-
-#: build/index.js:1
-msgid "Not yet"
-msgstr ""
-
-#. translators: %d: number of backups that were removed.
-#: build/index.js:1
-#, js-format
-msgid "%d backup(s) removed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Original Backups"
-msgstr ""
-
-#: build/index.js:1
-msgid "The backup folder is protected from direct web access on Apache/LiteSpeed (.htaccess) and IIS (web.config). On Nginx, add a deny rule or rely on the randomized folder name."
-msgstr ""
-
-#. translators: %s: backup folder path.
-#: build/index.js:1
-#, js-format
-msgid "Save Original Backup in %s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Required for \"Restore Original\". Without a backup, optimization cannot be undone."
-msgstr ""
-
-#: build/index.js:1
-msgid "Immediate Auto-Delete Originals after WebP/AVIF/WebM conversion"
-msgstr ""
-
-#: build/index.js:1
-msgid "Maximum storage saving: the backed-up original is deleted as soon as conversion succeeds, ignoring the schedule below. Restore will not be possible for those files."
-msgstr ""
-
-#: build/index.js:1
-msgid "Scheduled Backup Auto-Cleanup"
-msgstr ""
-
-#: build/index.js:1
-msgid "A WP-Cron job checks every hour and deletes backups older than the selected period."
-msgstr ""
-
-#: build/index.js:1
-msgid "Delete backups"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backups are deleted right after each file is processed - effectively no backup."
-msgstr ""
-
-#: build/index.js:1
-msgid "Shortening this period applies to existing backups as soon as you save."
-msgstr ""
-
-#: build/index.js:1
-msgid "Run cleanup now"
-msgstr ""
-
-#: build/index.js:1
-msgid "Apply the saved retention period immediately instead of waiting for the next cron run."
-msgstr ""
-
-#: build/index.js:1
-msgid "Run Cleanup"
-msgstr ""
-
-#: build/index.js:1
-msgid "Manual Controls"
-msgstr ""
-
-#: build/index.js:1
-msgid "Purge All Backups Now"
-msgstr ""
-
-#: build/index.js:1
-msgid "Permanently deletes every original in the backup folder and frees that space. Optimized files and WebP/AVIF/WebM copies are not affected."
-msgstr ""
-
-#: build/index.js:1
-msgid "Purge All Backups"
-msgstr ""
-
-#: build/index.js:1
-msgid "Restore Original File"
-msgstr ""
-
-#: build/index.js:1
-msgid "Open the Media Library in list view - every optimized image or video with a backup gets a \"Restore Original\" link in the Media Shield column, row actions and attachment details."
-msgstr ""
-
-#: build/index.js:1
-msgid "Open Media Library"
-msgstr ""
-
-#: build/index.js:1
-msgid "Purge all backups?"
-msgstr ""
-
-#: build/index.js:1
-msgid "Yes, purge everything"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backups purged."
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:5
-msgid "Purge failed."
-msgstr ""
-
-#. translators: %1$d: number of original files, %2$s: their total size, for example "12 MB".
-#: build/index.js:1
-#, js-format
-msgid "This permanently deletes %1$d original file(s) (%2$s). Optimized media keeps working, but these files can no longer be restored."
-msgstr ""
-
-#: build/index.js:1
-msgid "This permanently deletes every backed-up original. Optimized media keeps working, but files can no longer be restored."
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:5
-msgid "This action cannot be undone."
 msgstr ""
 
 #: build/index.js:1
@@ -1904,6 +1401,7 @@ msgstr ""
 msgid "File %1$d of %2$d"
 msgstr ""
 
+#. translators: %d: attachment ID number.
 #: build/index.js:3
 #, js-format
 msgid "Processing Attachment #%d…"
@@ -1913,6 +1411,13 @@ msgstr ""
 #: build/index.js:3
 #, js-format
 msgid "~%s left"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: build/index.js:3
+#: build/index.js:5
+#, js-format
+msgid "%d min"
 msgstr ""
 
 #. translators: %d: number of seconds.
@@ -1950,7 +1455,7 @@ msgid "Failed: %d"
 msgstr ""
 
 #: build/index.js:4
-msgid "View Dashboard Stats"
+msgid "View Storage Report"
 msgstr ""
 
 #: build/index.js:4
@@ -2016,136 +1521,392 @@ msgid "Skipped (Exclude Rule)"
 msgstr ""
 
 #: build/index.js:4
-msgid "Could not retrieve server health details."
+msgid "Could not save settings."
 msgstr ""
 
 #: build/index.js:4
-msgid "Server error while checking environment."
+msgid "Formats & Quality"
 msgstr ""
 
 #: build/index.js:4
-msgid "Server Environment Status"
+msgid "Auto-Resize"
 msgstr ""
 
 #: build/index.js:4
-msgid "Everything Captain Media Shield needs, checked live on this server."
+msgid "Delivery & Server"
 msgstr ""
 
 #: build/index.js:4
-msgid "Re-run Checks"
+msgid "Exclude Rules"
 msgstr ""
 
 #: build/index.js:4
-msgid "The uploads folder is not writable - optimization and backups cannot run."
+msgid "All Settings"
 msgstr ""
 
 #: build/index.js:4
-msgid "Image Engines"
+#: build/index.js:7
+msgid "Image Settings"
 msgstr ""
 
 #: build/index.js:4
-msgid "GD WebP / AVIF"
+msgid "Compress, resize and convert every image to Next Generation formats - right on your own server."
 msgstr ""
 
 #: build/index.js:4
-msgid "WebP Supported"
+msgid "Next Generation Formats & Quality"
 msgstr ""
 
 #: build/index.js:4
-msgid "WebP Missing"
+msgid "A WebP / AVIF copy is created for the original and every thumbnail size. Configure automated conversion, compression quality, and metadata stripping."
 msgstr ""
 
 #: build/index.js:4
-msgid "AVIF Supported"
+msgid "Optimize images on upload"
 msgstr ""
 
 #: build/index.js:4
-msgid "AVIF Missing"
+msgid "Run the full pipeline automatically for every new upload. Turn off to optimize only through the Bulk Optimizer."
 msgstr ""
 
 #: build/index.js:4
-msgid "Imagick WebP / AVIF"
+msgid "Enable WebP Conversion"
 msgstr ""
 
 #: build/index.js:4
-msgid "WebP output (WordPress)"
+msgid "25-35% smaller than JPEG/PNG at the same visual quality. Supported by every modern browser."
 msgstr ""
 
 #: build/index.js:4
-msgid "AVIF output (WordPress)"
+msgid "Not supported by server"
 msgstr ""
 
 #: build/index.js:4
-msgid "Video Engine"
+msgid "Enable AVIF Conversion"
 msgstr ""
 
 #: build/index.js:4
-msgid "exec() function"
+msgid "Up to 50% smaller than JPEG. Needs Imagick or GD built with AVIF support."
 msgstr ""
 
 #: build/index.js:4
-msgid "Enabled"
+msgid "Strip EXIF & GPS Metadata"
 msgstr ""
 
 #: build/index.js:4
-msgid "H.264 encoder (libx264)"
+msgid "Photos are auto-rotated first, so removing the orientation tag never leaves them sideways."
 msgstr ""
 
 #: build/index.js:4
-msgid "VP9 encoder (libvpx-vp9)"
+msgid "Global default compression quality (80 is the sweet spot). You can also override and set custom quality (e.g. 40-50%) for any single image directly in the Media Library attachment details."
 msgstr ""
 
 #: build/index.js:4
-msgid "Server & Limits"
+msgid "Image quality"
 msgstr ""
 
 #: build/index.js:4
-msgid "Max Execution Time"
+msgid "Near-lossless"
 msgstr ""
 
 #: build/index.js:4
-msgid "Unlimited"
+msgid "Balanced (Recommended)"
 msgstr ""
 
 #: build/index.js:4
-msgid "PHP Version"
+msgid "Aggressive"
 msgstr ""
 
 #: build/index.js:4
-msgid "WordPress Version"
+msgid "Maximum compression"
 msgstr ""
 
 #: build/index.js:4
-msgid "Web Server"
+msgid "Auto-Resize Large Uploads"
 msgstr ""
 
 #: build/index.js:4
-msgid ".htaccess supported"
+msgid "Huge camera photos (4000px+) are scaled down before thumbnails are generated. Aspect ratio is always kept."
 msgstr ""
 
 #: build/index.js:4
-msgid "No .htaccess"
+msgid "Auto-Resize Large Image Uploads"
 msgstr ""
 
 #: build/index.js:4
-msgid "Uploads folder writable"
+msgid "Maximum dimensions"
 msgstr ""
 
 #: build/index.js:4
-msgid "Writable"
+msgid "Images larger than this (in either direction) are scaled down to fit."
 msgstr ""
 
 #: build/index.js:4
-msgid "Not writable"
+msgid "Max Width"
+msgstr ""
+
+#: build/index.js:4
+msgid "Max Height"
+msgstr ""
+
+#: build/index.js:4
+msgid "WebP / AVIF Delivery"
+msgstr ""
+
+#: build/index.js:4
+msgid "How visitors receive the Next Generation files. Browsers without support always get the original JPEG/PNG."
+msgstr ""
+
+#: build/index.js:4
+msgid "WebP/AVIF Delivery Method"
+msgstr ""
+
+#: build/index.js:4
+msgid "Rules are written to uploads/.htaccess - the same image URL serves AVIF/WebP to browsers that accept it. Fastest, works with page caches. Apache / LiteSpeed only."
+msgstr ""
+
+#: build/index.js:4
+msgid "Each <img> in post content and featured images is wrapped in a <picture> tag with AVIF/WebP sources. Works on any server (Nginx included)."
+msgstr ""
+
+#: build/index.js:4
+msgid ".htaccess Rewrites"
+msgstr ""
+
+#: build/index.js:4
+msgid "HTML <picture> tag replacement"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:6
+msgid "Show in WordPress Admin Bar"
+msgstr ""
+
+#: build/index.js:4
+msgid "Displays a live Page Media Inspector, WebP delivery status badge, 1-click optimizer, and quick navigation links in the top toolbar when logged in."
+msgstr ""
+
+#: build/index.js:4
+msgid "Nginx Rules"
+msgstr ""
+
+#: build/index.js:4
+msgid "Running Nginx? Nginx ignores .htaccess, but these rules give you the same result: AVIF/WebP served from the original image URL, no HTML changes. Generated from your current format settings."
+msgstr ""
+
+#: build/index.js:4
+msgid "Nginx configuration snippet"
+msgstr ""
+
+#: build/index.js:4
+msgid "Copy it into your Nginx config and reload. The plugin cannot edit Nginx for you, so nothing changes until you do."
+msgstr ""
+
+#: build/index.js:4
+msgid "Hide rules"
+msgstr ""
+
+#: build/index.js:4
+msgid "Show Nginx rules"
+msgstr ""
+
+#: build/index.js:4
+msgid "Copied!"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:7
+msgid "Copy"
+msgstr ""
+
+#: build/index.js:4
+msgid "Nginx rules"
+msgstr ""
+
+#: build/index.js:4
+msgid "Your server does not appear to be Apache or LiteSpeed, so .htaccess rules may be ignored. The <picture> tag method works everywhere."
+msgstr ""
+
+#: build/index.js:4
+msgid "Files that match these rules are never resized, compressed or converted, and are skipped by the Bulk Optimizer. Handy for logos, print files or anything you want kept exactly as uploaded."
+msgstr ""
+
+#: build/index.js:4
+msgid "Folders and file patterns"
+msgstr ""
+
+#: build/index.js:4
+msgid "One per line, matched against the path inside your uploads folder (for example 2025/03/photo.jpg). Plain text matches anywhere in the path, so \"private/\" skips a whole folder. Use * as a wildcard, for example *-original.png."
+msgstr ""
+
+#: build/index.js:4
+msgid "Excluded folders and file patterns"
+msgstr ""
+
+#: build/index.js:4
+msgid "Attachment IDs"
+msgstr ""
+
+#: build/index.js:4
+msgid "Comma separated. Found in the Media Library URL (post=123). ID rules apply to the Bulk Optimizer and to WebP/AVIF creation; use a folder or file pattern to also keep a brand-new upload untouched."
+msgstr ""
+
+#: build/index.js:4
+msgid "FFmpeg Engine"
+msgstr ""
+
+#: build/index.js:4
+msgid "Compression & Formats"
+msgstr ""
+
+#: build/index.js:4
+msgid "Streaming"
+msgstr ""
+
+#: build/index.js:4
+msgid "Audio & Metadata"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:7
+msgid "Video Settings"
+msgstr ""
+
+#: build/index.js:4
+msgid "Compress uploads, generate WebM and enable instant playback with FFmpeg. Videos are processed in the background via WP-Cron."
+msgstr ""
+
+#: build/index.js:4
+msgid "All video features run through a local FFmpeg binary. Without it, videos are uploaded untouched - nothing breaks."
+msgstr ""
+
+#: build/index.js:4
+msgid "FFmpeg detected"
+msgstr ""
+
+#: build/index.js:4
+msgid "FFmpeg not found"
+msgstr ""
+
+#: build/index.js:4
+msgid "Custom FFmpeg binary path"
+msgstr ""
+
+#: build/index.js:4
+msgid "Optional. Leave empty to auto-detect from the system PATH. Example: /usr/bin/ffmpeg or C:\\ffmpeg\\bin\\ffmpeg.exe"
 msgstr ""
 
 #: build/index.js:4
 #: build/index.js:5
-msgid "Storage Report"
+msgid "Checking…"
 msgstr ""
 
 #: build/index.js:4
-msgid "See exactly where your uploads space goes and how much you could still save."
+msgid "Re-check"
+msgstr ""
+
+#: build/index.js:4
+msgid "exec() is disabled on this server, so FFmpeg cannot be used. Ask your host to enable it - video settings below are saved but will not run until then."
+msgstr ""
+
+#: build/index.js:4
+msgid "FFmpeg was not found. Install it on the server (or set its path above and save) to enable video compression, Fast Start and WebM. Image optimization works without it."
+msgstr ""
+
+#: build/index.js:4
+msgid "MP4 / MOV files are re-encoded to H.264 in place and only kept when smaller. WebM (VP9) is added as an extra, lighter source."
+msgstr ""
+
+#: build/index.js:4
+msgid "Enable Video Compression & Optimization"
+msgstr ""
+
+#: build/index.js:4
+msgid "Needs FFmpeg"
+msgstr ""
+
+#: build/index.js:4
+msgid "Enable WebM Format Generation"
+msgstr ""
+
+#: build/index.js:4
+msgid "The WebM copy is offered first in [video] players and video blocks; browsers fall back to the MP4."
+msgstr ""
+
+#: build/index.js:4
+msgid "Generate a Poster Image"
+msgstr ""
+
+#: build/index.js:4
+msgid "Saves a lightweight JPEG frame next to each video and uses it as the poster, so the player shows a picture instantly instead of a black box. Players that already have a poster are left alone."
+msgstr ""
+
+#: build/index.js:4
+msgid "Animated GIF to Video"
+msgstr ""
+
+#: build/index.js:4
+msgid "Animated GIFs are huge. With this on, each one gets an MP4 (and WebM) copy and visitors see a muted, looping video that is usually 80-95% lighter. The GIF file stays as the fallback."
+msgstr ""
+
+#: build/index.js:4
+msgid "Convert Animated GIFs to Video"
+msgstr ""
+
+#: build/index.js:4
+msgid "Applies to GIFs inserted at full size in post content, widgets and featured images. Existing GIFs are converted by the Bulk Optimizer."
+msgstr ""
+
+#: build/index.js:4
+msgid "Settings that decide how fast a video starts and how heavy it is to stream."
+msgstr ""
+
+#: build/index.js:4
+msgid "Moov Atom \"Fast Start\" Optimization"
+msgstr ""
+
+#: build/index.js:4
+msgid "Moves the index to the start of the file so playback begins instantly instead of after the whole file downloads. Lossless."
+msgstr ""
+
+#: build/index.js:4
+msgid "Max Video Resolution"
+msgstr ""
+
+#: build/index.js:4
+msgid "Videos are never upscaled. Portrait videos are capped on their width."
+msgstr ""
+
+#: build/index.js:4
+msgid "1080p (Full HD)"
+msgstr ""
+
+#: build/index.js:4
+msgid "720p (HD)"
+msgstr ""
+
+#: build/index.js:4
+msgid "Keep Original"
+msgstr ""
+
+#: build/index.js:4
+msgid "Audio Bitrate Compression"
+msgstr ""
+
+#: build/index.js:4
+msgid "128 kbps (Stereo - Recommended)"
+msgstr ""
+
+#: build/index.js:4
+msgid "96 kbps"
+msgstr ""
+
+#: build/index.js:4
+msgid "Strip Video Metadata & Tags"
+msgstr ""
+
+#: build/index.js:4
+msgid "Removes recording device, GPS location, creation tool and chapter data."
 msgstr ""
 
 #: build/index.js:4
@@ -2163,12 +1924,12 @@ msgid "Measuring files · %d%%"
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:5
+#: build/index.js:6
 msgid "Stop"
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:5
+#: build/index.js:6
 msgid "Scan again"
 msgstr ""
 
@@ -2235,720 +1996,370 @@ msgid "Including their thumbnails and generated copies."
 msgstr ""
 
 #: build/index.js:5
-msgid "Deselect all"
+msgid "Storage Report"
 msgstr ""
 
 #: build/index.js:5
-msgid "Select all"
+#: build/index.js:6
+msgid "See exactly where your uploads space goes and how much you could still save."
 msgstr ""
 
 #: build/index.js:5
-msgid "Find media that is not used anywhere"
+msgid "Immediate (No Retention)"
 msgstr ""
 
 #: build/index.js:5
-msgid "Every file is checked against post content, featured images, galleries, widgets, theme settings, page-builder data and custom fields. Anything that looks even possibly in use is left out of the list."
+msgid "After 1 Hour"
 msgstr ""
 
 #: build/index.js:5
-msgid "Stricter scan: also list files that are only \"attached\" to a post (uploaded there) but not actually used in it"
+msgid "After 24 Hours / 1 Day"
 msgstr ""
 
 #: build/index.js:5
-msgid "Checking where every file is used"
+msgid "After 7 Days"
 msgstr ""
 
 #: build/index.js:5
-msgid "Scan for unused media"
-msgstr ""
-
-#. translators: 1: deleted count, 2: size freed, 3: skipped count
-#: build/index.js:5
-#, js-format
-msgid "Deleted %1$d file(s) and freed %2$s. %3$d file(s) were skipped because they are in use now."
+msgid "After 30 Days"
 msgstr ""
 
 #: build/index.js:5
-msgid "Scan was stopped. Run scan again to inspect all media files."
+msgid "Never (Manual Cleanup Only)"
 msgstr ""
 
 #: build/index.js:5
-msgid "No unused media found. Your library looks tidy."
+msgid "less than a minute"
 msgstr ""
 
-#: build/index.js:5
-msgid "Unused files"
-msgstr ""
-
-#: build/index.js:5
-msgid "Could be freed"
-msgstr ""
-
-#: build/index.js:5
-msgid "Originals, thumbnails and our copies"
-msgstr ""
-
-#: build/index.js:5
-msgid "Selected"
-msgstr ""
-
-#. translators: %d: number of selected files
-#. translators: %d: number of selected copies
+#. translators: %d: number of hours.
 #: build/index.js:5
 #, js-format
-msgid "Delete %d selected"
+msgid "%d h"
 msgstr ""
 
-#: build/index.js:5
-msgid "Delete unused media?"
-msgstr ""
-
-#. translators: %d: number of files
+#. translators: %d: number of days.
 #: build/index.js:5
 #, js-format
-msgid "Delete %d file(s)"
+msgid "%d days"
 msgstr ""
 
-#: build/index.js:5
-msgid "These files are removed from the Media Library and from the disk, together with their thumbnails and WebP/AVIF copies. Each file is checked once more right before it is deleted."
-msgstr ""
-
-#: build/index.js:5
-msgid "Keep a copy of every original in the backup folder (deleted/)"
-msgstr ""
-
-#: build/index.js:5
-msgid "Find identical files"
-msgstr ""
-
-#: build/index.js:5
-msgid "Files are compared by size first and then by a content fingerprint, so only byte-for-byte identical copies are reported - never \"similar\" images."
-msgstr ""
-
-#: build/index.js:5
-msgid "Comparing file sizes"
-msgstr ""
-
-#: build/index.js:5
-msgid "Fingerprinting possible duplicates"
-msgstr ""
-
-#: build/index.js:5
-msgid "Reading details"
-msgstr ""
-
-#: build/index.js:5
-msgid "Scan for duplicates"
-msgstr ""
-
-#. translators: 1: deleted count, 2: size freed, 3: skipped count
+#. translators: %s: a time span such as "5 min" or "2 days".
 #: build/index.js:5
 #, js-format
-msgid "Deleted %1$d copy/copies and freed %2$s. %3$d were skipped because they are in use."
+msgid "in %s"
 msgstr ""
 
-#: build/index.js:5
-msgid "No duplicate files found."
-msgstr ""
-
-#: build/index.js:5
-msgid "A copy that is still used somewhere is marked \"In use\" and cannot be deleted from here. Replace it in your content with the copy you keep, then scan again."
-msgstr ""
-
-#: build/index.js:5
-msgid "Duplicate groups"
-msgstr ""
-
-#: build/index.js:5
-msgid "Wasted space"
-msgstr ""
-
-#: build/index.js:5
-msgid "Unused extra copies are pre-selected. The copy that is in use (or the oldest one) is kept."
-msgstr ""
-
-#. translators: 1: group number, 2: copies
+#. translators: %s: a time span such as "5 min" or "2 days".
 #: build/index.js:5
 #, js-format
-msgid "Group %1$d · %2$d identical files"
+msgid "%s ago"
 msgstr ""
 
 #: build/index.js:5
-msgid "Keep"
+msgid "Original Backup & Retention Policy"
 msgstr ""
 
 #: build/index.js:5
-msgid "In use"
+msgid "Backup storage used"
 msgstr ""
 
-#: build/index.js:5
-msgid "Delete duplicate copies?"
-msgstr ""
-
-#. translators: %d: number of files
+#. translators: %d: number of backed-up original files.
 #: build/index.js:5
 #, js-format
-msgid "Delete %d copy/copies"
+msgid "%d original file(s)"
 msgstr ""
 
 #: build/index.js:5
-msgid "The selected copies are removed from the Media Library and the disk. Usage is checked again for every file right before it is deleted."
+msgid "Next scheduled cleanup"
 msgstr ""
 
 #: build/index.js:5
-msgid "Find thumbnail sizes that are no longer registered"
+msgid "Disabled"
 msgstr ""
 
 #: build/index.js:5
-msgid "Changing themes or removing plugins leaves old thumbnail files behind. This finds files for sizes your site does not register any more and that no content refers to."
+msgid "WP-Cron · runs hourly"
 msgstr ""
 
 #: build/index.js:5
-msgid "Looking for thumbnail sizes nothing uses"
+msgid "Last cleanup"
 msgstr ""
 
 #: build/index.js:5
-msgid "Scan thumbnails"
+msgid "Not yet"
 msgstr ""
 
-#: build/index.js:5
-msgid "Some themes and plugins only register image sizes on certain pages. If your front end uses a size that is not registered while you are in the admin, a missing size can be regenerated later with any \"regenerate thumbnails\" tool. Review the list before deleting."
-msgstr ""
-
-#. translators: %s: comma separated size names
+#. translators: %d: number of backups that were removed.
 #: build/index.js:5
 #, js-format
-msgid "Sizes your site registers right now (always kept): %s"
+msgid "%d backup(s) removed"
 msgstr ""
 
-#. translators: 1: files, 2: size freed
+#. translators: %s: backup folder path.
 #: build/index.js:5
 #, js-format
-msgid "Deleted %1$d thumbnail file(s) and freed %2$s."
+msgid "Save Original Backup in %s"
 msgstr ""
 
 #: build/index.js:5
-msgid "Scan was stopped. Run scan again to inspect thumbnail files."
+msgid "Required for \"Restore Original\". Without a backup, optimization cannot be undone."
 msgstr ""
 
 #: build/index.js:5
-msgid "No unused thumbnail sizes found."
+msgid "Immediate Auto-Delete Originals after WebP/AVIF/WebM conversion"
 msgstr ""
 
 #: build/index.js:5
-msgid "Images with leftovers"
+msgid "Maximum storage saving: the backed-up original is deleted as soon as conversion succeeds, ignoring the schedule below. Restore will not be possible for those files."
 msgstr ""
 
 #: build/index.js:5
-msgid "Delete unused thumbnails"
+msgid "Delete backups"
 msgstr ""
 
 #: build/index.js:5
-msgid "Delete unused thumbnails?"
+msgid "Backups are deleted right after each file is processed - effectively no backup."
 msgstr ""
 
 #: build/index.js:5
-msgid "Delete thumbnails"
+msgid "Shortening this period applies to existing backups as soon as you save."
 msgstr ""
 
 #: build/index.js:5
-msgid "Only the leftover thumbnail files (and their WebP/AVIF copies) are removed. The original images are never touched."
+msgid "Run cleanup now"
 msgstr ""
 
 #: build/index.js:5
-msgid "Keep a copy of thumbnails in backup folder before deleting"
+msgid "Apply the saved retention period immediately instead of waiting for the next cron run."
 msgstr ""
 
 #: build/index.js:5
-msgid "Could not load safety copies."
+msgid "Run Cleanup"
 msgstr ""
 
 #: build/index.js:5
-msgid "Safety Archive (deleted/ folder)"
+msgid "Purge All Backups Now"
 msgstr ""
 
 #: build/index.js:5
-msgid "Files preserved during cleanup deletion. If you ever delete something by mistake, you can restore originals directly back to your Media Library or permanently purge the folder."
+msgid "Permanently deletes every original in the backup folder and frees that space. Optimized files and WebP/AVIF/WebM copies are not affected."
 msgstr ""
 
 #: build/index.js:5
-msgid "Clear Safety Archive"
+msgid "Purge All Backups"
 msgstr ""
 
 #: build/index.js:5
-msgid "Archived Files"
+msgid "Restore Original File"
 msgstr ""
 
 #: build/index.js:5
-msgid "Safety copies in deleted/"
+msgid "Open the Media Library in list view - every optimized image or video with a backup gets a \"Restore Original\" link in the Media Shield column, row actions and attachment details."
 msgstr ""
 
 #: build/index.js:5
-msgid "Archive Storage Used"
+msgid "Open Media Library"
 msgstr ""
 
 #: build/index.js:5
-msgid "Occupied by safety backups"
+msgid "Purge all backups?"
 msgstr ""
 
 #: build/index.js:5
-msgid "Safety archive is empty"
+msgid "Yes, purge everything"
 msgstr ""
 
 #: build/index.js:5
-msgid "When you run cleanup with \"Keep a copy of every original in the backup folder (deleted/)\" enabled, your deleted files will be preserved here so you can restore them anytime."
+msgid "Backups purged."
 msgstr ""
 
 #: build/index.js:5
-msgid "File Name"
+#: build/index.js:6
+msgid "Purge failed."
 msgstr ""
 
+#. translators: %1$d: number of original files, %2$s: their total size, for example "12 MB".
 #: build/index.js:5
-msgid "Type"
+#, js-format
+msgid "This permanently deletes %1$d original file(s) (%2$s). Optimized media keeps working, but these files can no longer be restored."
 msgstr ""
 
 #: build/index.js:5
-msgid "Size"
+msgid "This permanently deletes every backed-up original. Optimized media keeps working, but files can no longer be restored."
 msgstr ""
 
 #: build/index.js:5
-msgid "Archived Date"
+#: build/index.js:6
+msgid "This action cannot be undone."
 msgstr ""
 
+#. translators: %s: backup directory path.
 #: build/index.js:5
-msgid "Actions"
+#: build/index.js:6
+#, js-format
+msgid "Untouched originals are kept in %s so any file can be restored. Decide how long they stay."
 msgstr ""
 
 #: build/index.js:5
-msgid "Thumbnail"
+msgid "Could not retrieve server health details."
 msgstr ""
 
 #: build/index.js:5
-msgid "Original File"
+msgid "Server error while checking environment."
 msgstr ""
 
 #: build/index.js:5
-msgid "Restored successfully."
+msgid "Re-run Checks"
 msgstr ""
 
 #: build/index.js:5
-msgid "Restore failed."
+msgid "The uploads folder is not writable - optimization and backups cannot run."
 msgstr ""
 
 #: build/index.js:5
-msgid "Restoring…"
+msgid "Image Engines"
 msgstr ""
 
 #: build/index.js:5
-msgid "Clear Safety Archive?"
+msgid "GD Library"
 msgstr ""
 
 #: build/index.js:5
-msgid "Clearing…"
+msgid "Installed"
 msgstr ""
 
 #: build/index.js:5
-msgid "Yes, Permanently Delete All"
+msgid "Missing"
 msgstr ""
 
 #: build/index.js:5
-msgid "Safety archive cleared."
+msgid "GD WebP / AVIF"
 msgstr ""
 
 #: build/index.js:5
-msgid "Are you sure you want to permanently delete all safety copies in the deleted/ backup folder? This action cannot be undone."
+msgid "WebP Supported"
 msgstr ""
 
 #: build/index.js:5
-msgid "Media Cleanup"
+msgid "WebP Missing"
 msgstr ""
 
 #: build/index.js:5
-msgid "Take back disk space: remove files nothing uses, identical copies and leftover thumbnails. Nothing is deleted until you confirm."
+msgid "AVIF Supported"
 msgstr ""
 
 #: build/index.js:5
-msgid "Unused Media"
+msgid "AVIF Missing"
 msgstr ""
 
 #: build/index.js:5
-msgid "Duplicate Files"
+msgid "Imagick"
 msgstr ""
 
 #: build/index.js:5
-msgid "Unused Thumbnails"
+msgid "Imagick WebP / AVIF"
 msgstr ""
 
 #: build/index.js:5
-msgid "Safety Archive (deleted/)"
+msgid "WebP output (WordPress)"
 msgstr ""
 
 #: build/index.js:5
-msgid "Play video:"
+msgid "AVIF output (WordPress)"
 msgstr ""
 
 #: build/index.js:5
-msgid "Click to load and play video tutorial"
+msgid "Video Engine"
 msgstr ""
 
 #: build/index.js:5
-msgid "Connecting to YouTube will transmit your IP address to Google LLC."
+msgid "exec() function"
 msgstr ""
 
 #: build/index.js:5
-msgid "Open on YouTube ↗"
+msgid "Enabled"
 msgstr ""
 
 #: build/index.js:5
-msgid "Settings"
+msgid "FFmpeg Binary"
 msgstr ""
 
 #: build/index.js:5
-msgid "Manage WordPress admin bar integration and plugin data retention options."
+msgid "Detected"
 msgstr ""
 
 #: build/index.js:5
-msgid "Toolbar & Admin Bar"
+msgid "Not found"
 msgstr ""
 
 #: build/index.js:5
-msgid "Control how Captain Media Shield appears in the top WordPress admin bar for administrators."
+msgid "H.264 encoder (libx264)"
 msgstr ""
 
 #: build/index.js:5
-msgid "Displays a live Page Media Inspector and status indicator in the top toolbar when logged in as administrator."
+msgid "VP9 encoder (libvpx-vp9)"
 msgstr ""
 
 #: build/index.js:5
-msgid "Unoptimized Images Display Mode"
+msgid "Server & Limits"
 msgstr ""
 
 #: build/index.js:5
-msgid "Choose how unoptimized original images on the current page are shown and located in the Page Media Inspector."
+msgid "Server Memory Limit"
 msgstr ""
 
 #: build/index.js:5
-msgid "Expandable Thumbnail List (Click to Scroll) — Recommended"
+msgid "Max Upload Limit"
 msgstr ""
 
 #: build/index.js:5
-msgid "Highlight on Page (Glowing Borders)"
+msgid "Max Execution Time"
 msgstr ""
 
 #: build/index.js:5
-msgid "Both (Thumbnail List & Highlight Button)"
+msgid "Unlimited"
 msgstr ""
 
 #: build/index.js:5
-msgid "Plugin Data & Retention"
+msgid "PHP Version"
 msgstr ""
 
 #: build/index.js:5
-msgid "Choose whether to preserve or permanently remove plugin tables and settings when uninstalling."
+msgid "WordPress Version"
 msgstr ""
 
 #: build/index.js:5
-msgid "Preserve settings if plugin is removed"
+msgid "Web Server"
 msgstr ""
 
 #: build/index.js:5
-msgid "Keeps all your plugin configurations and optimization records in the database if the plugin is uninstalled."
+msgid ".htaccess supported"
 msgstr ""
 
 #: build/index.js:5
-msgid "Clear all data on uninstall"
+msgid "No .htaccess"
 msgstr ""
 
 #: build/index.js:5
-msgid "Permanently deletes all plugin database tables (capms_media), stored settings, post meta, and scheduled cron jobs when uninstalled. "
+msgid "Uploads folder writable"
 msgstr ""
 
 #: build/index.js:5
-msgid "All plugin data will be deleted on uninstall!"
+msgid "Writable"
 msgstr ""
 
 #: build/index.js:5
-msgid "Note on your media files:"
+msgid "Not writable"
 msgstr ""
 
 #: build/index.js:5
-msgid "Your optimized images, videos, and generated WebP/AVIF/WebM companion files stored in wp-content/uploads/ are never deleted during uninstall to protect your live website."
+msgid "Server Environment Status"
 msgstr ""
 
 #: build/index.js:5
-msgid "How does Captain Media Shield optimize images?"
-msgstr ""
-
-#: build/index.js:5
-msgid "It uses high-performance on-server algorithms (GD / Imagick) to compress images and generate modern WebP and AVIF formats without relying on external cloud APIs or third-party paid subscriptions."
-msgstr ""
-
-#: build/index.js:5
-msgid "Will converting to WebP/AVIF break my existing image URLs?"
-msgstr ""
-
-#: build/index.js:5
-msgid "No! Your original image URLs remain completely intact. Captain Media Shield serves Next Generation WebP/AVIF automatically via .htaccess rewrite rules or <picture> tags for browsers that support them."
-msgstr ""
-
-#: build/index.js:5
-msgid "Can I adjust compression quality for specific images?"
-msgstr ""
-
-#: build/index.js:5
-msgid "Yes! In addition to global settings (default 80%), you can adjust compression quality per image directly from the Media Library list view (using the Quick Quality popup) and the single attachment details screen."
-msgstr ""
-
-#: build/index.js:5
-msgid "Where are original backup images stored and how do I restore?"
-msgstr ""
-
-#: build/index.js:5
-msgid "Original uncompressed files are safely backed up in your wp-content/uploads/capms-backups/ folder. You can click \"Restore\" on any image to instantly bring back the original and remove generated Next Generation files."
-msgstr ""
-
-#: build/index.js:5
-msgid "Does Captain Media Shield support video compression?"
-msgstr ""
-
-#: build/index.js:5
-msgid "Yes! It includes FastStart streaming optimization (moving the MP4 moov atom to the front for instant video playback) and optional WebM conversion with VP9/Opus encoding via on-server ffmpeg."
-msgstr ""
-
-#: build/index.js:5
-msgid "Does Captain Media Shield send my media to external servers?"
-msgstr ""
-
-#: build/index.js:5
-msgid "Never. 100% of the optimization, conversion, and cleanup takes place directly on your own WordPress host server, ensuring zero data leakage, zero monthly quotas, and complete privacy."
-msgstr ""
-
-#: build/index.js:5
-msgid "DISCORD COMMUNITY"
-msgstr ""
-
-#: build/index.js:5
-msgid "Chat with Developers"
-msgstr ""
-
-#: build/index.js:5
-msgid "Join our Discord server to discuss features, get live help, and share feedback with creators."
-msgstr ""
-
-#: build/index.js:5
-msgid "Join Discord"
-msgstr ""
-
-#: build/index.js:5
-msgid "YouTube Video Tutorials"
-msgstr ""
-
-#: build/index.js:5
-msgid "Watch step-by-step visual setup tutorials, feature tours, and walkthroughs."
-msgstr ""
-
-#: build/index.js:5
-msgid "Watch on YouTube"
-msgstr ""
-
-#: build/index.js:5
-msgid "Follow Developer on X"
-msgstr ""
-
-#: build/index.js:5
-msgid "Get immediate updates on upcoming releases, development roadmaps, and tips."
-msgstr ""
-
-#: build/index.js:5
-msgid "Follow on X"
-msgstr ""
-
-#: build/index.js:5
-msgid "CAPTAIN INFOTECH"
-msgstr ""
-
-#: build/index.js:5
-msgid "Facebook Page"
-msgstr ""
-
-#: build/index.js:5
-msgid "Follow Captain InfoTech on Facebook for announcements, news, and community discussions."
-msgstr ""
-
-#: build/index.js:5
-msgid "Visit Facebook Page"
-msgstr ""
-
-#: build/index.js:5
-msgid "Help & Support"
-msgstr ""
-
-#: build/index.js:5
-msgid "Find answers to common questions and get started quickly."
-msgstr ""
-
-#: build/index.js:5
-msgid "Documentation"
-msgstr ""
-
-#: build/index.js:5
-msgid "Read our comprehensive documentation to learn all available optimization and storage features."
-msgstr ""
-
-#: build/index.js:5
-msgid "View Docs"
-msgstr ""
-
-#: build/index.js:5
-msgid "Support Forum"
-msgstr ""
-
-#: build/index.js:5
-msgid "Open a support topic on WordPress.org and our engineering team will get back to you quickly."
-msgstr ""
-
-#: build/index.js:5
-msgid "Get Support"
-msgstr ""
-
-#: build/index.js:5
-msgid "Rate Us"
-msgstr ""
-
-#: build/index.js:5
-msgid "Enjoying faster loading speeds and saved disk space? Leave us a 5-star review on WordPress.org!"
-msgstr ""
-
-#: build/index.js:5
-msgid "Rate Plugin"
-msgstr ""
-
-#: build/index.js:5
-msgid "Community & Social Channels"
-msgstr ""
-
-#: build/index.js:5
-msgid "Join fellow site owners, watch feature video tutorials, and follow developer updates."
-msgstr ""
-
-#: build/index.js:5
-msgid "Video Tutorials"
-msgstr ""
-
-#: build/index.js:5
-msgid "Step-by-step visual guides to get the most out of Captain Media Shield."
-msgstr ""
-
-#: build/index.js:5
-msgid "Click to play tutorial"
-msgstr ""
-
-#: build/index.js:5
-msgid "Privacy Note: Clicking play connects to YouTube (Google LLC) and may send your IP address. No cookies or external requests occur before clicking play."
-msgstr ""
-
-#: build/index.js:5
-msgid "Watch directly on YouTube ↗"
-msgstr ""
-
-#: build/index.js:5
-msgid "Frequently Asked Questions"
-msgstr ""
-
-#: build/index.js:5
-msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
-msgstr ""
-
-#: build/index.js:5
-msgid "Free"
-msgstr ""
-
-#: build/index.js:5
-msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
-msgstr ""
-
-#: build/index.js:5
-msgid "All-in-one free Image & Video Optimizer, WebP/AVIF Converter, Video Compressor, and Server Storage Saver."
-msgstr ""
-
-#: build/index.js:5
-msgid "Active"
-msgstr ""
-
-#: build/index.js:5
-msgid "Display stunning social reviews from Google, Facebook, Yelp, Trustpilot, Tripadvisor, and 6 more platforms, fetched live via official APIs."
-msgstr ""
-
-#: build/index.js:5
-msgid "Add powerful multi-condition filtering (search, tags, categories, price range and more) to any WordPress list or archive."
-msgstr ""
-
-#: build/index.js:5
-msgid "Build WhatsApp-powered chat funnels and click-to-chat buttons to turn website visitors into conversations and leads."
-msgstr ""
-
-#: build/index.js:5
-msgid "Self-hosted live chat for WordPress with an AI agent, canned replies and full conversation history - no monthly subscription."
-msgstr ""
-
-#: build/index.js:5
-msgid "Our Products"
-msgstr ""
-
-#: build/index.js:5
-msgid "Explore our collection of free WordPress plugins."
-msgstr ""
-
-#: build/index.js:5
-msgid "View on WordPress.org"
-msgstr ""
-
-#: build/index.js:5
-msgid "Need Help?"
-msgstr ""
-
-#: build/index.js:5
-msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
-msgstr ""
-
-#: build/index.js:5
-msgid "Switch to Light Mode"
-msgstr ""
-
-#: build/index.js:5
-msgid "Switch to Dark Mode"
-msgstr ""
-
-#: build/index.js:5
-msgid "Toggle navigation menu"
-msgstr ""
-
-#: build/index.js:5
-msgid "Expand sidebar"
-msgstr ""
-
-#: build/index.js:5
-msgid "Collapse sidebar"
-msgstr ""
-
-#: build/index.js:5
-msgid "Bulk Optimizer"
-msgstr ""
-
-#: build/index.js:5
-msgid "Optimization"
-msgstr ""
-
-#: build/index.js:5
-msgid "Images & Formats"
-msgstr ""
-
-#: build/index.js:5
-msgid "Video & Streaming"
-msgstr ""
-
-#: build/index.js:5
-msgid "Storage & System"
+#: build/index.js:6
+msgid "Everything Captain Media Shield needs, checked live on this server."
 msgstr ""
 
 #: build/index.js:5
@@ -2956,17 +2367,1175 @@ msgid "Backup & Retention"
 msgstr ""
 
 #: build/index.js:5
+msgid "Storage Overview"
+msgstr ""
+
+#: build/index.js:5
 msgid "Server Health"
 msgstr ""
 
 #: build/index.js:5
+msgid "Storage & System Health"
+msgstr ""
+
+#: build/index.js:6
+msgid "Deselect all"
+msgstr ""
+
+#: build/index.js:6
+msgid "Select all"
+msgstr ""
+
+#: build/index.js:6
+msgid "Find media that is not used anywhere"
+msgstr ""
+
+#: build/index.js:6
+msgid "Every file is checked against post content, featured images, galleries, widgets, theme settings, page-builder data and custom fields. Anything that looks even possibly in use is left out of the list."
+msgstr ""
+
+#: build/index.js:6
+msgid "Stricter scan: also list files that are only \"attached\" to a post (uploaded there) but not actually used in it"
+msgstr ""
+
+#: build/index.js:6
+msgid "Checking where every file is used"
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan for unused media"
+msgstr ""
+
+#. translators: 1: deleted count, 2: size freed, 3: skipped count
+#: build/index.js:6
+#, js-format
+msgid "Deleted %1$d file(s) and freed %2$s. %3$d file(s) were skipped because they are in use now."
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan was stopped. Run scan again to inspect all media files."
+msgstr ""
+
+#: build/index.js:6
+msgid "No unused media found. Your library looks tidy."
+msgstr ""
+
+#: build/index.js:6
+msgid "Unused files"
+msgstr ""
+
+#: build/index.js:6
+msgid "Could be freed"
+msgstr ""
+
+#: build/index.js:6
+msgid "Originals, thumbnails and our copies"
+msgstr ""
+
+#: build/index.js:6
+msgid "Selected"
+msgstr ""
+
+#. translators: %d: number of selected items.
+#: build/index.js:6
+#, js-format
+msgid "Delete %d selected"
+msgstr ""
+
+#: build/index.js:6
+msgid "Delete unused media?"
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:6
+#, js-format
+msgid "Delete %d file(s)"
+msgstr ""
+
+#: build/index.js:6
+msgid "These files are removed from the Media Library and from the disk, together with their thumbnails and WebP/AVIF copies. Each file is checked once more right before it is deleted."
+msgstr ""
+
+#: build/index.js:6
+msgid "Keep a copy of every original in the backup folder (deleted/)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Find identical files"
+msgstr ""
+
+#: build/index.js:6
+msgid "Files are compared by size first and then by a content fingerprint, so only byte-for-byte identical copies are reported - never \"similar\" images."
+msgstr ""
+
+#: build/index.js:6
+msgid "Comparing file sizes"
+msgstr ""
+
+#: build/index.js:6
+msgid "Fingerprinting possible duplicates"
+msgstr ""
+
+#: build/index.js:6
+msgid "Reading details"
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan for duplicates"
+msgstr ""
+
+#. translators: 1: deleted count, 2: size freed, 3: skipped count
+#: build/index.js:6
+#, js-format
+msgid "Deleted %1$d copy/copies and freed %2$s. %3$d were skipped because they are in use."
+msgstr ""
+
+#: build/index.js:6
+msgid "No duplicate files found."
+msgstr ""
+
+#: build/index.js:6
+msgid "A copy that is still used somewhere is marked \"In use\" and cannot be deleted from here. Replace it in your content with the copy you keep, then scan again."
+msgstr ""
+
+#: build/index.js:6
+msgid "Duplicate groups"
+msgstr ""
+
+#: build/index.js:6
+msgid "Wasted space"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unused extra copies are pre-selected. The copy that is in use (or the oldest one) is kept."
+msgstr ""
+
+#. translators: 1: group number, 2: copies
+#: build/index.js:6
+#, js-format
+msgid "Group %1$d · %2$d identical files"
+msgstr ""
+
+#: build/index.js:6
+msgid "Keep"
+msgstr ""
+
+#: build/index.js:6
+msgid "In use"
+msgstr ""
+
+#: build/index.js:6
+msgid "Delete duplicate copies?"
+msgstr ""
+
+#. translators: %d: number of files
+#: build/index.js:6
+#, js-format
+msgid "Delete %d copy/copies"
+msgstr ""
+
+#: build/index.js:6
+msgid "The selected copies are removed from the Media Library and the disk. Usage is checked again for every file right before it is deleted."
+msgstr ""
+
+#: build/index.js:6
+msgid "Find thumbnail sizes that are no longer registered"
+msgstr ""
+
+#: build/index.js:6
+msgid "Changing themes or removing plugins leaves old thumbnail files behind. This finds files for sizes your site does not register any more and that no content refers to."
+msgstr ""
+
+#: build/index.js:6
+msgid "Looking for thumbnail sizes nothing uses"
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan thumbnails"
+msgstr ""
+
+#. translators: 1: files, 2: size freed
+#: build/index.js:6
+#, js-format
+msgid "Deleted %1$d thumbnail file(s) and freed %2$s."
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan was stopped. Run scan again to inspect thumbnail files."
+msgstr ""
+
+#: build/index.js:6
+msgid "No unused thumbnail sizes found."
+msgstr ""
+
+#: build/index.js:6
+msgid "Images with leftovers"
+msgstr ""
+
+#: build/index.js:6
+msgid "Delete unused thumbnails"
+msgstr ""
+
+#: build/index.js:6
+msgid "Delete unused thumbnails?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Delete thumbnails"
+msgstr ""
+
+#: build/index.js:6
+msgid "Only the leftover thumbnail files (and their WebP/AVIF copies) are removed. The original images are never touched."
+msgstr ""
+
+#: build/index.js:6
+msgid "Keep a copy of thumbnails in backup folder before deleting"
+msgstr ""
+
+#: build/index.js:6
+msgid "Could not load safety copies."
+msgstr ""
+
+#: build/index.js:6
+msgid "Safety Archive (deleted/ folder)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Files preserved during cleanup deletion. If you ever delete something by mistake, you can restore originals directly back to your Media Library or permanently purge the folder."
+msgstr ""
+
+#: build/index.js:6
+msgid "Refreshing…"
+msgstr ""
+
+#: build/index.js:6
+msgid "Refresh"
+msgstr ""
+
+#: build/index.js:6
+msgid "Clear Safety Archive"
+msgstr ""
+
+#: build/index.js:6
+msgid "Archived Files"
+msgstr ""
+
+#: build/index.js:6
+msgid "Safety copies in deleted/"
+msgstr ""
+
+#: build/index.js:6
+msgid "Archive Storage Used"
+msgstr ""
+
+#: build/index.js:6
+msgid "Occupied by safety backups"
+msgstr ""
+
+#: build/index.js:6
+msgid "Safety archive is empty"
+msgstr ""
+
+#: build/index.js:6
+msgid "When you run cleanup with \"Keep a copy of every original in the backup folder (deleted/)\" enabled, your deleted files will be preserved here so you can restore them anytime."
+msgstr ""
+
+#: build/index.js:6
+msgid "File Name"
+msgstr ""
+
+#: build/index.js:6
+msgid "Type"
+msgstr ""
+
+#: build/index.js:6
+msgid "Size"
+msgstr ""
+
+#: build/index.js:6
+msgid "Archived Date"
+msgstr ""
+
+#: build/index.js:6
+msgid "Actions"
+msgstr ""
+
+#: build/index.js:6
+msgid "Thumbnail"
+msgstr ""
+
+#: build/index.js:6
+msgid "Original File"
+msgstr ""
+
+#: build/index.js:6
+msgid "Restored successfully."
+msgstr ""
+
+#: build/index.js:6
+msgid "Restore failed."
+msgstr ""
+
+#: build/index.js:6
+msgid "Restoring…"
+msgstr ""
+
+#: build/index.js:6
+msgid "Clear Safety Archive?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Clearing…"
+msgstr ""
+
+#: build/index.js:6
+msgid "Yes, Permanently Delete All"
+msgstr ""
+
+#: build/index.js:6
+msgid "Safety archive cleared."
+msgstr ""
+
+#: build/index.js:6
+msgid "Are you sure you want to permanently delete all safety copies in the deleted/ backup folder? This action cannot be undone."
+msgstr ""
+
+#: build/index.js:6
+msgid "Unused Media"
+msgstr ""
+
+#: build/index.js:6
+msgid "Duplicate Files"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unused Thumbnails"
+msgstr ""
+
+#: build/index.js:6
+msgid "Safety Archive (deleted/)"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Media Cleanup"
+msgstr ""
+
+#: build/index.js:6
+msgid "Take back disk space: remove files nothing uses, identical copies and leftover thumbnails. Nothing is deleted until you confirm."
+msgstr ""
+
+#: build/index.js:6
+msgid "Play video:"
+msgstr ""
+
+#: build/index.js:6
+msgid "Click to load and play video tutorial"
+msgstr ""
+
+#: build/index.js:6
+msgid "Connecting to YouTube will transmit your IP address to Google LLC."
+msgstr ""
+
+#: build/index.js:6
+msgid "Open on YouTube ↗"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:6
+msgid "Manage WordPress admin bar integration and plugin data retention options."
+msgstr ""
+
+#: build/index.js:6
+msgid "Toolbar & Admin Bar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Control how Captain Media Shield appears in the top WordPress admin bar for administrators."
+msgstr ""
+
+#: build/index.js:6
+msgid "Displays a live Page Media Inspector and status indicator in the top toolbar when logged in as administrator."
+msgstr ""
+
+#: build/index.js:6
+msgid "Unoptimized Images Display Mode"
+msgstr ""
+
+#: build/index.js:6
+msgid "Choose how unoptimized original images on the current page are shown and located in the Page Media Inspector."
+msgstr ""
+
+#: build/index.js:6
+msgid "Expandable Thumbnail List (Click to Scroll) — Recommended"
+msgstr ""
+
+#: build/index.js:6
+msgid "Highlight on Page (Glowing Borders)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Both (Thumbnail List & Highlight Button)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Plugin Data & Retention"
+msgstr ""
+
+#: build/index.js:6
+msgid "Choose whether to preserve or permanently remove plugin tables and settings when uninstalling."
+msgstr ""
+
+#: build/index.js:6
+msgid "Preserve settings if plugin is removed"
+msgstr ""
+
+#: build/index.js:6
+msgid "Keeps all your plugin configurations and optimization records in the database if the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:6
+msgid "Clear all data on uninstall"
+msgstr ""
+
+#: build/index.js:6
+msgid "Permanently deletes all plugin database tables (capms_media), stored settings, post meta, scheduled cron jobs, and original safety backups in wp-content/uploads/captain-ms-backups/ when uninstalled. Live media library files are always kept safe. "
+msgstr ""
+
+#: build/index.js:6
+msgid "All plugin tables and backup archives will be permanently removed on uninstall!"
+msgstr ""
+
+#: build/index.js:6
+msgid "Note on your media files:"
+msgstr ""
+
+#: build/index.js:6
+msgid "Your optimized images, videos, and generated WebP/AVIF/WebM companion files stored in wp-content/uploads/ are never deleted during uninstall to protect your live website."
+msgstr ""
+
+#: build/index.js:6
+msgid "How does Captain Media Shield optimize images?"
+msgstr ""
+
+#: build/index.js:6
+msgid "It uses high-performance on-server algorithms (GD / Imagick) to compress images and generate modern WebP and AVIF formats without relying on external cloud APIs or third-party paid subscriptions."
+msgstr ""
+
+#: build/index.js:6
+msgid "Will converting to WebP/AVIF break my existing image URLs?"
+msgstr ""
+
+#: build/index.js:6
+msgid "No! Your original image URLs remain completely intact. Captain Media Shield serves Next Generation WebP/AVIF automatically via .htaccess rewrite rules or <picture> tags for browsers that support them."
+msgstr ""
+
+#: build/index.js:6
+msgid "Can I adjust compression quality for specific images?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Yes! In addition to global settings (default 80%), you can adjust compression quality per image directly from the Media Library list view (using the Quick Quality popup) and the single attachment details screen."
+msgstr ""
+
+#: build/index.js:6
+msgid "Where are original backup images stored and how do I restore?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Original uncompressed files are safely backed up in your wp-content/uploads/capms-backups/ folder. You can click \"Restore\" on any image to instantly bring back the original and remove generated Next Generation files."
+msgstr ""
+
+#: build/index.js:6
+msgid "Does Captain Media Shield support video compression?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Yes! It includes FastStart streaming optimization (moving the MP4 moov atom to the front for instant video playback) and optional WebM conversion with VP9/Opus encoding via on-server ffmpeg."
+msgstr ""
+
+#: build/index.js:6
+msgid "Does Captain Media Shield send my media to external servers?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Never. 100% of the optimization, conversion, and cleanup takes place directly on your own WordPress host server, ensuring zero data leakage, zero monthly quotas, and complete privacy."
+msgstr ""
+
+#: build/index.js:6
+msgid "DISCORD COMMUNITY"
+msgstr ""
+
+#: build/index.js:6
+msgid "Chat with Developers"
+msgstr ""
+
+#: build/index.js:6
+msgid "Join our Discord server to discuss features, get live help, and share feedback with creators."
+msgstr ""
+
+#: build/index.js:6
+msgid "Join Discord"
+msgstr ""
+
+#: build/index.js:6
+msgid "YouTube Video Tutorials"
+msgstr ""
+
+#: build/index.js:6
+msgid "Watch step-by-step visual setup tutorials, feature tours, and walkthroughs."
+msgstr ""
+
+#: build/index.js:6
+msgid "Watch on YouTube"
+msgstr ""
+
+#: build/index.js:6
+msgid "Follow Developer on X"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get immediate updates on upcoming releases, development roadmaps, and tips."
+msgstr ""
+
+#: build/index.js:6
+msgid "Follow on X"
+msgstr ""
+
+#: build/index.js:6
+msgid "CAPTAIN INFOTECH"
+msgstr ""
+
+#: build/index.js:6
+msgid "Facebook Page"
+msgstr ""
+
+#: build/index.js:6
+msgid "Follow Captain InfoTech on Facebook for announcements, news, and community discussions."
+msgstr ""
+
+#: build/index.js:6
+msgid "Visit Facebook Page"
+msgstr ""
+
+#: build/index.js:6
+msgid "Help & Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "Find answers to common questions and get started quickly."
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Documentation"
+msgstr ""
+
+#: build/index.js:6
+msgid "Read our comprehensive documentation to learn all available optimization and storage features."
+msgstr ""
+
+#: build/index.js:6
+msgid "View Docs"
+msgstr ""
+
+#: build/index.js:6
+msgid "Support Forum"
+msgstr ""
+
+#: build/index.js:6
+msgid "Open a support topic on WordPress.org and our engineering team will get back to you quickly."
+msgstr ""
+
+#: build/index.js:6
+msgid "Get Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rate Us"
+msgstr ""
+
+#: build/index.js:6
+msgid "Enjoying faster loading speeds and saved disk space? Leave us a 5-star review on WordPress.org!"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:6
+msgid "Community & Social Channels"
+msgstr ""
+
+#: build/index.js:6
+msgid "Join fellow site owners, watch feature video tutorials, and follow developer updates."
+msgstr ""
+
+#: build/index.js:6
+msgid "Video Tutorials"
+msgstr ""
+
+#: build/index.js:6
+msgid "Step-by-step visual guides to get the most out of Captain Media Shield."
+msgstr ""
+
+#: build/index.js:6
+msgid "Click to play tutorial"
+msgstr ""
+
+#: build/index.js:6
+msgid "Privacy Note: Clicking play connects to YouTube (Google LLC) and may send your IP address. No cookies or external requests occur before clicking play."
+msgstr ""
+
+#: build/index.js:6
+msgid "Watch directly on YouTube ↗"
+msgstr ""
+
+#: build/index.js:6
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: build/index.js:6
+msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
+msgstr ""
+
+#: build/index.js:6
+msgid "Free"
+msgstr ""
+
+#: build/index.js:6
+msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
+msgstr ""
+
+#: build/index.js:6
+msgid "All-in-one free Image & Video Optimizer, WebP/AVIF Converter, Video Compressor, and Server Storage Saver."
+msgstr ""
+
+#: build/index.js:6
+msgid "Active"
+msgstr ""
+
+#: build/index.js:6
+msgid "Display stunning social reviews from Google, Facebook, Yelp, Trustpilot, Tripadvisor, and 6 more platforms, fetched live via official APIs."
+msgstr ""
+
+#: build/index.js:6
+msgid "Add powerful multi-condition filtering (search, tags, categories, price range and more) to any WordPress list or archive."
+msgstr ""
+
+#: build/index.js:6
+msgid "Build WhatsApp-powered chat funnels and click-to-chat buttons to turn website visitors into conversations and leads."
+msgstr ""
+
+#: build/index.js:6
+msgid "Self-hosted live chat for WordPress with an AI agent, canned replies and full conversation history - no monthly subscription."
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Our Products"
+msgstr ""
+
+#: build/index.js:6
+msgid "Explore our collection of free WordPress plugins."
+msgstr ""
+
+#: build/index.js:6
+msgid "View on WordPress.org"
+msgstr ""
+
+#: build/index.js:6
+msgid "Need Help?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
+msgstr ""
+
+#: build/index.js:6
+msgid "Diagnose System"
+msgstr ""
+
+#: build/index.js:6
+msgid "Inspect GD, Imagick, FFmpeg, Next-Gen WebP/AVIF support, memory limits, and plugin health. Read-only."
+msgstr ""
+
+#: build/index.js:6
+msgid "Get Storage Stats"
+msgstr ""
+
+#: build/index.js:6
+msgid "Inspect library media counts, total space savings, and safety backup disk usage. Read-only."
+msgstr ""
+
+#: build/index.js:6
+msgid "Search and inspect media library files, sizes, and WebP/AVIF formats. Read-only."
+msgstr ""
+
+#: build/index.js:6
+msgid "Scan for unused orphan uploads, duplicate images, and leftover thumbnails. Read-only."
+msgstr ""
+
+#: build/index.js:6
+msgid "Optimize Media"
+msgstr ""
+
+#: build/index.js:6
+msgid "Compress image or video attachments and generate Next-Gen WebP and AVIF files."
+msgstr ""
+
+#: build/index.js:6
+msgid "Restore an optimized image or video back to its original file from safety backup."
+msgstr ""
+
+#: build/index.js:6
+msgid "Permanently delete confirmed orphan files, duplicate images, or leftover thumbnails. Cannot be undone."
+msgstr ""
+
+#: build/index.js:6
+msgid "Turn on Agent Access in the top bar to connect your AI client."
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Click to highlight Agent Access toggle"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Agent Access is Disabled"
+msgstr ""
+
+#: build/index.js:6
+msgid "Turn ON \"Agent Access\" in the top bar above to allow AI assistants to connect and interact with your site."
+msgstr ""
+
+#: build/index.js:6
+msgid "Connect your client"
+msgstr ""
+
+#: build/index.js:6
+msgid "Select your AI tool below to generate an Application Password and setup configuration."
+msgstr ""
+
+#. translators: %s: AI client name
+#: build/index.js:6
+#, js-format
+msgid "Connect this site to %s"
+msgstr ""
+
+#. translators: %s: AI client name
+#: build/index.js:7
+#, js-format
+msgid "Paste this prompt into %s to connect your site. As part of this process, an application password will be created to enable the connection."
+msgstr ""
+
+#: build/index.js:7
+msgid "I understand that clicking "
+msgstr ""
+
+#: build/index.js:7
+msgid "Generate Prompt"
+msgstr ""
+
+#: build/index.js:7
+msgid " will create a WordPress application password for this site."
+msgstr ""
+
+#: build/index.js:7
+msgid "Generating prompt..."
+msgstr ""
+
+#: build/index.js:7
+msgid "Copy prompt"
+msgstr ""
+
+#: build/index.js:7
+msgid "Prefer manual configuration?"
+msgstr ""
+
+#: build/index.js:7
+msgid "Setup Prompt"
+msgstr ""
+
+#: build/index.js:7
+msgid "Prompt copied!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Your setup prompt will appear here after you click Generate Prompt."
+msgstr ""
+
+#: build/index.js:7
+msgid "Open configuration file"
+msgstr ""
+
+#: build/index.js:7
+msgid "Windows"
+msgstr ""
+
+#: build/index.js:7
+msgid "Path copied!"
+msgstr ""
+
+#: build/index.js:7
+msgid "macOS / Linux"
+msgstr ""
+
+#: build/index.js:7
+msgid "Use automatic setup instead"
+msgstr ""
+
+#: build/index.js:7
+msgid "Generate and copy configuration"
+msgstr ""
+
+#. translators: %s: AI client name
+#: build/index.js:7
+#, js-format
+msgid "We'll create an application password and add it to your %s configuration."
+msgstr ""
+
+#: build/index.js:7
+msgid "Application Password:"
+msgstr ""
+
+#: build/index.js:7
+msgid "Password copied!"
+msgstr ""
+
+#. translators: %s: AI client name
+#: build/index.js:7
+#, js-format
+msgid "// %s configuration snippet will generate here..."
+msgstr ""
+
+#: build/index.js:7
+msgid "Generating..."
+msgstr ""
+
+#: build/index.js:7
+msgid "Copy configuration"
+msgstr ""
+
+#: build/index.js:7
+msgid "Generate & Copy configuration"
+msgstr ""
+
+#: build/index.js:7
+msgid "Paste configuration & save file"
+msgstr ""
+
+#: build/index.js:7
+msgid "Add this MCP server configuration block to the config.toml file and save."
+msgstr ""
+
+#: build/index.js:7
+msgid "If the file already contains an \"mcpServers\" block, add this entry inside it. Otherwise paste the full object and save."
+msgstr ""
+
+#. translators: %s: AI client name
+#: build/index.js:7
+#, js-format
+msgid "Restart %s to apply changes."
+msgstr ""
+
+#: build/index.js:7
+msgid "Check connection"
+msgstr ""
+
+#: build/index.js:7
+msgid "Verify that your AI client can communicate with Captain Media Shield."
+msgstr ""
+
+#: build/index.js:7
+msgid "Verified Active"
+msgstr ""
+
+#: build/index.js:7
+msgid "1. Send a test request in your client"
+msgstr ""
+
+#: build/index.js:7
+msgid "Copy this prompt into your configured AI client (Claude, Cursor, Antigravity), then paste its response below so we can verify the connection."
+msgstr ""
+
+#: build/index.js:7
+msgid "Prompt to run in your client"
+msgstr ""
+
+#: build/index.js:7
+msgid "Test prompt copied!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Copy test prompt"
+msgstr ""
+
+#: build/index.js:7
+msgid "2. Paste client response to verify"
+msgstr ""
+
+#: build/index.js:7
+msgid "Paste the JSON response from your AI client here..."
+msgstr ""
+
+#: build/index.js:7
+msgid "Verifying..."
+msgstr ""
+
+#: build/index.js:7
+msgid "Verify Connection"
+msgstr ""
+
+#: build/index.js:7
+msgid "Turn ON \"Agent Access\" in the top bar above to activate external AI interaction with these abilities."
+msgstr ""
+
+#: build/index.js:7
+msgid "Registered Abilities & Permissions"
+msgstr ""
+
+#: build/index.js:7
+msgid "Configure permissions for each ability. Read-only abilities are on by default. Write and Destructive abilities (optimizing, restoring, cleaning media) require explicit activation."
+msgstr ""
+
+#: build/index.js:7
+msgid "Read-only"
+msgstr ""
+
+#: build/index.js:7
+msgid "Write"
+msgstr ""
+
+#: build/index.js:7
+msgid "Destructive"
+msgstr ""
+
+#: build/index.js:7
+msgid "Disable ability"
+msgstr ""
+
+#: build/index.js:7
+msgid "Enable ability"
+msgstr ""
+
+#: build/index.js:7
+msgid "How MCP Works with Captain Media Shield"
+msgstr ""
+
+#: build/index.js:7
+msgid "Understand how AI assistants interact with your WordPress media system safely through natural language."
+msgstr ""
+
+#: build/index.js:7
+msgid "Captain Media Shield natively implements the WordPress Abilities API and Model Context Protocol. It exposes tools to diagnose system health, inspect media library savings, scan for unused orphan files, compress media, and clean storage directly from natural language prompts."
+msgstr ""
+
+#: build/index.js:7
+msgid "Security is strictly enforced: every operation executes under your administrator WordPress credentials via WordPress Application Passwords. No third-party servers ever read or store your database credentials."
+msgstr ""
+
+#: build/index.js:7
+msgid "Turn on Access"
+msgstr ""
+
+#: build/index.js:7
+msgid "Enable agent access in the top bar above. This unlocks the MCP endpoint for your administrator user."
+msgstr ""
+
+#: build/index.js:7
+msgid "Connect Client"
+msgstr ""
+
+#: build/index.js:7
+msgid "Select Cursor, Claude Code, Antigravity, Claude Desktop, or Codex. Use the automatic setup prompt or manual config."
+msgstr ""
+
+#: build/index.js:7
+msgid "Manage & Optimize"
+msgstr ""
+
+#: build/index.js:7
+msgid "Instruct your AI to diagnose server engines, scan for uncompressed files, convert to WebP/AVIF, or purge orphan attachments."
+msgstr ""
+
+#: build/index.js:7
+msgid "Example Prompts to Try"
+msgstr ""
+
+#: build/index.js:7
+msgid "Copy and paste any of these prompts into your connected AI assistant:"
+msgstr ""
+
+#: build/index.js:7
+msgid "Storage Savings"
+msgstr ""
+
+#: build/index.js:7
+msgid "System Health"
+msgstr ""
+
+#: build/index.js:7
+msgid "Media Optimization"
+msgstr ""
+
+#: build/index.js:7
+msgid "Copied to clipboard!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Turn on Agent Access first"
+msgstr ""
+
+#: build/index.js:7
+msgid "Failed to generate application password."
+msgstr ""
+
+#: build/index.js:7
+msgid "Application password generated!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Unable to generate credentials. Please check permissions."
+msgstr ""
+
+#: build/index.js:7
+msgid "Connect AI Client"
+msgstr ""
+
+#: build/index.js:7
+msgid "Abilities & Permissions"
+msgstr ""
+
+#: build/index.js:7
+msgid "Documentation & Guide"
+msgstr ""
+
+#: build/index.js:7
+msgid "Agent Access"
+msgstr ""
+
+#: build/index.js:7
+msgid "Agent access enabled!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Agent access disabled."
+msgstr ""
+
+#: build/index.js:7
+msgid "Click to disable Agent Access"
+msgstr ""
+
+#: build/index.js:7
+msgid "Click to enable Agent Access"
+msgstr ""
+
+#: build/index.js:7
+msgid "Requires WordPress 6.9 or newer (or MCP adapter plugin)."
+msgstr ""
+
+#: build/index.js:7
+msgid "WordPress core Abilities API is introduced in WP 6.9. On earlier versions, install the free WordPress MCP bridge plugin."
+msgstr ""
+
+#: build/index.js:7
+msgid "Application Passwords Notice"
+msgstr ""
+
+#: build/index.js:7
+msgid "Setup prompt copied to clipboard!"
+msgstr ""
+
+#: build/index.js:7
+msgid "TOML configuration copied to clipboard!"
+msgstr ""
+
+#: build/index.js:7
+msgid "JSON configuration copied to clipboard!"
+msgstr ""
+
+#: build/index.js:7
+msgid "Connection verified successfully! Your AI client is connected and ready to optimize media and manage storage."
+msgstr ""
+
+#: build/index.js:7
+msgid "Could not verify response. Please check that the output is valid JSON from the diagnose ability."
+msgstr ""
+
+#: build/index.js:7
+msgid "An error occurred during verification. Please try again."
+msgstr ""
+
+#: build/index.js:7
+msgid "Please paste the JSON response from your client."
+msgstr ""
+
+#: build/index.js:7
+msgid "Turn on Agent Access first to configure individual abilities"
+msgstr ""
+
+#: build/index.js:7
+msgid "Ability settings updated."
+msgstr ""
+
+#: build/index.js:7
+msgid "Switch to Light Mode"
+msgstr ""
+
+#: build/index.js:7
+msgid "Switch to Dark Mode"
+msgstr ""
+
+#: build/index.js:7
+msgid "Toggle navigation menu"
+msgstr ""
+
+#: build/index.js:7
+msgid "Expand sidebar"
+msgstr ""
+
+#: build/index.js:7
+msgid "Collapse sidebar"
+msgstr ""
+
+#: build/index.js:7
+msgid "Bulk Optimizer"
+msgstr ""
+
+#: build/index.js:7
+msgid "Optimization"
+msgstr ""
+
+#: build/index.js:7
+msgid "Storage & System"
+msgstr ""
+
+#: build/index.js:7
+msgid "Storage & Health"
+msgstr ""
+
+#: build/index.js:7
+msgid "General & AI"
+msgstr ""
+
+#: build/index.js:7
+msgid "MCP"
+msgstr ""
+
+#: build/index.js:7
 msgid "Extra Options"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:7
 msgid "Help"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:7
 msgid "VERSION"
 msgstr ""

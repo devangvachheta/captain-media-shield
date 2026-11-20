@@ -67,6 +67,16 @@ if ( ! class_exists( 'Capms_Environment' ) ) {
 		}
 
 		/**
+		 * FFmpeg supported and executable on the server?
+		 *
+		 * @since 1.0.4
+		 * @return bool
+		 */
+		public static function ffmpeg_supported() {
+			return false !== self::get_ffmpeg();
+		}
+
+		/**
 		 * Is a shell function usable (exists and not disabled)?
 		 *
 		 * @since 0.0.1

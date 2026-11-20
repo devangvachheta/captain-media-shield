@@ -75,11 +75,21 @@
             flex: 1;
         }
 
+        a {
+            text-decoration: none !important;
+            &:hover,
+            &:focus,
+            &:visited {
+                text-decoration: none !important;
+            }
+        }
+
         .capms-product-card-actions {
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 8px;
-            margin-top: 6px;
+            margin-top: auto;
+            width: 100%;
         }
     }
 
@@ -118,20 +128,30 @@
         align-items: center;
         justify-content: center;
         gap: 7px;
-        width: 100%;
-        padding: 10px 16px;
+        flex: 1;
+        min-width: 0;
+        padding: 9px 12px;
         border: none;
         border-radius: $rs_small;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.01em;
         cursor: pointer;
+        text-decoration: none !important;
         transition: $transition;
         background: linear-gradient(135deg, #2271b1, #135e96);
-        color: #ffffff;
+        color: #ffffff !important;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        white-space: nowrap;
 
         svg { flex-shrink: 0; }
+
+        &:hover,
+        &:focus,
+        &:visited {
+            text-decoration: none !important;
+            color: #ffffff !important;
+        }
 
         &:hover:not(:disabled) {
             transform: translateY(-1px);
@@ -223,6 +243,12 @@
         }
     }
 
+    .capms-product-card-subactions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
     .capms-product-card-icon-btn {
         display: inline-flex;
         align-items: center;
@@ -236,12 +262,18 @@
         border: 1px solid var(--capms-border);
         border-radius: $rs_small;
         cursor: pointer;
-        text-decoration: none;
+        text-decoration: none !important;
         transition: $transition;
 
         svg {
             opacity: 0.7;
             transition: $transition;
+        }
+
+        &:hover,
+        &:focus,
+        &:visited {
+            text-decoration: none !important;
         }
 
         &:hover {

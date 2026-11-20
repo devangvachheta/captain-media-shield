@@ -4,9 +4,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { __ } from '@wordpress/i18n';
 import { toggleTheme, toggleSidebar } from '../../redux/slice.jsx';
-import { IconDashboard, IconImage, IconVideo, IconBackup, IconBulk, IconHealth, IconDocs, IconDatabase, IconTrash, IconHelp, IconProducts, IconGear } from '../../components/icons.jsx';
+import { IconImage, IconVideo, IconBackup, IconBulk, IconHealth, IconDocs, IconDatabase, IconTrash, IconHelp, IconProducts, IconGear, IconSparkle } from '../../components/icons.jsx';
 
-const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.0.3';
+const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.0.4';
 
 const IconChevron = ( { open } ) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
@@ -72,12 +72,19 @@ const Navigation = () => {
     const sidebarCollapsed = useSelector( state => state.sidebarCollapsed );
     const [ optimizeOpen, setOptimizeOpen ] = useState( true );
     const [ toolsOpen, setToolsOpen ]       = useState( true );
+    const [ generalOpen, setGeneralOpen ]   = useState( true );
     const [ extraOpen, setExtraOpen ]       = useState( true );
     const [ mobileOpen, setMobileOpen ]     = useState( false );
 
     const closeMobile = () => setMobileOpen( false );
 
-    const isActive = ( path ) => ( path === '/' ? location.pathname === '/' : location.pathname.startsWith( path ) );
+    const isActive = ( path ) => {
+        if ( path === '/' ) return ( location.pathname === '/' || location.pathname === '/bulk' );
+        if ( path === '/storage-health' ) {
+            return location.pathname === '/storage-health' || location.pathname === '/storage' || location.pathname === '/backup' || location.pathname === '/health';
+        }
+        return location.pathname.startsWith( path );
+    };
     const linkClass    = ( path ) => `capms-nav-link ${ isActive( path ) ? 'capms-nav-link--active' : '' }`;
     const subLinkClass = ( path ) => `capms-nav-sublink ${ isActive( path ) ? 'capms-nav-sublink--active' : '' }`;
 
@@ -123,11 +130,6 @@ const Navigation = () => {
                 <nav className="capms-navigation-sidebar-menu">
 
                     <Link to="/" className={ linkClass( '/' ) } onClick={ closeMobile }>
-                        <span className="capms-nav-icon"><IconDashboard /></span>
-                        <span className="capms-nav-label">{ __( 'Dashboard', 'captain-media-shield' ) }</span>
-                    </Link>
-
-                    <Link to="/bulk" className={ linkClass( '/bulk' ) } onClick={ closeMobile }>
                         <span className="capms-nav-icon"><IconBulk /></span>
                         <span className="capms-nav-label">{ __( 'Bulk Optimizer', 'captain-media-shield' ) }</span>
                     </Link>
@@ -146,11 +148,11 @@ const Navigation = () => {
                             <div className="capms-nav-group-items">
                                 <Link to="/images" className={ subLinkClass( '/images' ) } onClick={ closeMobile }>
                                     <span className="capms-nav-icon"><IconImage /></span>
-                                    <span>{ __( 'Images & Formats', 'captain-media-shield' ) }</span>
+                                    <span>{ __( 'Image Settings', 'captain-media-shield' ) }</span>
                                 </Link>
                                 <Link to="/videos" className={ subLinkClass( '/videos' ) } onClick={ closeMobile }>
                                     <span className="capms-nav-icon"><IconVideo /></span>
-                                    <span>{ __( 'Video & Streaming', 'captain-media-shield' ) }</span>
+                                    <span>{ __( 'Video Settings', 'captain-media-shield' ) }</span>
                                 </Link>
                             </div>
                         ) }
@@ -168,21 +170,37 @@ const Navigation = () => {
                         </button>
                         { ( toolsOpen || sidebarCollapsed ) && (
                             <div className="capms-nav-group-items">
-                                <Link to="/backup" className={ subLinkClass( '/backup' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconBackup /></span>
-                                    <span>{ __( 'Backup & Retention', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/storage" className={ subLinkClass( '/storage' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconDatabase /></span>
-                                    <span>{ __( 'Storage Report', 'captain-media-shield' ) }</span>
-                                </Link>
                                 <Link to="/cleanup" className={ subLinkClass( '/cleanup' ) } onClick={ closeMobile }>
                                     <span className="capms-nav-icon"><IconTrash /></span>
                                     <span>{ __( 'Media Cleanup', 'captain-media-shield' ) }</span>
                                 </Link>
-                                <Link to="/health" className={ subLinkClass( '/health' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconHealth /></span>
-                                    <span>{ __( 'Server Health', 'captain-media-shield' ) }</span>
+                                <Link to="/storage-health" className={ subLinkClass( '/storage-health' ) } onClick={ closeMobile }>
+                                    <span className="capms-nav-icon"><IconDatabase /></span>
+                                    <span>{ __( 'Storage & Health', 'captain-media-shield' ) }</span>
+                                </Link>
+                            </div>
+                        ) }
+                    </div>
+
+                    <div className="capms-nav-group">
+                        <button
+                            type="button"
+                            className={ `capms-nav-group-header ${ generalOpen ? 'capms-nav-group-header--open' : '' }` }
+                            aria-expanded={ generalOpen }
+                            onClick={ () => setGeneralOpen( ( o ) => ! o ) }
+                        >
+                            <span className="capms-nav-group-label">{ __( 'General & AI', 'captain-media-shield' ) }</span>
+                            <span className="capms-nav-group-chevron"><IconChevron open={ generalOpen } /></span>
+                        </button>
+                        { ( generalOpen || sidebarCollapsed ) && (
+                            <div className="capms-nav-group-items">
+                                <Link to="/mcp" className={ subLinkClass( '/mcp' ) } onClick={ closeMobile }>
+                                    <span className="capms-nav-icon"><IconSparkle width="16" height="16" /></span>
+                                    <span>{ __( 'MCP', 'captain-media-shield' ) }</span>
+                                </Link>
+                                <Link to="/docs/overview" className={ subLinkClass( '/docs' ) } onClick={ closeMobile }>
+                                    <span className="capms-nav-icon"><IconDocs /></span>
+                                    <span>{ __( 'Documentation', 'captain-media-shield' ) }</span>
                                 </Link>
                             </div>
                         ) }
@@ -203,10 +221,6 @@ const Navigation = () => {
                                 <Link to="/settings" className={ subLinkClass( '/settings' ) } onClick={ closeMobile }>
                                     <span className="capms-nav-icon"><IconGear /></span>
                                     <span>{ __( 'Settings', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/docs/overview" className={ subLinkClass( '/docs' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconDocs /></span>
-                                    <span>{ __( 'Documentation', 'captain-media-shield' ) }</span>
                                 </Link>
                                 <Link to="/help" className={ subLinkClass( '/help' ) } onClick={ closeMobile }>
                                     <span className="capms-nav-icon"><IconHelp /></span>

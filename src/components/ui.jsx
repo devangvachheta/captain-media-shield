@@ -87,23 +87,33 @@ export const TabBar = ( { tabs, activeTab, onChange, className = '' } ) => (
     </div>
 );
 
-export const Section = ( { icon, title, description, badge, children } ) => (
-    <div className="capms-settings-section">
-        <div className="capms-settings-section-header">
-            { icon && <span className="capms-settings-section-icon">{ icon }</span> }
-            <div className="capms-section-head-text">
-                <h3 className="capms-settings-section-title">
-                    { title }
-                    { badge }
-                </h3>
-                { description && <p className="capms-settings-section-desc">{ description }</p> }
-            </div>
+export const Section = ( { icon, title, description, badge, actions, children } ) => {
+    const hasHeader = !! ( title || icon || description || actions );
+    return (
+        <div className="capms-settings-section">
+            { hasHeader && (
+                <div className="capms-settings-section-header">
+                    { icon && <span className="capms-settings-section-icon">{ icon }</span> }
+                    <div className="capms-section-head-text">
+                        { title && (
+                            <h3 className="capms-settings-section-title">
+                                { title }
+                                { badge }
+                            </h3>
+                        ) }
+                        { description && <p className="capms-settings-section-desc">{ description }</p> }
+                    </div>
+                    { actions && <div className="capms-settings-section-actions">{ actions }</div> }
+                </div>
+            ) }
+            { children && (
+                <div className="capms-section-rows">
+                    { children }
+                </div>
+            ) }
         </div>
-        <div className="capms-section-rows">
-            { children }
-        </div>
-    </div>
-);
+    );
+};
 
 export const Switcher = ( { checked, onChange, disabled, danger, label } ) => (
     <button

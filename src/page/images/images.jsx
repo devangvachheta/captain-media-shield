@@ -53,7 +53,7 @@ const Images = () => {
     if ( ! draft ) {
         return (
             <div className="capms-settings-wrapper">
-                <PageHeader title={ __( 'Image Optimization & Formats', 'captain-media-shield' ) } />
+                <PageHeader title={ __( 'Image Settings', 'captain-media-shield' ) } />
                 <Skeleton height={ 220 } />
                 <Skeleton height={ 160 } />
             </div>
@@ -69,7 +69,7 @@ const Images = () => {
     return (
         <div className="capms-settings-wrapper">
             <PageHeader
-                title={ __( 'Image Optimization & Formats', 'captain-media-shield' ) }
+                title={ __( 'Image Settings', 'captain-media-shield' ) }
                 subtitle={ __( 'Compress, resize and convert every image to Next Generation formats - right on your own server.', 'captain-media-shield' ) }
                 saveProps={ { dirty, saving, onSave: save, onReset: reset, onDiscard: discard, message, messageTone: tone } }
             />
@@ -82,8 +82,8 @@ const Images = () => {
                     <>
                         <Section
                             icon={ <IconLayers /> }
-                            title={ __( 'Next Generation Formats', 'captain-media-shield' ) }
-                            description={ __( 'A WebP / AVIF copy is created for the original and every thumbnail size. A copy is only kept when it is smaller than the source.', 'captain-media-shield' ) }
+                            title={ __( 'Next Generation Formats & Quality', 'captain-media-shield' ) }
+                            description={ __( 'A WebP / AVIF copy is created for the original and every thumbnail size. Configure automated conversion, compression quality, and metadata stripping.', 'captain-media-shield' ) }
                         >
                             <ToggleRow
                                 label={ __( 'Optimize images on upload', 'captain-media-shield' ) }
@@ -100,7 +100,6 @@ const Images = () => {
                                 extra={ ! support.webp && <Pill tone="orange">{ __( 'Not supported by server', 'captain-media-shield' ) }</Pill> }
                             />
                             <ToggleRow
-                                last
                                 label={ __( 'Enable AVIF Conversion', 'captain-media-shield' ) }
                                 hint={ __( 'Up to 50% smaller than JPEG. Needs Imagick or GD built with AVIF support.', 'captain-media-shield' ) }
                                 checked={ !! draft.avif_enabled }
@@ -108,13 +107,12 @@ const Images = () => {
                                 disabled={ ! support.avif }
                                 extra={ ! support.avif && <Pill tone="orange">{ __( 'Not supported by server', 'captain-media-shield' ) }</Pill> }
                             />
-                        </Section>
-
-                        <Section
-                            icon={ <IconSliders /> }
-                            title={ __( 'Compression Quality', 'captain-media-shield' ) }
-                            description={ __( 'Applies to recompressed JPEGs, generated thumbnails and WebP/AVIF output.', 'captain-media-shield' ) }
-                        >
+                            <ToggleRow
+                                label={ __( 'Strip EXIF & GPS Metadata', 'captain-media-shield' ) }
+                                hint={ __( 'Photos are auto-rotated first, so removing the orientation tag never leaves them sideways.', 'captain-media-shield' ) }
+                                checked={ !! draft.strip_metadata }
+                                onChange={ ( v ) => set( 'strip_metadata', v ) }
+                            />
                             <Row
                                 last
                                 stacked
@@ -137,20 +135,6 @@ const Images = () => {
                                     </div>
                                 </div>
                             </Row>
-                        </Section>
-
-                        <Section
-                            icon={ <IconShield /> }
-                            title={ __( 'Privacy & Metadata', 'captain-media-shield' ) }
-                            description={ __( 'Camera details, GPS location and editing history are removed losslessly - pixels are not touched, the colour profile is kept.', 'captain-media-shield' ) }
-                        >
-                            <ToggleRow
-                                last
-                                label={ __( 'Strip EXIF & GPS Metadata', 'captain-media-shield' ) }
-                                hint={ __( 'Photos are auto-rotated first, so removing the orientation tag never leaves them sideways.', 'captain-media-shield' ) }
-                                checked={ !! draft.strip_metadata }
-                                onChange={ ( v ) => set( 'strip_metadata', v ) }
-                            />
                         </Section>
                     </>
                 ) }

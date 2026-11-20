@@ -279,6 +279,20 @@ if ( ! class_exists( 'Capms_Stats' ) ) {
 		}
 
 		/**
+		 * Image and video processed count breakdown.
+		 *
+		 * @since 1.0.4
+		 * @return array
+		 */
+		public static function get_counts() {
+			$summary = self::get_summary();
+			return array(
+				'image' => isset( $summary['images'] ) ? $summary['images'] : array(),
+				'video' => isset( $summary['videos'] ) ? $summary['videos'] : array(),
+			);
+		}
+
+		/**
 		 * Most recently processed rows (for the dashboard activity list).
 		 *
 		 * @since 0.0.1

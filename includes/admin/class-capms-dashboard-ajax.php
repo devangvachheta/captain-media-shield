@@ -93,6 +93,18 @@ if ( ! class_exists( 'Capms_Dashboard_Ajax' ) ) {
 				case 'get_nginx_snippet':
 					$response = $this->get_nginx_snippet();
 					break;
+				case 'get_mcp_settings':
+					$response = $this->get_mcp_settings();
+					break;
+				case 'generate_mcp_credentials':
+					$response = $this->generate_mcp_credentials();
+					break;
+				case 'validate_mcp_response':
+					$response = $this->validate_mcp_response();
+					break;
+				case 'set_mcp_setting':
+					$response = $this->set_mcp_setting();
+					break;
 				case 'cleanup_ids':
 				case 'cleanup_scan':
 				case 'cleanup_delete':
@@ -260,8 +272,10 @@ if ( ! class_exists( 'Capms_Dashboard_Ajax' ) ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				$done = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(p.ID) FROM {$wpdb->posts} p INNER JOIN {$table} m ON m.attachment_id = p.ID WHERE p.post_type = 'attachment' AND p.post_mime_type IN ($placeholders) AND m.status = 'optimized'", $mimes ) );
 
+				// Only failed and skipped files (e.g. exclude rules) are excluded from the default remaining count.
+				// Restored files are unoptimized and should be counted in remaining so they can be bulk-optimized.
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-				$excluded = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(p.ID) FROM {$wpdb->posts} p INNER JOIN {$table} m ON m.attachment_id = p.ID WHERE p.post_type = 'attachment' AND p.post_mime_type IN ($placeholders) AND m.status IN ('failed', 'skipped', 'restored')", $mimes ) );
+				$excluded = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(p.ID) FROM {$wpdb->posts} p INNER JOIN {$table} m ON m.attachment_id = p.ID WHERE p.post_type = 'attachment' AND p.post_mime_type IN ($placeholders) AND m.status IN ('failed', 'skipped')", $mimes ) );
 
 				$counts[ $type ] = array(
 					'total'     => $total,
@@ -524,6 +538,219 @@ if ( ! class_exists( 'Capms_Dashboard_Ajax' ) ) {
 				'',
 				$last
 			);
+		}
+
+		/**
+		 * Fetch MCP configuration and server status.
+		 *
+		 * @since 1.0.4
+		 * @return array
+		 */
+		public function get_mcp_settings() {
+			$settings = get_option( 'capms_mcp_settings', array() );
+			$settings = is_array( $settings ) ? $settings : array();
+
+			$user_id   = get_current_user_id();
+			$user      = wp_get_current_user();
+			$site_name = get_bloginfo( 'name' );
+
+			$can_app_pwd     = class_exists( 'WP_Application_Passwords' );
+			$app_pwd_warning = null;
+			if ( ! $can_app_pwd ) {
+				$app_pwd_warning = __( 'Application passwords are not available on this site.', 'captain-media-shield' );
+			} elseif ( function_exists( 'wp_is_application_passwords_available' ) && ! wp_is_application_passwords_available() ) {
+				$can_app_pwd     = false;
+				$app_pwd_warning = __( 'Application passwords are not available on this site. Your site may require HTTPS, or a plugin may have disabled them.', 'captain-media-shield' );
+			} elseif ( $user && function_exists( 'wp_is_application_password_available_for_user' ) && ! wp_is_application_password_available_for_user( $user ) ) {
+				$can_app_pwd     = false;
+				$app_pwd_warning = __( 'Application passwords are turned off for your user account. Enable them on your profile page before connecting.', 'captain-media-shield' );
+			}
+
+			$test_completed = get_user_meta( $user_id, 'capms_mcp_test_completed', true );
+
+			$data = array(
+				'settings'                          => $settings,
+				'site_name'                         => $site_name,
+				'site_url'                          => site_url(),
+				'rest_url'                          => rest_url(),
+				'server_url'                        => rest_url( 'captain-media-shield/v1/mcp/' ),
+				'server_name'                       => ( sanitize_title( $site_name ) ? sanitize_title( $site_name ) . '-captain-media-shield' : 'captain-media-shield' ),
+				'has_elementor_mcp'                 => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ),
+				'current_user_login'                => $user && $user->exists() ? $user->user_login : '',
+				'test_completed'                    => ! empty( $test_completed ) ? $test_completed : null,
+				'can_generate_application_password' => $can_app_pwd,
+				'application_password_warning'      => $app_pwd_warning,
+			);
+
+			return $this->capms_set_response( true, 'MCP settings fetched.', 'MCP settings fetched.', $data );
+		}
+
+		/**
+		 * Generate Application Password credentials for MCP client.
+		 *
+		 * @since 1.0.4
+		 * @return array
+		 */
+		public function generate_mcp_credentials() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return $this->capms_set_response( false, 'Forbidden', 'You are not allowed to generate credentials.' );
+			}
+
+			$user = wp_get_current_user();
+			if ( ! $user || ! $user->exists() ) {
+				return $this->capms_set_response( false, 'Invalid user', 'Could not determine the current user.' );
+			}
+
+			if ( ! class_exists( 'WP_Application_Passwords' ) ) {
+				return $this->capms_set_response( false, 'Application passwords unavailable', 'Application passwords are not available on this site.' );
+			}
+
+			$client = ! empty( $_POST['client'] ) ? sanitize_text_field( wp_unslash( $_POST['client'] ) ) : 'cursor';
+
+			// Revoke previous application passwords generated for Captain Media Shield to prevent stale keys.
+			$existing_passwords = WP_Application_Passwords::get_user_application_passwords( $user->ID );
+			if ( ! empty( $existing_passwords ) && is_array( $existing_passwords ) ) {
+				foreach ( $existing_passwords as $app_pwd ) {
+					if ( isset( $app_pwd['name'] ) && 0 === strpos( $app_pwd['name'], 'Captain Media Shield MCP' ) && ! empty( $app_pwd['uuid'] ) ) {
+						WP_Application_Passwords::delete_application_password( $user->ID, $app_pwd['uuid'] );
+					}
+				}
+			}
+
+			$created = WP_Application_Passwords::create_new_application_password(
+				$user->ID,
+				array(
+					'name' => sprintf(
+						'Captain Media Shield MCP - %s (%s)',
+						ucwords( str_replace( '-', ' ', $client ) ),
+						gmdate( 'Y-m-d H:i:s' )
+					),
+				)
+			);
+
+			if ( is_wp_error( $created ) ) {
+				return $this->capms_set_response( false, $created->get_error_message(), $created->get_error_message() );
+			}
+
+			list( $password ) = $created;
+			$site_name        = get_bloginfo( 'name' );
+			$username         = $user->user_login;
+			$chunked_pwd      = WP_Application_Passwords::chunk_password( $password );
+			$server_url       = rest_url( 'captain-media-shield/v1/mcp/' );
+			$server_name      = ( sanitize_title( $site_name ) ? sanitize_title( $site_name ) . '-captain-media-shield' : 'captain-media-shield' );
+			$encoded_creds    = base64_encode( $username . ':' . $password );
+
+			return $this->capms_set_response(
+				true,
+				'Credentials generated.',
+				'Credentials generated.',
+				array(
+					'username'           => $username,
+					'password'           => $chunked_pwd,
+					'serverUrl'          => $server_url,
+					'serverName'         => $server_name,
+					'encodedCredentials' => $encoded_creds,
+					'client'             => $client,
+				)
+			);
+		}
+
+		/**
+		 * Validate client test response.
+		 *
+		 * @since 1.0.4
+		 * @return array
+		 */
+		public function validate_mcp_response() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return $this->capms_set_response( false, 'Forbidden', 'Permission denied.' );
+			}
+
+			$response_raw = isset( $_POST['response'] ) ? wp_unslash( $_POST['response'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$trimmed      = trim( (string) $response_raw );
+
+			if ( '' === $trimmed ) {
+				return $this->capms_set_response( false, 'Empty response', 'Please paste the response from your AI client.' );
+			}
+
+			$candidate = $trimmed;
+			if ( preg_match( '/```(?:json)?\s*(.*?)```/is', $trimmed, $matches ) ) {
+				$candidate = trim( $matches[1] );
+			}
+
+			$decoded = json_decode( $candidate, true );
+			if ( null === $decoded && ( 0 === strpos( $candidate, '{' ) || 0 === strpos( $candidate, '[' ) ) ) {
+				return $this->capms_set_response( false, 'Invalid JSON', 'The pasted response could not be parsed as valid JSON.' );
+			}
+
+			// Verify that the response contains authentic diagnose output from Captain Media Shield.
+			$is_genuine = false;
+			if ( is_array( $decoded ) ) {
+				if ( ( isset( $decoded['plugin'] ) && false !== stripos( $decoded['plugin'], 'Captain Media Shield' ) ) ||
+					( isset( $decoded['status'] ) && 'success' === $decoded['status'] && isset( $decoded['gd_extension'] ) ) ) {
+					$is_genuine = true;
+				} elseif ( isset( $decoded['result']['content'][0]['text'] ) ) {
+					$inner_text = (string) $decoded['result']['content'][0]['text'];
+					$inner_json = json_decode( $inner_text, true );
+					if ( is_array( $inner_json ) && ( isset( $inner_json['plugin'] ) || isset( $inner_json['gd_extension'] ) ) ) {
+						$is_genuine = true;
+					} elseif ( false !== stripos( $inner_text, 'Captain Media Shield' ) ) {
+						$is_genuine = true;
+					}
+				}
+			} elseif ( false !== stripos( $candidate, 'Captain Media Shield' ) && ( false !== stripos( $candidate, 'gd_extension' ) || false !== stripos( $candidate, 'diagnose' ) || false !== stripos( $candidate, 'version' ) ) ) {
+				$is_genuine = true;
+			}
+
+			if ( ! $is_genuine ) {
+				return $this->capms_set_response(
+					false,
+					'Verification failed',
+					'The pasted response does not match the expected Captain Media Shield diagnose output. Please ensure the diagnose ability executed successfully in your MCP client.'
+				);
+			}
+
+			$user_id   = get_current_user_id();
+			$test_data = array(
+				'completed' => true,
+				'timestamp' => time(),
+			);
+
+			update_user_meta( $user_id, 'capms_mcp_test_completed', $test_data );
+
+			return $this->capms_set_response(
+				true,
+				'Connection verified!',
+				'Your MCP connection was tested and verified successfully.',
+				$test_data
+			);
+		}
+
+		/**
+		 * Save single MCP/global setting key.
+		 *
+		 * @since 1.0.4
+		 * @return array
+		 */
+		public function set_mcp_setting() {
+			$key   = ! empty( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+			$value = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : '';
+
+			if ( empty( $key ) ) {
+				return $this->capms_set_response( false, 'Missing key.', 'Setting key is required.' );
+			}
+
+			if ( 0 !== strpos( $key, 'mcp_' ) || ! preg_match( '/^mcp_[a-z0-9_]+$/', $key ) ) {
+				return $this->capms_set_response( false, 'Invalid key.', 'Only mcp_* settings are permitted.' );
+			}
+
+			$current = get_option( 'capms_mcp_settings', array() );
+			$current = is_array( $current ) ? $current : array();
+
+			$current[ $key ] = $value;
+			update_option( 'capms_mcp_settings', $current );
+
+			return $this->capms_set_response( true, 'Setting saved.', 'Setting saved.', array( 'key' => $key, 'value' => $value ) );
 		}
 
 		/**

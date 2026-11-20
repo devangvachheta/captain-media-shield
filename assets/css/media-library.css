@@ -6,28 +6,37 @@
    1. ATTACHMENT MODAL & DETAILS (upload.php?item=... / media popup)
    ══════════════════════════════════════════════════════════════════ */
 
+.compat-field-capms_status th.label,
 .media-sidebar .compat-field-capms_status th.label,
 .attachment-details .compat-field-capms_status th.label,
 .compat-attachment-fields .compat-field-capms_status th.label,
-.media-frame .compat-field-capms_status th.label {
+.media-frame .compat-field-capms_status th.label,
+.elementor-modal .compat-field-capms_status th.label {
     display: none !important;
 }
 
+.compat-field-capms_status td.field,
 .media-sidebar .compat-field-capms_status td.field,
 .attachment-details .compat-field-capms_status td.field,
 .compat-attachment-fields .compat-field-capms_status td.field,
-.media-frame .compat-field-capms_status td.field {
-    width: 100%;
-    max-width: 100%;
-    padding: 0;
-    margin: 0;
+.media-frame .compat-field-capms_status td.field,
+.elementor-modal .compat-field-capms_status td.field {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    float: none !important;
 }
 
+.compat-field-capms_status,
 .media-sidebar .compat-field-capms_status,
 .attachment-details .compat-field-capms_status,
-.compat-attachment-fields .compat-field-capms_status {
+.compat-attachment-fields .compat-field-capms_status,
+.elementor-modal .compat-field-capms_status {
     border-top: 1px solid #f1f5f9;
     padding-top: 6px;
+    width: 100% !important;
+    display: block !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════

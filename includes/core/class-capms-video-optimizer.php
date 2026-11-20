@@ -665,7 +665,7 @@ if ( ! class_exists( 'Capms_Video_Optimizer' ) ) {
 
 			if ( 0 !== $code ) {
 				$tail = trim( implode( ' ', array_slice( $output, -3 ) ) );
-				/* translators: %s: last lines of the ffmpeg error output */
+				/* translators: %s: last lines of ffmpeg error */
 				return new WP_Error( 'capms_ffmpeg_failed', sprintf( __( 'FFmpeg failed: %s', 'captain-media-shield' ), sanitize_text_field( $tail ) ) );
 			}
 

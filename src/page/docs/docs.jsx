@@ -11,9 +11,9 @@ const T = 'captain-media-shield';
 const DOC_LINKS = [
     { path: '/docs/overview',        label: __( 'Overview & Quick Start', T ) },
     { path: '/docs/dashboard',       label: __( 'Understanding the Dashboard', T ) },
-    { path: '/docs/images',          label: __( 'Images & Formats Settings', T ) },
+    { path: '/docs/images',          label: __( 'Image Settings', T ) },
     { path: '/docs/webp-avif',       label: __( 'How WebP and AVIF Work', T ) },
-    { path: '/docs/videos',          label: __( 'Video & Streaming', T ) },
+    { path: '/docs/videos',          label: __( 'Video Settings', T ) },
     { path: '/docs/bulk',            label: __( 'Bulk Optimizer', T ) },
     { path: '/docs/delivery',        label: __( 'Serving WebP and AVIF', T ) },
     { path: '/docs/backups',         label: __( 'Backup & Retention', T ) },
