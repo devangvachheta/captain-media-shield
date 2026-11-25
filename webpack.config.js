@@ -13,6 +13,12 @@ module.exports = {
 	},
 	optimization: {
 		...defaultConfig.optimization,
+		minimizer: ( defaultConfig.optimization.minimizer || [] ).map( ( plugin ) => {
+			if ( plugin && plugin.constructor && plugin.constructor.name === 'TerserPlugin' ) {
+				plugin.options = { ...plugin.options, parallel: false };
+			}
+			return plugin;
+		} ),
 		splitChunks: {
 			...defaultConfig.optimization.splitChunks,
 			cacheGroups: {

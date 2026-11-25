@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PageHeader } from '../../components/ui.jsx';
-import { CLIENTS, ABILITIES, TEST_PROMPT } from './constants.js';
+import { CLIENTS, ABILITIES } from './constants.js';
 import ConnectTab from './tabs/ConnectTab.jsx';
 import AbilitiesTab from './tabs/AbilitiesTab.jsx';
 import DocsTab from './tabs/DocsTab.jsx';
@@ -10,7 +9,6 @@ import './mcp.scss';
 const Mcp = () => {
     const abilitiesSupported = typeof capms_data !== 'undefined' && !! capms_data.abilities_supported;
     const adapterActive      = typeof capms_data !== 'undefined' && !! capms_data.mcp_adapter_active;
-    const hasElementorMcp    = typeof capms_data !== 'undefined' && !! capms_data.has_elementor_mcp;
 
     const [ activeTab, setActiveTab ]           = useState( 'connect' ); // 'connect' | 'abilities' | 'docs'
     const [ selectedClient, setSelectedClient ] = useState( 'cursor' );

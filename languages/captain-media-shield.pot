@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Media Shield 1.0.4\n"
+"Project-Id-Version: Captain Media Shield 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-media-shield\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T05:36:31+00:00\n"
+"POT-Creation-Date: 2026-11-25T08:15:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-media-shield\n"
@@ -19,8 +19,8 @@ msgstr ""
 #: includes/admin/class-capms-abilities.php:138
 #: includes/admin/class-capms-admin-bar.php:152
 #: includes/admin/class-capms-deactivate-feedback.php:105
-#: includes/admin/class-capms-menu.php:74
-#: includes/admin/class-capms-menu.php:75
+#: includes/admin/class-capms-menu.php:76
+#: includes/admin/class-capms-menu.php:77
 #: build/index.js:7
 msgid "Captain Media Shield"
 msgstr ""
@@ -305,6 +305,44 @@ msgstr ""
 msgid "Successfully processed %d image(s)!"
 msgstr ""
 
+#: includes/admin/class-capms-black-friday-banner.php:488
+msgid "Smart Media Optimizer & Compression"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:497
+msgid "Black Friday"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:500
+msgid "Flat"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:501
+#: build/index.js:6
+#: build/index.js:7
+msgid "20% OFF"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:508
+msgid "Grab Deal"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:514
+msgid "Get All Captain Plugins Bundle with 20% OFF"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:515
+msgid "Bundle Deal"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:517
+msgid "Dismiss Black Friday banner"
+msgstr ""
+
+#: includes/admin/class-capms-black-friday-banner.php:517
+msgid "Dismiss"
+msgstr ""
+
 #: includes/admin/class-capms-dashboard-ajax.php:59
 msgid "Invalid nonce."
 msgstr ""
@@ -404,9 +442,10 @@ msgstr ""
 #: includes/admin/class-capms-deactivate-feedback.php:98
 #: includes/admin/class-capms-media-library.php:990
 #: includes/admin/class-capms-media-library.php:1187
-#: includes/admin/class-capms-rating-prompt.php:165
-#: includes/admin/class-capms-rating-prompt.php:257
+#: includes/admin/class-capms-rating-prompt.php:193
+#: includes/admin/class-capms-rating-prompt.php:285
 #: build/index.js:1
+#: build/index.js:7
 msgid "Close"
 msgstr ""
 
@@ -913,93 +952,124 @@ msgstr ""
 msgid "Got It"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:92
-msgid "Dashboard"
+#: includes/admin/class-capms-menu.php:87
+#: includes/admin/class-capms-menu.php:88
+#: build/index.js:7
+msgid "Upgrade Now"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:145
+#: includes/admin/class-capms-menu.php:125
+#: build/index.js:6
+#: build/index.js:7
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-capms-menu.php:134
+#: build/index.js:6
+#: build/index.js:7
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/admin/class-capms-menu.php:158
+#: build/index.js:6
+msgid "Video Tutorials"
+msgstr ""
+
+#: includes/admin/class-capms-menu.php:163
+msgid "Join Community"
+msgstr ""
+
+#: includes/admin/class-capms-menu.php:168
+msgid "Request Feature"
+msgstr ""
+
+#: includes/admin/class-capms-menu.php:173
+msgid "Support"
+msgstr ""
+
+#: includes/admin/class-capms-rating-prompt.php:173
 msgid "Sending…"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:146
+#: includes/admin/class-capms-rating-prompt.php:174
 msgid "Thank you! ❤️"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:171
+#: includes/admin/class-capms-rating-prompt.php:199
 msgid "Feedback"
 msgstr ""
 
 #. translators: %s: Plugin name
-#: includes/admin/class-capms-rating-prompt.php:175
+#: includes/admin/class-capms-rating-prompt.php:203
 #, php-format
 msgid "How is your experience with %s?"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:179
+#: includes/admin/class-capms-rating-prompt.php:207
 msgid "Your feedback helps us build a better product!"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:183
+#: includes/admin/class-capms-rating-prompt.php:211
 msgid "Rate 1 to 5"
 msgstr ""
 
 #. translators: %d: rating score from 1 to 5
-#: includes/admin/class-capms-rating-prompt.php:187
+#: includes/admin/class-capms-rating-prompt.php:215
 #, php-format
 msgid "Rate %d of 5"
 msgstr ""
 
 #. translators: %s: admin email
-#: includes/admin/class-capms-rating-prompt.php:201
+#: includes/admin/class-capms-rating-prompt.php:229
 #, php-format
 msgid "Allow sharing email (%s) & site URL to follow up on feedback."
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:208
+#: includes/admin/class-capms-rating-prompt.php:236
 msgid "Maybe Later"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:211
+#: includes/admin/class-capms-rating-prompt.php:239
 msgid "Don't show again"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:219
+#: includes/admin/class-capms-rating-prompt.php:247
 msgid "Thank You! 🎉"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:221
+#: includes/admin/class-capms-rating-prompt.php:249
 msgid "Would you mind helping us with a review?"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:224
+#: includes/admin/class-capms-rating-prompt.php:252
 msgid "Positive reviews on WordPress.org motivate us and help others discover Captain Media Shield!"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:230
+#: includes/admin/class-capms-rating-prompt.php:258
 msgid "⭐ Leave a 5-Star Review"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:233
+#: includes/admin/class-capms-rating-prompt.php:261
 msgid "I've already done it / Done"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:241
+#: includes/admin/class-capms-rating-prompt.php:269
 msgid "We appreciate it"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:243
+#: includes/admin/class-capms-rating-prompt.php:271
 msgid "How can we make it better?"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:246
+#: includes/admin/class-capms-rating-prompt.php:274
 msgid "Tell us what was missing or what we should improve:"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:250
+#: includes/admin/class-capms-rating-prompt.php:278
 msgid "What went wrong or what feature would help you? (optional)"
 msgstr ""
 
-#: includes/admin/class-capms-rating-prompt.php:254
+#: includes/admin/class-capms-rating-prompt.php:282
 msgid "Send Feedback"
 msgstr ""
 
@@ -1173,6 +1243,26 @@ msgid "FFmpeg failed: %s"
 msgstr ""
 
 #: build/index.js:1
+msgid "Reset to default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pick a color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color picker"
+msgstr ""
+
+#: build/index.js:1
+msgid "HEX"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:1
 msgid "Discard"
 msgstr ""
 
@@ -1198,6 +1288,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Working..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+msgid "Features"
 msgstr ""
 
 #: build/index.js:1
@@ -1545,6 +1643,7 @@ msgid "All Settings"
 msgstr ""
 
 #: build/index.js:4
+#: build/index.js:6
 #: build/index.js:7
 msgid "Image Settings"
 msgstr ""
@@ -1768,6 +1867,7 @@ msgid "Audio & Metadata"
 msgstr ""
 
 #: build/index.js:4
+#: build/index.js:6
 #: build/index.js:7
 msgid "Video Settings"
 msgstr ""
@@ -2742,11 +2842,6 @@ msgid "Open on YouTube ↗"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
-msgid "Settings"
-msgstr ""
-
-#: build/index.js:6
 msgid "Manage WordPress admin bar integration and plugin data retention options."
 msgstr ""
 
@@ -2976,10 +3071,6 @@ msgid "Join fellow site owners, watch feature video tutorials, and follow develo
 msgstr ""
 
 #: build/index.js:6
-msgid "Video Tutorials"
-msgstr ""
-
-#: build/index.js:6
 msgid "Step-by-step visual guides to get the most out of Captain Media Shield."
 msgstr ""
 
@@ -3045,6 +3136,22 @@ msgid "Explore our collection of free WordPress plugins."
 msgstr ""
 
 #: build/index.js:6
+msgid "BLACK FRIDAY DEAL • 20% OFF"
+msgstr ""
+
+#: build/index.js:6
+msgid "Captain Plugins All-Access Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get all 7 Captain Pro plugins (Media Shield, YouTube Feed, Social Review, Advance Filter, Widgets Kit, Live Chat, and Funnel) with unlimited site licenses and 20% off."
+msgstr ""
+
+#: build/index.js:6
+msgid "Get All-Access Bundle (20% OFF)"
+msgstr ""
+
+#: build/index.js:6
 msgid "View on WordPress.org"
 msgstr ""
 
@@ -3054,6 +3161,378 @@ msgstr ""
 
 #: build/index.js:6
 msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Bulk Optimizer"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Smart Image Tools"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Storage & Health"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "MCP"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Background Removal"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Help"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rename the plugin in the admin menu and dashboard"
+msgstr ""
+
+#: build/index.js:6
+msgid "Custom logo for light & dark mode in the dashboard"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hide sidebar menu items your clients don’t need"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hide the plugin from the Plugins list"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "White Label"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rename the plugin and customize logos in your WordPress admin."
+msgstr ""
+
+#: build/index.js:6
+msgid "Branding"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "PRO"
+msgstr ""
+
+#: build/index.js:6
+msgid "Change how the plugin appears in your WordPress admin."
+msgstr ""
+
+#: build/index.js:6
+msgid "Plugin Display Name"
+msgstr ""
+
+#: build/index.js:6
+msgid "Replaces the plugin title shown in the Media admin menu and dashboard header."
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashboard Logo URL ( Light Mode )"
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashboard logo used when in light mode."
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashboard Logo URL ( Dark Mode )"
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashboard logo used when in dark mode. Leave blank to use light mode logo."
+msgstr ""
+
+#: build/index.js:6
+msgid "Menu Visibility"
+msgstr ""
+
+#: build/index.js:6
+msgid "Choose which menu items to hide from the dashboard sidebar."
+msgstr ""
+
+#: build/index.js:6
+msgid "Select menu items to hide…"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hidden items can still be accessed directly via URL. Note: White Label itself cannot be hidden."
+msgstr ""
+
+#: build/index.js:6
+msgid "Hide plugin from the Plugins list ( Plugins → Installed Plugins )"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hides both the free and Pro versions of this plugin from the WordPress Plugins screen."
+msgstr ""
+
+#: build/index.js:6
+msgid "White Label is a Pro feature"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unlock White Label with Pro"
+msgstr ""
+
+#: build/index.js:6
+msgid "Make the plugin look like your own product for clients and agency sites:"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bulk Image & Video Optimizer (lossy & lossless compression)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Automatic WebP & AVIF Conversion on upload & on demand"
+msgstr ""
+
+#: build/index.js:6
+msgid "Video FastStart Stream Optimization & WebM Conversion"
+msgstr ""
+
+#: build/index.js:6
+msgid "EXIF & Camera Metadata Stripping (privacy protection)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Media Cleanup Scanner (unused & orphaned thumbnail removal)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Storage Health & Disk Usage Diagnostics"
+msgstr ""
+
+#: build/index.js:6
+msgid "Model Context Protocol (MCP) AI Assistant Server"
+msgstr ""
+
+#: build/index.js:6
+msgid "Image & Text Watermarking Engine (custom logo, opacity & 9 anchor positions)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart Uniform Canvas Resizer (WooCommerce 1:1 product grids without cropping edges)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Auto Whitespace & Transparent Border Trimming with custom padding buffer"
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart PNG Flattening to JPG/WebP (prevents heavy PNGs in media library)"
+msgstr ""
+
+#: build/index.js:6
+msgid "AI Background Removal (Remove.bg automatic upload & Media Library 1-click)"
+msgstr ""
+
+#: build/index.js:6
+msgid "White Label Agency Mode (custom plugin name, dashboard logos & hide menu items)"
+msgstr ""
+
+#: build/index.js:6
+msgid "All 7 Captain Pro Plugins Included (YouTube Feed, Social Review, Advance Filter, Widgets Kit, Live Chat, Funnel & Media Shield)"
+msgstr ""
+
+#: build/index.js:6
+msgid "All Future Captain Plugins & Add-ons Included"
+msgstr ""
+
+#: build/index.js:6
+msgid "License Scope"
+msgstr ""
+
+#: build/index.js:6
+msgid "Free Edition"
+msgstr ""
+
+#: build/index.js:6
+msgid "1 to 5 Websites"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unlimited Websites"
+msgstr ""
+
+#: build/index.js:6
+msgid "Customer Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "Community Forums"
+msgstr ""
+
+#: build/index.js:6
+msgid "Priority Developer Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "VIP 1-on-1 Dedicated Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "Media & Storage Optimizer"
+msgstr ""
+
+#: build/index.js:6
+msgid "YouTube Video Feeds"
+msgstr ""
+
+#: build/index.js:6
+msgid "Google, Yelp & Social Reviews"
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart AJAX Filters & Search"
+msgstr ""
+
+#: build/index.js:6
+msgid "50+ Elementor Widgets"
+msgstr ""
+
+#: build/index.js:6
+msgid "AI Self-Hosted Live Chat"
+msgstr ""
+
+#: build/index.js:6
+msgid "WhatsApp & Lead Generation"
+msgstr ""
+
+#: build/index.js:6
+msgid "Upgrade & Bundle Plans"
+msgstr ""
+
+#: build/index.js:6
+msgid "You’re currently on Captain Media Shield Pro. Explore the All-Access Bundle for all other Captain plugins!"
+msgstr ""
+
+#: build/index.js:6
+msgid "BLACK FRIDAY SPECIAL • 20% OFF"
+msgstr ""
+
+#: build/index.js:6
+msgid "Complete Your Stack with the Captain All-Access Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get all 7 Captain Pro plugins with unlimited website licenses, white-label branding, and VIP support at a flat 20% discount."
+msgstr ""
+
+#: build/index.js:6
+msgid "Upgrade to All-Access Bundle (20% OFF)"
+msgstr ""
+
+#: build/index.js:6
+msgid "BLACK FRIDAY SALE"
+msgstr ""
+
+#: build/index.js:6
+msgid "Flat 20% OFF on Media Shield Pro & All-Access Bundle!"
+msgstr ""
+
+#: build/index.js:6
+msgid "Save big on single plugin Pro licenses and the All-Access Bundle. Limited time deal valid until 3 December."
+msgstr ""
+
+#: build/index.js:6
+msgid "20% OFF APPLIED"
+msgstr ""
+
+#: build/index.js:6
+msgid "Choose Your Plan"
+msgstr ""
+
+#: build/index.js:6
+msgid "Compare Free, Pro, and the All-Access Bundle. Transparent features, no hidden limits."
+msgstr ""
+
+#: build/index.js:6
+msgid "Upgrade to Pro (20% OFF)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get All-Access Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Features & Capabilities"
+msgstr ""
+
+#: build/index.js:6
+msgid "Always Free"
+msgstr ""
+
+#: build/index.js:6
+msgid "Media Shield Pro"
+msgstr ""
+
+#: build/index.js:6
+msgid "Single Plugin"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get Pro"
+msgstr ""
+
+#: build/index.js:6
+msgid "BEST VALUE • 20% OFF"
+msgstr ""
+
+#: build/index.js:6
+msgid "All-Access Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "All 7 Captain Plugins"
+msgstr ""
+
+#: build/index.js:6
+msgid "Get Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Active Plan"
+msgstr ""
+
+#: build/index.js:6
+msgid "ALL-IN-ONE POWERHOUSE • BLACK FRIDAY 20% OFF"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unlock All 7 Captain Pro Plugins in One Bundle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Why buy single licenses when you can get the entire Captain WordPress ecosystem at an unbeatable 20% Black Friday discount? Built for agencies, developers, and serious site owners."
+msgstr ""
+
+#: build/index.js:6
+msgid "Full White Label Agency Rights"
+msgstr ""
+
+#: build/index.js:6
+msgid "All Future Plugins Included"
+msgstr ""
+
+#: build/index.js:6
+msgid "VIP 1-on-1 Priority Support"
+msgstr ""
+
+#: build/index.js:6
+msgid "Claim All-Access Bundle (20% OFF)"
 msgstr ""
 
 #: build/index.js:6
@@ -3485,6 +3964,318 @@ msgid "Ability settings updated."
 msgstr ""
 
 #: build/index.js:7
+msgid "The Pro module for this screen could not be loaded. Please update Captain Media Shield Pro to the latest version and reload this page."
+msgstr ""
+
+#: build/index.js:7
+msgid "Watermark Engine (Image & Text)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Smart Canvas (No-Crop Ratios)"
+msgstr ""
+
+#: build/index.js:7
+msgid "AI Background Removal (Remove.bg)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Auto Whitespace Trim & PNG Flatten"
+msgstr ""
+
+#: build/index.js:7
+msgid "CAPTAIN MEDIA SHIELD PRO"
+msgstr ""
+
+#: build/index.js:7
+msgid "Unlock every image tool, every option."
+msgstr ""
+
+#: build/index.js:7
+msgid "Get automated watermarking, smart canvas ratios, AI background removal, whitespace trimming, and priority support. Everything you need to protect and enhance your media library."
+msgstr ""
+
+#: build/index.js:7
+msgid "Available on Pro"
+msgstr ""
+
+#: build/index.js:7
+msgid "Maybe later"
+msgstr ""
+
+#: build/index.js:7
+msgid "is a Pro feature"
+msgstr ""
+
+#: build/index.js:7
+msgid "Upgrade to Captain Media Shield Pro to unlock this feature along with all other Pro enhancements."
+msgstr ""
+
+#: build/index.js:7
+msgid "AI Background Removal"
+msgstr ""
+
+#: build/index.js:7
+msgid "Strip cluttered backdrops from product photos on upload, or on demand from the Media Library, using Remove.bg."
+msgstr ""
+
+#: build/index.js:7
+msgid "Remove.bg Connection"
+msgstr ""
+
+#: build/index.js:7
+msgid "Strips cluttered backgrounds automatically on upload, or on demand from the Media Library, using Remove.bg."
+msgstr ""
+
+#: build/index.js:7
+msgid "Automatic removal on upload (optional)"
+msgstr ""
+
+#: build/index.js:7
+msgid "1-click removal from the Media Library"
+msgstr ""
+
+#: build/index.js:7
+msgid "Built-in API key connection test"
+msgstr ""
+
+#: build/index.js:7
+msgid "Apply to WooCommerce products only or all images"
+msgstr ""
+
+#: build/index.js:7
+msgid "Enable AI background removal"
+msgstr ""
+
+#: build/index.js:7
+msgid "Requires a Remove.bg API key. Each processed image consumes one Remove.bg credit."
+msgstr ""
+
+#: build/index.js:7
+msgid "Remove.bg API key"
+msgstr ""
+
+#: build/index.js:7
+msgid "Get your free API key at"
+msgstr ""
+
+#: build/index.js:7
+msgid "Remove.bg API Test"
+msgstr ""
+
+#: build/index.js:7
+msgid "Test API Connection"
+msgstr ""
+
+#: build/index.js:7
+msgid "When to remove backgrounds"
+msgstr ""
+
+#: build/index.js:7
+msgid "Auto-remove on upload"
+msgstr ""
+
+#: build/index.js:7
+msgid "Automatically remove backgrounds from matching images as they are uploaded to your site."
+msgstr ""
+
+#: build/index.js:7
+msgid "Target scope for WooCommerce products only"
+msgstr ""
+
+#: build/index.js:7
+msgid "Automatically remove backgrounds from matching images as they are uploaded."
+msgstr ""
+
+#: build/index.js:7
+msgid "Target scope"
+msgstr ""
+
+#: build/index.js:7
+msgid "Select which uploads are processed by AI background removal."
+msgstr ""
+
+#: build/index.js:7
+msgid "WooCommerce Products Only"
+msgstr ""
+
+#: build/index.js:7
+msgid "All Media Library Uploads"
+msgstr ""
+
+#: build/index.js:7
+msgid "Image (PNG logo) or custom text watermark"
+msgstr ""
+
+#: build/index.js:7
+msgid "9 position anchors, opacity, scale and margin controls"
+msgstr ""
+
+#: build/index.js:7
+msgid "Apply to all uploads or WooCommerce products only"
+msgstr ""
+
+#: build/index.js:7
+msgid "Option to watermark only full-size image"
+msgstr ""
+
+#: build/index.js:7
+msgid "1:1 Square (WooCommerce), 4:3, 3:4, 16:9 or custom ratio"
+msgstr ""
+
+#: build/index.js:7
+msgid "Solid color, transparent or auto-detect edge fill"
+msgstr ""
+
+#: build/index.js:7
+msgid "Centers subject without cropping product edges"
+msgstr ""
+
+#: build/index.js:7
+msgid "Cuts away empty white or transparent borders automatically"
+msgstr ""
+
+#: build/index.js:7
+msgid "Adjustable tolerance threshold (pure white to noisy)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Custom inner padding buffer around subjects"
+msgstr ""
+
+#: build/index.js:7
+msgid "Converts heavy opaque PNGs to lightweight WebP or JPEG"
+msgstr ""
+
+#: build/index.js:7
+msgid "Adjustable conversion quality slider (40% - 100%)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Transparent PNGs are preserved untouched automatically"
+msgstr ""
+
+#: build/index.js:7
+msgid "Saves up to 85% disk space on product catalogs"
+msgstr ""
+
+#: build/index.js:7
+msgid "Manage Watermark Engine, Smart Canvas, Whitespace Trimming, and PNG Flattening from one unified dashboard."
+msgstr ""
+
+#: build/index.js:7
+msgid "Product Image Enhancements"
+msgstr ""
+
+#: build/index.js:7
+msgid "Watermark Engine"
+msgstr ""
+
+#: build/index.js:7
+msgid "Stamp your logo or copyright text on uploads and thumbnails automatically with precision positioning."
+msgstr ""
+
+#: build/index.js:7
+msgid "Status"
+msgstr ""
+
+#: build/index.js:7
+msgid "Off"
+msgstr ""
+
+#: build/index.js:7
+msgid "Watermark type"
+msgstr ""
+
+#: build/index.js:7
+msgid "Image (Logo PNG)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Anchor position"
+msgstr ""
+
+#: build/index.js:7
+msgid "Bottom Right"
+msgstr ""
+
+#: build/index.js:7
+msgid "Smart Canvas (No-Crop)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Centers photos on a uniform aspect ratio canvas with solid, transparent or auto-edge fill without cutting products."
+msgstr ""
+
+#: build/index.js:7
+msgid "Aspect ratio"
+msgstr ""
+
+#: build/index.js:7
+msgid "1:1 Square (WooCommerce)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Background fill"
+msgstr ""
+
+#: build/index.js:7
+msgid "Solid Color (#ffffff)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Auto Whitespace Trim"
+msgstr ""
+
+#: build/index.js:7
+msgid "Cuts away empty white or transparent borders around product photos so subjects fill the frame."
+msgstr ""
+
+#: build/index.js:7
+msgid "Tolerance"
+msgstr ""
+
+#: build/index.js:7
+msgid "Balanced (15)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Inner padding buffer"
+msgstr ""
+
+#: build/index.js:7
+msgid "Smart PNG Flattening"
+msgstr ""
+
+#: build/index.js:7
+msgid "Detects opaque PNG images with no transparency and flattens them to compact WebP or JPEG."
+msgstr ""
+
+#: build/index.js:7
+msgid "Convert format"
+msgstr ""
+
+#: build/index.js:7
+msgid "WebP (High-Compression)"
+msgstr ""
+
+#: build/index.js:7
+msgid "Output quality"
+msgstr ""
+
+#: build/index.js:7
+msgid "Transparent PNGs"
+msgstr ""
+
+#: build/index.js:7
+msgid "Preserved untouched"
+msgstr ""
+
+#: build/index.js:7
+msgid "Save 20% • Limited Deal"
+msgstr ""
+
+#: build/index.js:7
 msgid "Switch to Light Mode"
 msgstr ""
 
@@ -3505,10 +4296,6 @@ msgid "Collapse sidebar"
 msgstr ""
 
 #: build/index.js:7
-msgid "Bulk Optimizer"
-msgstr ""
-
-#: build/index.js:7
 msgid "Optimization"
 msgstr ""
 
@@ -3517,23 +4304,11 @@ msgid "Storage & System"
 msgstr ""
 
 #: build/index.js:7
-msgid "Storage & Health"
-msgstr ""
-
-#: build/index.js:7
 msgid "General & AI"
 msgstr ""
 
 #: build/index.js:7
-msgid "MCP"
-msgstr ""
-
-#: build/index.js:7
 msgid "Extra Options"
-msgstr ""
-
-#: build/index.js:7
-msgid "Help"
 msgstr ""
 
 #: build/index.js:7

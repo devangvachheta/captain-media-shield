@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import routes from './router/routes.js';
 import Navigation from './page/navigation/navigation.jsx';
+import { AttentionPingProvider } from './context/AttentionPingContext.jsx';
 
 /**
  * ScrollToTop component:
@@ -99,8 +100,10 @@ const AppContent = () => {
 
 const Captain_app = () => (
     <HashRouter>
-        <ScrollToTop />
-        <AppContent />
+        <AttentionPingProvider>
+            <ScrollToTop />
+            <AppContent />
+        </AttentionPingProvider>
     </HashRouter>
 );
 

@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { useSelector } from 'react-redux';
+import { CAPMS_BUNDLE_URL_PRODUCTS } from '../../constants/pro.js';
 import './our-products.scss';
 
 const LogoCaptainWidgetsKit = ( { color } ) => (
@@ -71,21 +72,6 @@ const LogoCaptainFunnel = ( { color } ) => (
 const IconDownload = () => (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 20h16" />
-    </svg>
-);
-const IconZap = () => (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-        <path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z" />
-    </svg>
-);
-const IconRetry = () => (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 3v6h-6" />
-    </svg>
-);
-const IconExternal = () => (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7 17 17 7" /><path d="M8 7h9v9" />
     </svg>
 );
 const IconStar = () => (
@@ -176,6 +162,24 @@ const OurProducts = () => {
             <div className="capms-products-header">
                 <h1 className="capms-products-title">{ __( 'Our Products', 'captain-media-shield' ) }</h1>
                 <p className="capms-products-subtitle">{ __( 'Explore our collection of free WordPress plugins.', 'captain-media-shield' ) }</p>
+            </div>
+
+            <div className="capms-products-bundle-banner">
+                <div className="capms-products-bundle-left">
+                    <span className="capms-products-bundle-badge">⚡ { __( 'BLACK FRIDAY DEAL • 20% OFF', 'captain-media-shield' ) }</span>
+                    <h2 className="capms-products-bundle-title">{ __( 'Captain Plugins All-Access Bundle', 'captain-media-shield' ) }</h2>
+                    <p className="capms-products-bundle-desc">
+                        { __( 'Get all 7 Captain Pro plugins (Media Shield, YouTube Feed, Social Review, Advance Filter, Widgets Kit, Live Chat, and Funnel) with unlimited site licenses and 20% off.', 'captain-media-shield' ) }
+                    </p>
+                </div>
+                <a
+                    href={ CAPMS_BUNDLE_URL_PRODUCTS }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="capms-products-bundle-cta"
+                >
+                    { __( 'Get All-Access Bundle (20% OFF)', 'captain-media-shield' ) } &rarr;
+                </a>
             </div>
 
             <div className="capms-products-grid">

@@ -1,0 +1,29 @@
+// Pro styles for Captain Media Shield
+// Follows Captain Feed for YouTube's design standards.
+
+@use '../style/variables.scss' as *;
+
+.capms-pro-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    color: #fff;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background: linear-gradient(135deg, #f0a217, #e8890a);
+    border-radius: 4px;
+}
+
+.capms-pro-feature-page {
+    // Pro features page wrapper
+    .capms-pro-media-field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}

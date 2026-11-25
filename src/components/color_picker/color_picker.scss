@@ -1,0 +1,168 @@
+// Global colour picker ported from Captain Feed for YouTube
+// The panel is portalled to <body> and gets its own data-capms-theme.
+
+.capms-colorpicker__swatch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 38px;
+    height: 34px;
+    padding: 2px;
+    margin: 0;
+    border: 1.5px solid var(--capms-border);
+    border-radius: 8px;
+    background: var(--capms-bg-input, #fff);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover,
+    &.is-open,
+    &:focus-visible {
+        border-color: var(--capms-primary);
+        outline: none;
+    }
+    &:focus-visible,
+    &.is-open {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--capms-primary) 18%, transparent);
+    }
+}
+
+.capms-colorpicker__swatch-fill {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: #fff;
+    background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%),
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+}
+
+.capms-colorpicker__swatch-color {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.capms-colorpicker__panel {
+    position: fixed;
+    z-index: 1000000;
+    box-sizing: border-box;
+    padding: 14px;
+    background: var(--capms-bg-card, #fff);
+    border: 1px solid var(--capms-border, #e2e8f0);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    color: var(--capms-text-primary, #0f172a);
+    user-select: none;
+    touch-action: none;
+
+    * { box-sizing: border-box; }
+}
+
+.capms-colorpicker__area {
+    position: relative;
+    height: 130px;
+    border-radius: 10px;
+    cursor: crosshair;
+    background-image:
+        linear-gradient(to top, #000, rgba(0, 0, 0, 0)),
+        linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.capms-colorpicker__slider {
+    position: relative;
+    height: 12px;
+    margin-top: 14px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &--hue {
+        background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+    }
+
+    &--alpha {
+        background-color: #fff;
+        background-image:
+            linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%),
+            linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%);
+        background-size: 8px 8px;
+        background-position: 0 0, 4px 4px;
+    }
+}
+
+.capms-colorpicker__alpha-gradient {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.capms-colorpicker__thumb {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35), 0 1px 4px rgba(15, 23, 42, 0.3);
+
+    &--area {
+        width: 16px;
+        height: 16px;
+    }
+    &--slider {
+        top: 50%;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.capms-colorpicker__fields {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.capms-colorpicker__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+
+    > span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--capms-text-secondary, #64748b);
+    }
+
+    input {
+        width: 100%;
+        height: 36px;
+        margin: 0;
+        padding: 0 10px;
+        border: 1.5px solid var(--capms-border, #e2e8f0);
+        border-radius: 8px;
+        background: var(--capms-bg-input, #fff);
+        color: var(--capms-text-primary, #0f172a);
+        font-size: 13px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        box-shadow: none;
+
+        &:focus {
+            border-color: var(--capms-primary, #2271b1);
+            outline: none;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--capms-primary, #2271b1) 18%, transparent);
+        }
+    }
+
+    &--hex { flex: 1 1 auto; }
+    &--alpha { flex: 0 0 76px; }
+}

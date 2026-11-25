@@ -197,6 +197,7 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 				Capms_Deactivate_Ajax::get_instance();
 				Capms_Rating_Prompt::get_instance();
 				Capms_Rating_Ajax::get_instance();
+				Capms_Black_Friday_Banner::get_instance();
 			}
 		}
 
@@ -250,6 +251,7 @@ if ( ! class_exists( 'Capms_Plugin_Load' ) ) {
 				require_once CAPMS_PATH . 'includes/admin/class-capms-deactivate-ajax.php';
 				require_once CAPMS_PATH . 'includes/admin/class-capms-rating-prompt.php';
 				require_once CAPMS_PATH . 'includes/admin/class-capms-rating-ajax.php';
+				require_once CAPMS_PATH . 'includes/admin/class-capms-black-friday-banner.php';
 			}
 		}
 	}

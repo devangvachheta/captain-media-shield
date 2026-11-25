@@ -30,10 +30,10 @@
 
 .capms-sgroup-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
         grid-template-columns: 1fr;
     }
 }
@@ -90,6 +90,70 @@
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+
+    .capms-switcher {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        background: var(--capms-border, #e2e8f0);
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.25s ease;
+        padding: 0;
+
+        &--on {
+            background: var(--capms-primary, #2271b1);
+
+            .capms-switcher-thumb {
+                transform: translateX(20px);
+            }
+        }
+
+        &--locked,
+        &.is-locked {
+            opacity: 1;
+            cursor: pointer;
+            background: var(--capms-border, #e2e8f0);
+
+            &:hover .capms-switcher-lock {
+                color: var(--capms-primary, #2271b1);
+            }
+        }
+
+        .capms-switcher-lock {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--capms-text-secondary, #64748b);
+            pointer-events: none;
+            line-height: 1;
+            transition: color 0.15s ease;
+
+            svg {
+                display: block;
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+        .capms-switcher-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: var(--capms-bg-primary, #fff);
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s ease;
+        }
+    }
 }
 
 .capms-scard-gear {
@@ -108,6 +172,19 @@
     &:hover {
         color: $primary_color;
         border-color: $primary_color;
+    }
+
+    &--disabled {
+        opacity: 0.38;
+        cursor: pointer;
+        color: var(--capms-text-muted);
+        border-color: var(--capms-border);
+
+        &:hover {
+            opacity: 0.65;
+            color: var(--capms-text-secondary);
+            border-color: var(--capms-border-hover);
+        }
     }
 }
 
@@ -169,55 +246,84 @@
     position: fixed;
     inset: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     background: rgba(0, 0, 0, 0.45);
     z-index: 100000;
-    padding: 20px;
+    padding: 72px 20px 40px;
+    backdrop-filter: blur(2px);
+    overflow-y: auto;
+    box-sizing: border-box;
 }
 
 .capms-scard-modal {
     width: 100%;
-    max-width: 460px;
+    max-width: 520px;
+    max-height: calc(100vh - 110px);
     background: var(--capms-bg-card);
     border-radius: 14px;
-    padding: 22px 24px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    border: 1px solid var(--capms-border);
+    overflow: hidden;
+}
+
+.capms-scard-modal--sm {
+    max-width: 440px;
+}
+
+.capms-scard-modal--md {
+    max-width: 640px;
 }
 
 .capms-scard-modal--lg {
-    max-width: 900px;
-    max-height: 90vh;
-    overflow-y: auto;
+    max-width: 1000px;
+}
+
+.capms-scard-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px 10px;
+    border-bottom: none;
+    background: var(--capms-bg-card);
+    flex-shrink: 0;
+    gap: 12px;
 }
 
 .capms-scard-modal-heading {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
+    min-width: 0;
+    flex: 1;
+
+    > div {
+        flex: 1;
+        min-width: 0;
+    }
 }
 
 .capms-scard-modal-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
     background: var(--capms-info-bg);
     color: $primary_color;
 
-    svg { width: 20px; height: 20px; }
+    svg { width: 18px; height: 18px; }
 }
 
 .capms-scard-modal-title-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -227,21 +333,14 @@
     color: var(--capms-success-text);
     background: var(--capms-success-bg);
     border-radius: 20px;
-    padding: 2px 10px;
+    padding: 2px 8px;
 }
 
 .capms-scard-modal-subtitle {
     font-size: 12px;
     color: $desc_color;
-    line-height: 1.6;
-    margin: 4px 0 0;
-    max-width: 560px;
-}
-
-.capms-scard-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    line-height: 1.45;
+    margin: 3px 0 0;
 }
 
 .capms-scard-modal-title {
@@ -262,14 +361,112 @@
     background: var(--capms-bg-secondary);
     color: $desc_color;
     cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
 
-    &:hover { color: $black_color; }
+    &:hover {
+        background: var(--capms-border);
+        color: $black_color;
+    }
 }
 
 .capms-scard-modal-body {
     display: flex;
     flex-direction: column;
+    padding: 10px 24px 14px;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
     gap: 14px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--capms-border-hover) transparent;
+
+    &::-webkit-scrollbar {
+        width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: var(--capms-border-hover);
+        border-radius: 999px;
+    }
+
+    .capms-settings-toggle-row {
+        padding: 8px 0;
+        margin: 0;
+        border-bottom: none !important;
+
+        &.capms-settings-row--border {
+            border-bottom: none !important;
+        }
+
+        .capms-settings-toggle-info {
+            flex-shrink: 0;
+
+            .capms-settings-cache-label {
+                white-space: nowrap;
+            }
+        }
+
+        .capms-row-control {
+            min-width: 190px;
+            max-width: 320px;
+            justify-content: flex-end;
+        }
+
+        &.capms-row--stacked {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+
+            .capms-settings-toggle-info {
+                margin-bottom: 2px;
+            }
+
+            .capms-row-control {
+                max-width: 100% !important;
+                width: 100% !important;
+                justify-content: flex-start;
+            }
+
+            .capms-settings-select {
+                width: 100%;
+                height: 34px;
+                min-height: 34px;
+                line-height: 32px;
+                padding: 0 30px 0 12px;
+                font-size: 13px;
+                border-radius: 8px;
+            }
+        }
+    }
+
+    .capms-range {
+        gap: 14px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        input[type="range"] {
+            flex: 1 1 auto;
+            width: 100%;
+        }
+    }
+
+    .capms-range-meta {
+        min-width: 48px;
+        flex-shrink: 0;
+        align-items: flex-end;
+    }
+
+    .capms-range-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--capms-primary);
+    }
 }
 
 .capms-scard-modal-body--cols {
@@ -289,15 +486,42 @@
     gap: 16px;
 }
 
+.capms-scard-modal-body--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 // ── Sub-card inside a large popup (API Cache Lifetime, Manual Purge, etc) ──
 .capms-scard-subcard {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px 16px;
+    gap: 6px;
+    padding: 12px 16px;
     border: 1px solid var(--capms-border);
     border-radius: 10px;
     background: var(--capms-bg-primary);
+
+    .capms-settings-toggle-row {
+        padding: 7px 0;
+        border-bottom: none !important;
+
+        &.capms-settings-row--border {
+            border-bottom: none !important;
+        }
+
+        .capms-row-control {
+            min-width: 140px;
+            max-width: 250px;
+        }
+
+        &.capms-row--stacked {
+            .capms-row-control {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    }
 }
 
 .capms-scard-subcard-top {
@@ -468,11 +692,13 @@
 .capms-scard-modal-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 12px;
-    padding-top: 14px;
-    margin-top: 4px;
-    border-top: 1px solid var(--capms-border);
+    padding: 14px 24px 22px;
+    margin: 0;
+    border-top: none;
+    background: var(--capms-bg-card);
+    flex-shrink: 0;
 }
 
 .capms-scard-reset-link {
@@ -483,6 +709,7 @@
     border: none;
     cursor: pointer;
     padding: 0;
+    margin-right: auto;
 
     &:hover { color: $black_color; text-decoration: underline; }
 }
@@ -491,6 +718,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-left: auto;
 }
 
 .capms-scard-btn-cancel {
@@ -571,4 +799,28 @@
 
 .capms-settings-compare-bad {
     color: var(--capms-warning-text);
+}
+
+// ── PRO badge inside cards & modals (matching Captain Feed for YouTube) ──
+.capms-pro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2.5px 7px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    vertical-align: middle;
+    user-select: none;
+
+    &--highlight {
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+    }
 }

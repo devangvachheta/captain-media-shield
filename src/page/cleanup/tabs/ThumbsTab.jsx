@@ -12,7 +12,6 @@ import { useScanState, toggle } from '../utils.js';
 const ThumbsTab = () => {
     const s                         = useScanState();
     const [ items, setItems ]       = useState( [] );
-    const [ registered, setReg ]    = useState( [] );
     const [ selected, setSelected ] = useState( new Set() );
     const [ confirm, setConfirm ]   = useState( false );
     const [ keep, setKeep ]         = useState( true );
@@ -30,7 +29,6 @@ const ThumbsTab = () => {
         const found = [];
         try {
             const lib = await loadLibrary();
-            setReg( lib.registered_sizes || [] );
             s.setProg( { done: 0, total: lib.ids.length } );
             await scanBatches( {
                 ids: lib.ids, mode: 'thumbs', size: 20, cancel: s.cancel,

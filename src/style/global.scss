@@ -36,12 +36,50 @@
     min-height: calc(100vh - var(--capms-adminbar-h, 32px));
     background-color: var(--capms-bg-app);
     transition: background-color 0.3s ease;
-    --capms-sidebar-w: 220px;
+    --capms-sidebar-w: 225px;
     --capms-sidebar-w-collapsed: 72px;
     // WP 6.4+ exposes --wp-admin--admin-bar--height (32px desktop / 46px mobile)
     // automatically; older WP versions don't, so this falls back to the same
     // values WP core has always used at its own 782px breakpoint.
     --capms-adminbar-h: var(--wp-admin--admin-bar--height, 32px);
+
+    // Modern slim theme scrollbars across the app
+    scrollbar-width: thin;
+    scrollbar-color: var(--capms-border-hover) transparent;
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--capms-border-hover) transparent;
+    }
+
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--capms-border-hover);
+        border-radius: 10px;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: var(--capms-text-muted);
+        }
+    }
+
+    ::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
 
     @media screen and (max-width: 782px) {
         --capms-adminbar-h: var(--wp-admin--admin-bar--height, 46px);
@@ -72,7 +110,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     min-height: calc(100vh - var(--capms-adminbar-h, 32px));
-    margin-left: var(--capms-sidebar-w, 220px);
+    margin-left: var(--capms-sidebar-w, 225px);
 
     /* Edit page wizard needs full height, no padding.
      *

@@ -12,7 +12,7 @@ const SettingsCardModal = ({
     title,
     onClose,
     children,
-    size = 'md',        // 'md' | 'lg'
+    size = 'md',        // 'sm' | 'md' | 'lg'
     icon,
     badge,              // e.g. "v1.3 Active"
     subtitle,
@@ -47,9 +47,11 @@ const SettingsCardModal = ({
         return () => document.removeEventListener( 'keydown', handleKeyDown );
     }, [ onClose ] );
 
+    const sizeClass = size === 'lg' ? 'capms-scard-modal--lg' : size === 'sm' ? 'capms-scard-modal--sm' : 'capms-scard-modal--md';
+
     return (
         <div className="capms-scard-modal-overlay" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-            <div ref={modalRef} className={`capms-scard-modal ${size === 'lg' ? 'capms-scard-modal--lg' : ''}`} onClick={(e) => e.stopPropagation()}>
+            <div ref={modalRef} className={`capms-scard-modal ${sizeClass}`} onClick={(e) => e.stopPropagation()}>
                 <div className="capms-scard-modal-header">
                     <div className="capms-scard-modal-heading">
                         {icon && <span className="capms-scard-modal-icon">{icon}</span>}

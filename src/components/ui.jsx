@@ -2,7 +2,10 @@ import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { IconCheck, IconInfo, IconWarning } from './icons.jsx';
 import SettingsCardModal from './settings_card/settings_card_modal.jsx';
+import RangeSlider from './range_slider/range_slider.jsx';
+import ColorPicker from './color_picker/color_picker.jsx';
 import './settings_card/settings_card.scss';
+import { useAttentionPing, useGlobalTooltip } from '../context/AttentionPingContext.jsx';
 
 /**
  * Shared building blocks for every settings page - same visual language
@@ -115,17 +118,25 @@ export const Section = ( { icon, title, description, badge, actions, children } 
     );
 };
 
-export const Switcher = ( { checked, onChange, disabled, danger, label } ) => (
+export const Switcher = ( { checked, onChange, disabled, danger, locked, label } ) => (
     <button
         type="button"
         role="switch"
-        className={ `capms-switcher ${ checked ? 'capms-switcher--on' : '' } ${ danger && checked ? 'capms-switcher--danger' : '' }` }
+        className={ `capms-switcher ${ checked ? 'capms-switcher--on' : '' } ${ danger && checked ? 'capms-switcher--danger' : '' } ${ locked ? 'capms-switcher--locked' : '' }` }
         onClick={ () => ! disabled && onChange( ! checked ) }
         aria-checked={ !! checked }
         aria-label={ label }
-        disabled={ disabled }
+        disabled={ disabled && ! locked }
     >
         <span className="capms-switcher-thumb" />
+        { locked && (
+            <span className="capms-switcher-lock">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="11" height="11">
+                    <rect x="4" y="11" width="16" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </span>
+        ) }
     </button>
 );
 
@@ -139,10 +150,10 @@ export const Row = ( { label, hint, children, last, stacked, locked } ) => (
     </div>
 );
 
-export const ToggleRow = ( { label, hint, checked, onChange, disabled, danger, last, extra } ) => (
-    <Row label={ label } hint={ hint } last={ last } locked={ disabled }>
+export const ToggleRow = ( { label, hint, checked, onChange, disabled, danger, locked, last, extra } ) => (
+    <Row label={ label } hint={ hint } last={ last } locked={ disabled || locked }>
         { extra }
-        <Switcher checked={ checked } onChange={ onChange } disabled={ disabled } danger={ danger } label={ typeof label === 'string' ? label : undefined } />
+        <Switcher checked={ checked } onChange={ onChange } disabled={ disabled } danger={ danger } locked={ locked } label={ typeof label === 'string' ? label : undefined } />
     </Row>
 );
 
@@ -211,3 +222,116 @@ export const ConfirmModal = ( { title, children, confirmLabel, danger, busy, onC
 export const Skeleton = ( { height = 120 } ) => (
     <div className="capms-skeleton" style={ { height } } />
 );
+
+export { default as SettingsCardModal } from './settings_card/settings_card_modal.jsx';
+
+export const SettingsGroup = ( { title, count, badge, children } ) => (
+    <div className="capms-sgroup">
+        <div className="capms-sgroup-header">
+            <span className="capms-sgroup-title">{ title }</span>
+            { typeof count === 'number' && (
+                <span className="capms-sgroup-badge">
+                    { String( count ).padStart( 2, '0' ) } { count === 1 ? __( 'Feature', 'captain-media-shield' ) : __( 'Features', 'captain-media-shield' ) }
+                </span>
+            ) }
+            { badge && <span className="capms-sgroup-badge">{ badge }</span> }
+        </div>
+        <div className="capms-sgroup-grid">
+            { children }
+        </div>
+    </div>
+);
+
+export const InfoTip = ( { text } ) => {
+    const tip = useGlobalTooltip( text );
+    return (
+        <span className="capms-info-tip" tabIndex="0" role="img" aria-label={ text } { ...tip }>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+        </span>
+    );
+};
+
+export const SettingsSummaryCard = ( { icon, title, points = [], onGearClick, badge, toggle } ) => {
+    const isEnabled = toggle ? !! toggle.checked : true;
+    const { targetRef, highlighted, ping } = useAttentionPing();
+
+    const handleGearClick = ( e ) => {
+        if ( toggle?.locked ) {
+            if ( onGearClick ) onGearClick();
+            return;
+        }
+        if ( ! isEnabled ) {
+            e.preventDefault();
+            e.stopPropagation();
+            ping( __( `Enable ${ title } to configure settings`, 'captain-media-shield' ) );
+            return;
+        }
+        if ( onGearClick ) {
+            onGearClick();
+        }
+    };
+
+    return (
+        <div className={ `capms-scard capms-scard--summary ${ ! isEnabled && ! toggle?.locked ? 'capms-scard--disabled' : '' }` }>
+            <div className="capms-scard-top">
+                <div className="capms-scard-heading">
+                    { icon && <span className="capms-scard-icon">{ icon }</span> }
+                    <h3 className="capms-scard-title">{ title }</h3>
+                    { badge }
+                </div>
+                <div className="capms-scard-controls">
+                    { toggle && (
+                        <button
+                            ref={ targetRef }
+                            type="button"
+                            role="switch"
+                            className={ `capms-switcher ${ toggle.checked ? 'capms-switcher--on' : '' } ${ highlighted ? 'capms-switcher--pinged' : '' } ${ toggle.locked ? 'capms-switcher--locked' : '' }` }
+                            onClick={ toggle.onChange }
+                            aria-checked={ !! toggle.checked }
+                            disabled={ toggle.disabled && ! toggle.locked }
+                        >
+                            <span className="capms-switcher-thumb" />
+                            { toggle.locked && (
+                                <span className="capms-switcher-lock">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="11" height="11">
+                                        <rect x="4" y="11" width="16" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                </span>
+                            ) }
+                        </button>
+                    ) }
+                    { onGearClick && (
+                        <button
+                            type="button"
+                            className={ `capms-scard-gear ${ ! isEnabled && ! toggle?.locked ? 'capms-scard-gear--disabled' : '' }` }
+                            onClick={ handleGearClick }
+                            aria-label={ `${ title } settings` }
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                            </svg>
+                        </button>
+                    ) }
+                </div>
+            </div>
+
+            <ul className="capms-scard-points">
+                { points.map( ( p ) => (
+                    <li key={ p.label } className={ p.warn ? 'capms-scard-point--warn' : '' }>
+                        <span className="capms-scard-point-dot" />
+                        <span className="capms-scard-point-label">{ p.label }</span>
+                        <span className="capms-scard-point-value">{ p.value }</span>
+                    </li>
+                ) ) }
+            </ul>
+        </div>
+    );
+};
+
+export { default as MultiSelect } from './multi_select/multi_select.jsx';
+export { RangeSlider, ColorPicker };
+

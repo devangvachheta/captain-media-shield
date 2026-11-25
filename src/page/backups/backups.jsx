@@ -4,8 +4,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import useSettings from '../../hooks/useSettings.js';
 import { ajax } from '../../services/api.js';
 import { setStats } from '../../redux/slice.jsx';
-import { PageHeader, Section, ToggleRow, SelectRow, Row, Notice, ConfirmModal, StatCard, Skeleton, SaveActions } from '../../components/ui.jsx';
-import { IconBackup, IconClock, IconTrash, IconRestore, IconDatabase, IconRefresh } from '../../components/icons.jsx';
+import { PageHeader, Section, ToggleRow, SelectRow, Row, Notice, ConfirmModal, StatCard, Skeleton } from '../../components/ui.jsx';
+import { IconClock, IconTrash, IconRestore, IconDatabase, IconRefresh } from '../../components/icons.jsx';
 
 const KEYS = [ 'backup_enabled', 'delete_originals', 'backup_retention' ];
 

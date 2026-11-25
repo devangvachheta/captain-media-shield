@@ -2,9 +2,9 @@
 Contributors: devangvachheta
 Tags: image optimizer, webp converter, avif converter, media cleanup, speed optimization
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Yes. If backups are enabled, click 'Restore Original' in the Media Library list 
 = Do I need FFmpeg installed? =
 FFmpeg is only needed for video compression and animated GIF conversion. All image optimization, WebP/AVIF conversion, and cleanup work without FFmpeg.
 
+= Where do I configure Pro features? =
+If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield in wp-admin and use Smart Image Tools, Background Removal, and White Label (under Extra Options).
+
 == Screenshots ==
 
 1. Storage & Server Health: Visual disk usage overview, backup retention rules, and live server diagnostics.
@@ -87,6 +90,11 @@ FFmpeg is only needed for video compression and animated GIF conversion. All ima
 6. Media Library Integration: Quick Quality modal, savings badges, format indicators, and 1-click restore.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: Smart Image Tools (Watermark Engine, Smart Canvas, Auto Whitespace Trim, Smart PNG Flattening), AI Background Removal, and White Label integration.
+* New: Extension point so the optional Pro add-on appears inside the same dashboard, theme and menu (no separate Pro menu).
+* Improve: Shared light / dark theme tokens (assets/css/capms-theme.css).
 
 = 1.0.4 =
 * New: Connect AI Client (MCP Integration) with 7 media abilities and dedicated dashboard page.
@@ -116,6 +124,9 @@ FFmpeg is only needed for video compression and animated GIF conversion. All ima
 * Initial release with Next Generation WebP/AVIF conversion, Deep Media Cleanup, and video optimization.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds Smart Image Tools and White Label extension points. Captain Media Shield Pro 1.0.0 or newer now lives inside this same dashboard.
 
 = 1.0.4 =
 Version 1.0.4 introduces Connect AI Client (MCP) integration, unified Storage & Health center, rating feedback prompt, and extensive security and stability improvements.

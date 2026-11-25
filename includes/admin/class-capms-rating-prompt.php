@@ -59,12 +59,40 @@ if ( ! class_exists( 'Capms_Rating_Prompt' ) ) {
 		}
 
 		/**
+		 * Check whether the current admin screen belongs to this plugin.
+		 *
+		 * @return bool
+		 */
+		private function is_plugin_screen() {
+			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+			if ( false !== strpos( $page, 'capms' ) || false !== strpos( $page, 'captain-media-shield' ) || false !== strpos( $page, 'media-shield' ) ) {
+				return true;
+			}
+
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( $screen && ( false !== strpos( $screen->id, 'capms' ) || false !== strpos( $screen->id, 'captain-media-shield' ) || false !== strpos( $screen->id, 'media-shield' ) ) ) {
+				return true;
+			}
+
+			return false;
+		}
+
+		/**
 		 * Check whether the rating card should be displayed.
 		 *
 		 * @return bool
 		 */
 		public function should_display() {
 			if ( ! current_user_can( 'manage_options' ) ) {
+				return false;
+			}
+
+			if ( isset( $_GET['capms_preview_rating'] ) ) {
+				return true;
+			}
+
+			// Only show on this plugin's own dashboard / admin screens
+			if ( ! $this->is_plugin_screen() ) {
 				return false;
 			}
 

@@ -19,6 +19,79 @@
         }
     }
 
+    .capms-products-bundle-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, #0b1120 0%, #1e293b 50%, #0f172a 100%);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        flex-wrap: wrap;
+
+        .capms-products-bundle-left {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .capms-products-bundle-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: #fef08a;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .capms-products-bundle-title {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .capms-products-bundle-desc {
+            margin: 0;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            max-width: 700px;
+        }
+
+        .capms-products-bundle-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            box-shadow: 0 3px 12px rgba(245, 158, 11, 0.4);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 5px 16px rgba(245, 158, 11, 0.55);
+                color: #ffffff !important;
+            }
+        }
+    }
+
     .capms-products-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);

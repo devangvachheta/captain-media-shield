@@ -1,0 +1,155 @@
+@use '../../style/variables.scss' as *;
+
+/* ── Pro Upgrade modal ──────────────────────────────────────────────── */
+.capms-pro-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    animation: capms-pro-modal-fadein 0.15s ease;
+}
+
+@keyframes capms-pro-modal-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes capms-pro-modal-slidein {
+    from { transform: translateY(12px); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+.capms-pro-modal {
+    position: relative;
+    background: var(--capms-bg-card, #ffffff);
+    border: 1px solid var(--capms-border);
+    border-radius: 14px;
+    padding: 32px 28px 24px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: capms-pro-modal-slidein 0.15s ease;
+}
+
+.capms-pro-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--capms-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg { width: 16px; height: 16px; }
+
+    &:hover {
+        background: var(--capms-bg-hover);
+        color: var(--capms-text-primary);
+    }
+}
+
+.capms-pro-modal-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--capms-primary-light, #e8f0fe);
+    color: var(--capms-primary, #2271b1);
+}
+
+.capms-pro-modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+    margin: 0 0 8px;
+}
+
+.capms-pro-modal-desc {
+    font-size: 13.5px;
+    color: var(--capms-text-secondary);
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+.capms-pro-modal-features {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--capms-text-primary);
+
+        svg {
+            width: 14px;
+            height: 14px;
+            color: #10b981;
+            stroke: #10b981;
+            flex-shrink: 0;
+        }
+    }
+}
+
+.capms-pro-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.capms-pro-modal-btn {
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &--secondary {
+        background: transparent;
+        border: 1px solid var(--capms-border);
+        color: var(--capms-text-secondary);
+
+        &:hover {
+            background: var(--capms-bg-hover);
+            color: var(--capms-text-primary);
+        }
+    }
+
+    &--primary {
+        background: var(--capms-primary, #2271b1);
+        border: 1px solid var(--capms-primary-hover, #1a5d96);
+        color: #ffffff !important;
+        box-shadow: 0 2px 6px rgba(34, 113, 177, 0.3);
+
+        &:hover {
+            background: var(--capms-primary-hover, #1a5d96);
+            transform: translateY(-1px);
+        }
+    }
+}

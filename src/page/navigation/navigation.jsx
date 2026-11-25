@@ -4,9 +4,19 @@ import { Link, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { __ } from '@wordpress/i18n';
 import { toggleTheme, toggleSidebar } from '../../redux/slice.jsx';
-import { IconImage, IconVideo, IconBackup, IconBulk, IconHealth, IconDocs, IconDatabase, IconTrash, IconHelp, IconProducts, IconGear, IconSparkle } from '../../components/icons.jsx';
+import { IconImage, IconVideo, IconBulk, IconDocs, IconDatabase, IconTrash, IconHelp, IconProducts, IconGear, IconSparkle, IconTag } from '../../components/icons.jsx';
+import UpgradeProCard from '../../components/upgrade_pro_card/upgrade_pro_card.jsx';
+import { isProActive } from '../../pro/features.js';
+import { FEATURE_ICONS } from '../../pro/pro-upsell.jsx';
 
-const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.0.4';
+const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.1.0';
+
+const IconUpgrade = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2.5 18.5h19l1-9-5.5 4-4-7-4 7-5.5-4 1 9Z" />
+        <rect x="2.5" y="19.5" width="19" height="2" rx="1" />
+    </svg>
+);
 
 const IconChevron = ( { open } ) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
@@ -83,8 +93,18 @@ const Navigation = () => {
         if ( path === '/storage-health' ) {
             return location.pathname === '/storage-health' || location.pathname === '/storage' || location.pathname === '/backup' || location.pathname === '/health';
         }
+        if ( path === '/pro/image-tools' ) {
+            return location.pathname === '/pro/image-tools' || location.pathname === '/pro/watermark' || location.pathname === '/pro/canvas' || location.pathname === '/pro/trim' || location.pathname === '/pro/png' || location.pathname === '/pro';
+        }
         return location.pathname.startsWith( path );
     };
+    const proActive = isProActive();
+    const wlSettings   = ( typeof capms_data !== 'undefined' && capms_data?.capms_wl ) || {};
+    const hiddenItems  = Array.isArray( wlSettings.hide_items ) ? wlSettings.hide_items : [];
+    const isHidden     = ( key ) => proActive && hiddenItems.includes( key );
+    const displayName  = ( proActive && wlSettings.plugin_name ) ? wlSettings.plugin_name : __( 'Captain Media Shield', 'captain-media-shield' );
+    const customIcon   = ( proActive && ( theme === 'dark' ? ( wlSettings.menu_icon_dark || wlSettings.menu_icon_light ) : ( wlSettings.menu_icon_light || wlSettings.menu_icon_dark ) ) ) || null;
+
     const linkClass    = ( path ) => `capms-nav-link ${ isActive( path ) ? 'capms-nav-link--active' : '' }`;
     const subLinkClass = ( path ) => `capms-nav-sublink ${ isActive( path ) ? 'capms-nav-sublink--active' : '' }`;
 
@@ -104,7 +124,13 @@ const Navigation = () => {
 
                 <div className="capms-navigation-sidebar-logo">
                     <span className="capms-nav-logo-hover-area">
-                        <span className="capms-nav-logo-icon"><LogoSVG theme={ theme } /></span>
+                        <span className="capms-nav-logo-icon">
+                            { customIcon ? (
+                                <img src={ customIcon } alt="" className="capms-nav-custom-logo" style={ { width: 32, height: 32, objectFit: 'contain' } } />
+                            ) : (
+                                <LogoSVG theme={ theme } />
+                            ) }
+                        </span>
                         <button
                             type="button"
                             className="capms-nav-collapse-btn capms-nav-collapse-btn--overlay"
@@ -115,7 +141,7 @@ const Navigation = () => {
                             <IconSidebarToggle collapsed={ sidebarCollapsed } />
                         </button>
                     </span>
-                    <h3>{ __( 'Captain Media Shield', 'captain-media-shield' ) }</h3>
+                    <h3>{ displayName }</h3>
                     <button
                         type="button"
                         className="capms-nav-collapse-btn capms-nav-collapse-btn--inline"
@@ -129,10 +155,20 @@ const Navigation = () => {
 
                 <nav className="capms-navigation-sidebar-menu">
 
-                    <Link to="/" className={ linkClass( '/' ) } onClick={ closeMobile }>
-                        <span className="capms-nav-icon"><IconBulk /></span>
-                        <span className="capms-nav-label">{ __( 'Bulk Optimizer', 'captain-media-shield' ) }</span>
-                    </Link>
+                    { ! isHidden( 'bulk' ) && (
+                        <Link to="/" className={ linkClass( '/' ) } onClick={ closeMobile }>
+                            <span className="capms-nav-icon"><IconBulk /></span>
+                            <span className="capms-nav-label">{ __( 'Bulk Optimizer', 'captain-media-shield' ) }</span>
+                        </Link>
+                    ) }
+
+                    { ! isHidden( 'image-tools' ) && (
+                        <Link to="/pro/image-tools" className={ linkClass( '/pro/image-tools' ) } onClick={ closeMobile }>
+                            <span className="capms-nav-icon">{ FEATURE_ICONS[ 'image-tools' ] }</span>
+                            <span className="capms-nav-label">{ __( 'Smart Image Tools', 'captain-media-shield' ) }</span>
+                            { ! proActive && <span className="capms-nav-pro-badge">{ __( 'PRO', 'captain-media-shield' ) }</span> }
+                        </Link>
+                    ) }
 
                     <div className="capms-nav-group">
                         <button
@@ -146,14 +182,18 @@ const Navigation = () => {
                         </button>
                         { ( optimizeOpen || sidebarCollapsed ) && (
                             <div className="capms-nav-group-items">
-                                <Link to="/images" className={ subLinkClass( '/images' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconImage /></span>
-                                    <span>{ __( 'Image Settings', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/videos" className={ subLinkClass( '/videos' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconVideo /></span>
-                                    <span>{ __( 'Video Settings', 'captain-media-shield' ) }</span>
-                                </Link>
+                                { ! isHidden( 'images' ) && (
+                                    <Link to="/images" className={ subLinkClass( '/images' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconImage /></span>
+                                        <span>{ __( 'Image Settings', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'videos' ) && (
+                                    <Link to="/videos" className={ subLinkClass( '/videos' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconVideo /></span>
+                                        <span>{ __( 'Video Settings', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
                             </div>
                         ) }
                     </div>
@@ -170,14 +210,18 @@ const Navigation = () => {
                         </button>
                         { ( toolsOpen || sidebarCollapsed ) && (
                             <div className="capms-nav-group-items">
-                                <Link to="/cleanup" className={ subLinkClass( '/cleanup' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconTrash /></span>
-                                    <span>{ __( 'Media Cleanup', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/storage-health" className={ subLinkClass( '/storage-health' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconDatabase /></span>
-                                    <span>{ __( 'Storage & Health', 'captain-media-shield' ) }</span>
-                                </Link>
+                                { ! isHidden( 'cleanup' ) && (
+                                    <Link to="/cleanup" className={ subLinkClass( '/cleanup' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconTrash /></span>
+                                        <span>{ __( 'Media Cleanup', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'storage-health' ) && (
+                                    <Link to="/storage-health" className={ subLinkClass( '/storage-health' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconDatabase /></span>
+                                        <span>{ __( 'Storage & Health', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
                             </div>
                         ) }
                     </div>
@@ -194,14 +238,25 @@ const Navigation = () => {
                         </button>
                         { ( generalOpen || sidebarCollapsed ) && (
                             <div className="capms-nav-group-items">
-                                <Link to="/mcp" className={ subLinkClass( '/mcp' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconSparkle width="16" height="16" /></span>
-                                    <span>{ __( 'MCP', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/docs/overview" className={ subLinkClass( '/docs' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconDocs /></span>
-                                    <span>{ __( 'Documentation', 'captain-media-shield' ) }</span>
-                                </Link>
+                                { ! isHidden( 'mcp' ) && (
+                                    <Link to="/mcp" className={ subLinkClass( '/mcp' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconSparkle width="16" height="16" /></span>
+                                        <span>{ __( 'MCP', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'ai-bg' ) && (
+                                    <Link to="/pro/ai-bg" className={ subLinkClass( '/pro/ai-bg' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconSparkle width="16" height="16" /></span>
+                                        <span>{ __( 'Background Removal', 'captain-media-shield' ) }</span>
+                                        { ! proActive && <span className="capms-nav-pro-badge">{ __( 'PRO', 'captain-media-shield' ) }</span> }
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'docs' ) && (
+                                    <Link to="/docs/overview" className={ subLinkClass( '/docs' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconDocs /></span>
+                                        <span>{ __( 'Documentation', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
                             </div>
                         ) }
                     </div>
@@ -218,22 +273,43 @@ const Navigation = () => {
                         </button>
                         { ( extraOpen || sidebarCollapsed ) && (
                             <div className="capms-nav-group-items">
-                                <Link to="/settings" className={ subLinkClass( '/settings' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconGear /></span>
-                                    <span>{ __( 'Settings', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/help" className={ subLinkClass( '/help' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconHelp /></span>
-                                    <span>{ __( 'Help', 'captain-media-shield' ) }</span>
-                                </Link>
-                                <Link to="/our-products" className={ subLinkClass( '/our-products' ) } onClick={ closeMobile }>
-                                    <span className="capms-nav-icon"><IconProducts /></span>
-                                    <span>{ __( 'Our Products', 'captain-media-shield' ) }</span>
-                                </Link>
+                                { ! isHidden( 'settings' ) && (
+                                    <Link to="/settings" className={ subLinkClass( '/settings' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconGear /></span>
+                                        <span>{ __( 'Settings', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'help' ) && (
+                                    <Link to="/help" className={ subLinkClass( '/help' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconHelp /></span>
+                                        <span>{ __( 'Help', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'white-label' ) && (
+                                    <Link to="/white-label" className={ subLinkClass( '/white-label' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconTag width="16" height="16" /></span>
+                                        <span>{ __( 'White Label', 'captain-media-shield' ) }</span>
+                                        { ! proActive && <span className="capms-nav-pro-badge">{ __( 'PRO', 'captain-media-shield' ) }</span> }
+                                    </Link>
+                                ) }
+                                { ! isHidden( 'our-products' ) && (
+                                    <Link to="/our-products" className={ subLinkClass( '/our-products' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconProducts /></span>
+                                        <span>{ __( 'Our Products', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
+                                { ! proActive && (
+                                    <Link to="/upgrade" className={ subLinkClass( '/upgrade' ) } onClick={ closeMobile }>
+                                        <span className="capms-nav-icon"><IconUpgrade /></span>
+                                        <span>{ __( 'Upgrade Now', 'captain-media-shield' ) }</span>
+                                    </Link>
+                                ) }
                             </div>
                         ) }
                     </div>
                 </nav>
+
+                <UpgradeProCard />
 
                 <div className="capms-navigation-sidebar-footer">
                     <span className="capms-nav-version">

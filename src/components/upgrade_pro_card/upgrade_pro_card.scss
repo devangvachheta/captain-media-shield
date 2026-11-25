@@ -1,0 +1,87 @@
+.capms-upgrade-pro-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 14px 4px;
+    padding: 12px;
+    text-decoration: none;
+    background: var(--capms-info-bg, #eff6ff);
+    border: 1px solid rgba(var(--capms-primary-rgb, 34, 113, 177), 0.25);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--capms-primary);
+        text-decoration: none;
+    }
+
+    .capms-upgrade-pro-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .capms-upgrade-pro-card-pill {
+        margin-left: auto;
+        padding: 2px 6px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #ffffff;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .capms-upgrade-pro-card-icon {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--capms-primary), var(--capms-primary-hover));
+
+        svg {
+            width: 16px;
+            height: 16px;
+            color: #fff;
+        }
+    }
+
+    .capms-upgrade-pro-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .capms-upgrade-pro-card-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--capms-text-primary);
+        white-space: nowrap;
+    }
+
+    .capms-upgrade-pro-card-subtitle {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--capms-primary-text, var(--capms-primary));
+    }
+
+    .capms-upgrade-pro-card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #fff !important;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--capms-primary), var(--capms-primary-hover));
+    }
+}

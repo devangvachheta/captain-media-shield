@@ -616,9 +616,35 @@
         // button - used for per-ability switches while the master switch is
         // off, so clicking one can still redirect attention to the master
         // switch instead of doing nothing (see useAttentionPing / ai_tools.jsx).
-        &--locked {
-            opacity: 0.6;
-            cursor: not-allowed;
+        &--locked,
+        &.is-locked {
+            opacity: 1;
+            cursor: pointer;
+            background: var(--capms-border, #e2e8f0);
+
+            &:hover .capms-switcher-lock {
+                color: var(--capms-primary, #2271b1);
+            }
+        }
+
+        .capms-switcher-lock {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--capms-text-secondary, #64748b);
+            pointer-events: none;
+            line-height: 1;
+            transition: color 0.15s ease;
+
+            svg {
+                display: block;
+                width: 11px;
+                height: 11px;
+            }
         }
 
         &:focus-visible {

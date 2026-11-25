@@ -51,7 +51,9 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 		public function __construct() {
 			add_action( 'admin_menu', array( $this, 'capms_admin_menu' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'capms_admin_enqueue_scripts' ), 10, 1 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'capms_admin_menu_upgrade_style' ) );
 			add_filter( 'plugin_action_links_' . plugin_basename( CAPMS_FILE ), array( $this, 'capms_action_links' ) );
+			add_filter( 'plugin_row_meta', array( $this, 'capms_plugin_row_meta' ), 10, 2 );
 			add_filter( 'load_script_translation_file', array( $this, 'capms_load_script_translation_file' ), 10, 3 );
 		}
 
@@ -77,21 +79,102 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 				'captain-media-shield',
 				array( $this, 'capms_menu_page_template' )
 			);
+
+			// "Upgrade Now" - free version only, hidden the moment Pro is active.
+			if ( ! class_exists( 'CAPMS_Pro' ) ) {
+				add_submenu_page(
+					'upload.php',
+					__( 'Upgrade Now', 'captain-media-shield' ),
+					__( 'Upgrade Now', 'captain-media-shield' ) . ' <span class="capms-menu-crown" aria-hidden="true">&#9813;</span>',
+					$capability,
+					'upload.php?page=captain-media-shield#/upgrade'
+				);
+			}
 		}
 
 		/**
-		 * Settings link on the Plugins screen.
+		 * Enqueues styling for the gold "Upgrade Now" submenu item and crown icon.
+		 *
+		 * @since 1.1.0
+		 * @return void
+		 */
+		public function capms_admin_menu_upgrade_style() {
+			if ( class_exists( 'CAPMS_Pro' ) ) {
+				return;
+			}
+
+			$css = '#adminmenu li#menu-media .capms-menu-crown, #adminmenu a[href*="page=captain-media-shield#/upgrade"] .capms-menu-crown { color: #ffb900; margin-left: 2px; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"] { color: #ffb900 !important; font-weight: 600; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"]:hover { color: #ffd75e !important; }';
+
+			wp_register_style( 'capms-admin-menu-upgrade', false, array(), CAPMS_VERSION );
+			wp_enqueue_style( 'capms-admin-menu-upgrade' );
+			wp_add_inline_style( 'capms-admin-menu-upgrade', $css );
+		}
+
+		/**
+		 * Settings and upgrade action links on the Plugins screen.
 		 *
 		 * @since 0.0.1
 		 * @param array $links Links.
 		 * @return array
 		 */
 		public function capms_action_links( $links ) {
-			array_unshift(
-				$links,
-				'<a href="' . esc_url( admin_url( 'upload.php?page=captain-media-shield' ) ) . '">' . esc_html__( 'Dashboard', 'captain-media-shield' ) . '</a>'
+			$action_links = array(
+				'settings' => sprintf(
+					'<a href="%1$s">%2$s</a>',
+					esc_url( admin_url( 'upload.php?page=captain-media-shield' ) ),
+					esc_html__( 'Settings', 'captain-media-shield' )
+				),
 			);
-			return $links;
+
+			if ( ! class_exists( 'CAPMS_Pro' ) ) {
+				$pro_url = 'https://devangvachheta.gumroad.com/l/captain-media-shield-pro?utm_source=plugins_page&utm_medium=action_link&utm_campaign=captain_media_shield_pro&utm_content=action_link_cta';
+				$action_links['upgrade'] = sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer" style="color:#d63638;font-weight:600;">%2$s</a>',
+					esc_url( $pro_url ),
+					esc_html__( 'Upgrade to Pro', 'captain-media-shield' )
+				);
+			}
+
+			return array_merge( $action_links, $links );
+		}
+
+		/**
+		 * Adds row meta links on the Plugins screen (under description).
+		 *
+		 * @since 1.1.0
+		 * @param array  $links Existing row meta links.
+		 * @param string $file  Plugin file the row belongs to.
+		 * @return array Modified row meta links.
+		 */
+		public function capms_plugin_row_meta( $links, $file ) {
+			if ( plugin_basename( CAPMS_FILE ) !== $file ) {
+				return $links;
+			}
+
+			$row_meta = array(
+				'video_tutorials' => sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+					esc_url( 'https://www.youtube.com/@captaininfokit' ),
+					esc_html__( 'Video Tutorials', 'captain-media-shield' )
+				),
+				'community'       => sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+					esc_url( 'https://www.facebook.com/captaininfokit/' ),
+					esc_html__( 'Join Community', 'captain-media-shield' )
+				),
+				'request_feature' => sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+					esc_url( 'https://discord.gg/wKHDy2pyS6' ),
+					esc_html__( 'Request Feature', 'captain-media-shield' )
+				),
+				'support'         => sprintf(
+					'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+					esc_url( 'https://wordpress.org/support/plugin/captain-media-shield/' ),
+					esc_html__( 'Support', 'captain-media-shield' )
+				),
+			);
+
+			return array_merge( $links, $row_meta );
 		}
 
 		/**
@@ -111,6 +194,10 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 		 * @return void
 		 */
 		public function capms_admin_enqueue_scripts( $hook ) {
+			$theme_css_path = CAPMS_PATH . 'assets/css/capms-theme.css';
+			$theme_css_ver  = file_exists( $theme_css_path ) ? filemtime( $theme_css_path ) : CAPMS_VERSION;
+			wp_register_style( 'capms-theme', CAPMS_URL . 'assets/css/capms-theme.css', array(), $theme_css_ver );
+
 			if ( 'media_page_captain-media-shield' !== $hook ) {
 				return;
 			}
@@ -135,7 +222,7 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 			$build_css_ver  = file_exists( $build_css_path ) ? filemtime( $build_css_path ) : CAPMS_VERSION;
 			$build_js_ver   = file_exists( $build_js_path ) ? filemtime( $build_js_path ) : CAPMS_VERSION;
 
-			wp_enqueue_style( 'capms-admin-app', CAPMS_URL . 'build/index.css', array(), $build_css_ver );
+			wp_enqueue_style( 'capms-admin-app', CAPMS_URL . 'build/index.css', array( 'capms-theme' ), $build_css_ver );
 			wp_style_add_data( 'capms-admin-app', 'rtl', 'replace' );
 
 			wp_add_inline_style(
@@ -178,6 +265,7 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 					'home_url'      => esc_url( home_url( '/' ) ),
 					'media_url'     => esc_url( admin_url( 'upload.php?mode=list' ) ),
 					'capms_version' => CAPMS_VERSION,
+					'api_version'   => defined( 'CAPMS_API_VERSION' ) ? CAPMS_API_VERSION : 2,
 					'plugin_url'    => CAPMS_URL,
 					'wp_version'    => get_bloginfo( 'version' ),
 					'backup_dir'          => 'wp-content/uploads/' . CAPMS_BACKUP_DIR_NAME . '/',
@@ -189,6 +277,9 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 					'abilities_supported' => class_exists( 'WP_Ability' ),
 					'has_elementor_mcp'   => class_exists( 'Elementor\MCP\Composer\Mcp\Registry' ),
 					'mcp_adapter_active'  => class_exists( 'WP\MCP\Core\McpAdapter' ) || class_exists( 'Easy_MCP_AI' ) || defined( 'EASY_MCP_AI_VERSION' ),
+					'is_pro_active'       => class_exists( 'CAPMS_Pro' ),
+					'capms_wl'            => class_exists( 'Capms_Pro_White_Label' ) ? Capms_Pro_White_Label::get_settings() : array(),
+					'pro_upgrade_url'     => 'https://devangvachheta.gumroad.com/l/captain-media-shield-pro?utm_campaign=captain_media_shield_pro&utm_content=pricing_table_cta&utm_medium=pricing&utm_source=pricing&utm_term=pricing_table',
 				)
 			);
 		}

@@ -11,7 +11,7 @@
 }
 
 .capms-navigation-sidebar {
-    width: 220px;
+    width: var(--capms-sidebar-w, 225px);
     position: fixed;
     top: var(--capms-adminbar-h, 32px);   // WP admin bar height (32px desktop, 46px mobile)
     bottom: 0; // anchor both edges - more robust than a calc()'d height,
@@ -141,10 +141,38 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        padding: 10px 10px;
+        padding: 10px 8px;
         gap: 5px;
         overflow-y: auto;
         overflow-x: hidden;
+
+        // Custom slim theme scrollbar
+        scrollbar-width: thin;
+        scrollbar-color: var(--capms-border-hover) transparent;
+
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: var(--capms-border-hover);
+            border-radius: 10px;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: var(--capms-text-muted);
+            }
+        }
+
+        &::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+        }
     }
 
     // ── Regular nav link ──────────────────────────────────────────
@@ -186,6 +214,11 @@
             font-weight: 600;
 
             .capms-nav-icon svg { stroke: var(--capms-primary); }
+        }
+
+        .capms-nav-pro-badge {
+            margin-left: auto;
+            flex-shrink: 0;
         }
     }
 
@@ -239,21 +272,21 @@
         display: flex;
         flex-direction: column;
         gap: 5px;
-        padding: 2px 0 4px 10px;
+        padding: 2px 0 4px 7px;
         border-left: 2px solid var(--capms-border);
-        margin-left: 18px;
+        margin-left: 14px;
         margin-bottom: 2px;
     }
 
     .capms-nav-sublink {
         display: flex;
         align-items: center;
-        gap: 9px;
-        padding: 8px 10px;
+        gap: 7px;
+        padding: 7px 7px;
         border-radius: $rs_small;
         text-decoration: none;
         color: var(--capms-text-secondary);
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 500;
         transition: $transition;
         white-space: nowrap;
@@ -269,6 +302,13 @@
                 width: 15px;
                 height: 15px;
             }
+        }
+
+        span:not(.capms-nav-icon):not(.capms-nav-pro-badge) {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         &:hover {
@@ -288,17 +328,19 @@
     .capms-nav-pro-badge {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         margin-left: auto;
-        padding: 1px 6px;
-        font-size: 9px;
+        padding: 1px 5px;
+        font-size: 8.5px;
         font-weight: 700;
-        letter-spacing: 0.03em;
-        line-height: 1.6;
+        letter-spacing: 0.04em;
+        line-height: 1.5;
         color: #fff;
         text-transform: uppercase;
         background: linear-gradient(135deg, #f0a217, #e8890a);
         border-radius: 3px;
         flex-shrink: 0;
+        box-sizing: border-box;
     }
 
     .capms-nav-sublink:has(.capms-nav-pro-badge) {
@@ -412,7 +454,8 @@
         .capms-nav-label,
         .capms-nav-group-label,
         .capms-nav-group-chevron,
-        .capms-nav-sublink span:not(.capms-nav-icon) {
+        .capms-nav-sublink span:not(.capms-nav-icon),
+        .capms-nav-pro-badge {
             display: none !important;
         }
 
@@ -470,7 +513,7 @@
     // mobile always uses the full-width slide-in overlay menu, regardless
     // of whatever collapsed/expanded preference was saved on desktop.
     .capms-navigation-sidebar.capms-navigation-sidebar--collapsed {
-        width: 220px !important;
+        width: var(--capms-sidebar-w, 225px) !important;
 
         .capms-navigation-sidebar-logo {
             padding: 14px 15px !important;
@@ -588,7 +631,7 @@
     .capms-navigation-sidebar.capms-navigation-sidebar--edit {
         position: fixed !important;
         top: var(--capms-adminbar-h, 32px) !important;
-        left: -240px;     // off-screen (sidebar width 220px + 20px buffer)
+        left: -260px;     // off-screen (sidebar width 225px + buffer)
         height: calc(100vh - var(--capms-adminbar-h, 32px)) !important;
         z-index: 10002;
         transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1),

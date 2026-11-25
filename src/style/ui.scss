@@ -89,6 +89,31 @@
         svg { width: 15px; height: 15px; color: var(--capms-primary); }
     }
 
+    .capms-info-tip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 6px;
+        vertical-align: middle;
+        color: var(--capms-text-muted);
+        cursor: help;
+        text-transform: none;
+        letter-spacing: 0;
+        flex-shrink: 0;
+        transition: color 0.15s ease;
+
+        svg {
+            display: block;
+            width: 13px;
+            height: 13px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--capms-primary);
+        }
+    }
+
     // ── Inputs ───────────────────────────────────────────────────
     .capms-input {
         width: 110px;
@@ -725,7 +750,7 @@
         position: fixed;
         bottom: 0;
         right: 0;
-        left: calc(160px + var(--capms-sidebar-w, 220px));
+        left: calc(160px + var(--capms-sidebar-w, 225px));
         z-index: 50;
         display: flex;
         align-items: center;
@@ -750,7 +775,7 @@
 }
 
 // WP admin menu widths: 160px expanded, 36px folded, 0 on mobile.
-.folded .capms-settings-wrapper .capms-savebar { left: calc(36px + var(--capms-sidebar-w, 220px)); }
+.folded .capms-settings-wrapper .capms-savebar { left: calc(36px + var(--capms-sidebar-w, 225px)); }
 
 @media (max-width: 960px) {
     .capms-settings-wrapper .capms-savebar { left: 36px; padding: 10px 16px; }
