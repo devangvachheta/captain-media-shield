@@ -9,7 +9,7 @@ import UpgradeProCard from '../../components/upgrade_pro_card/upgrade_pro_card.j
 import { isProActive } from '../../pro/features.js';
 import { FEATURE_ICONS } from '../../pro/pro-upsell.jsx';
 
-const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.1.0';
+const PLUGIN_VERSION = ( typeof capms_data !== 'undefined' && capms_data?.capms_version ) ? capms_data.capms_version : '1.1.1';
 
 const IconUpgrade = () => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">

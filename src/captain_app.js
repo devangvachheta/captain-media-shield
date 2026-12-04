@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import routes from './router/routes.js';
 import Navigation from './page/navigation/navigation.jsx';
 import { AttentionPingProvider } from './context/AttentionPingContext.jsx';
+import { setSettingsData } from './redux/slice.jsx';
 
 /**
  * ScrollToTop component:
@@ -58,8 +59,11 @@ const ScrollToTop = () => {
 };
 
 const AppContent = () => {
+    const location         = useLocation();
+    const dispatch         = useDispatch();
     const theme            = useSelector( state => state.theme );
     const sidebarCollapsed = useSelector( state => state.sidebarCollapsed );
+    const cachedSettings   = useSelector( state => state.settings );
 
     // Apply data-capms-theme on the root wrapper - CSS vars cascade from here
     useEffect( () => {
@@ -68,6 +72,26 @@ const AppContent = () => {
             el.setAttribute( 'data-capms-theme', theme );
         }
     }, [ theme ] );
+
+    // Notify standalone snow script when React Router changes routes.
+    useEffect( () => {
+        window.dispatchEvent( new CustomEvent( 'capms:route-change', {
+            detail: { pathname: location.pathname },
+        } ) );
+    }, [ location.pathname ] );
+
+    // Keep Redux settings in sync if the user clicks the floating "Hide snow" button.
+    useEffect( () => {
+        const onSnowDismissed = () => {
+            if ( cachedSettings ) {
+                dispatch( setSettingsData( {
+                    settings: { ...cachedSettings, disable_christmas_snow: true },
+                } ) );
+            }
+        };
+        window.addEventListener( 'festive-snow:dismissed', onSnowDismissed );
+        return () => window.removeEventListener( 'festive-snow:dismissed', onSnowDismissed );
+    }, [ cachedSettings, dispatch ] );
 
     // Hide any third-party notices injected outside the React root
     useEffect( () => {

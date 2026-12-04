@@ -4,7 +4,7 @@ Tags: image optimizer, webp converter, avif converter, media cleanup, speed opti
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,12 @@ If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield
 
 == Changelog ==
 
+wp-rankings verification string: [https://wp-rankings.com/plugins/captain-media-shield](https://wp-rankings.com/plugins/captain-media-shield)
+
+= 1.1.1 =
+* New: Seasonal Christmas Snow Effect across the plugin admin dashboard (auto-hides after January 5, 2027), with an on/off toggle in Settings and a quick "Hide snow" button.
+* Improve: Redesigned Upgrade & All-Access Bundle page with plan cards, full feature comparison table, and bundle breakdown.
+
 = 1.1.0 =
 * New: Smart Image Tools (Watermark Engine, Smart Canvas, Auto Whitespace Trim, Smart PNG Flattening), AI Background Removal, and White Label integration.
 * New: Extension point so the optional Pro add-on appears inside the same dashboard, theme and menu (no separate Pro menu).
@@ -125,8 +131,5 @@ If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield
 
 == Upgrade Notice ==
 
-= 1.1.0 =
-Adds Smart Image Tools and White Label extension points. Captain Media Shield Pro 1.0.0 or newer now lives inside this same dashboard.
-
-= 1.0.4 =
-Version 1.0.4 introduces Connect AI Client (MCP) integration, unified Storage & Health center, rating feedback prompt, and extensive security and stability improvements.
+= 1.1.1 =
+Adds the seasonal Christmas Snow effect with a Settings toggle (auto-hides after Jan 5, 2027) and an updated Upgrade & All-Access Bundle experience.

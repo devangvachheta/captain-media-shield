@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Media Shield 1.1.0\n"
+"Project-Id-Version: Captain Media Shield 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-media-shield\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T08:15:42+00:00\n"
+"POT-Creation-Date: 2026-12-04T15:41:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-media-shield\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: includes/admin/class-capms-deactivate-feedback.php:105
 #: includes/admin/class-capms-menu.php:76
 #: includes/admin/class-capms-menu.php:77
-#: build/index.js:7
+#: build/index.js:8
 msgid "Captain Media Shield"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgid "Returns real-time media library statistics: total images and videos, byte
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:241
-#: build/index.js:6
+#: build/index.js:7
 msgid "List Media Attachments"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgid "Filter by media type: \"all\", \"image\", or \"video\"."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:275
-#: build/index.js:6
+#: build/index.js:7
 msgid "Scan Cleanable Media"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid "Array of attachment IDs to optimize."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:324
-#: build/index.js:6
+#: build/index.js:7
 msgid "Restore Original Media"
 msgstr ""
 
@@ -125,7 +125,7 @@ msgid "Attachment ID to restore."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:348
-#: build/index.js:6
+#: build/index.js:7
 msgid "Clean & Purge Media"
 msgstr ""
 
@@ -318,8 +318,7 @@ msgid "Flat"
 msgstr ""
 
 #: includes/admin/class-capms-black-friday-banner.php:501
-#: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "20% OFF"
 msgstr ""
 
@@ -445,7 +444,7 @@ msgstr ""
 #: includes/admin/class-capms-rating-prompt.php:193
 #: includes/admin/class-capms-rating-prompt.php:285
 #: build/index.js:1
-#: build/index.js:7
+#: build/index.js:8
 msgid "Close"
 msgstr ""
 
@@ -954,19 +953,20 @@ msgstr ""
 
 #: includes/admin/class-capms-menu.php:87
 #: includes/admin/class-capms-menu.php:88
-#: build/index.js:7
+#: build/index.js:8
 msgid "Upgrade Now"
 msgstr ""
 
 #: includes/admin/class-capms-menu.php:125
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-capms-menu.php:134
 #: build/index.js:6
 #: build/index.js:7
+#: build/index.js:8
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -1644,7 +1644,7 @@ msgstr ""
 
 #: build/index.js:4
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Image Settings"
 msgstr ""
 
@@ -1814,7 +1814,7 @@ msgid "Copied!"
 msgstr ""
 
 #: build/index.js:4
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy"
 msgstr ""
 
@@ -1868,7 +1868,7 @@ msgstr ""
 
 #: build/index.js:4
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Video Settings"
 msgstr ""
 
@@ -2817,7 +2817,7 @@ msgid "Safety Archive (deleted/)"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Media Cleanup"
 msgstr ""
 
@@ -2903,6 +2903,22 @@ msgstr ""
 
 #: build/index.js:6
 msgid "All plugin tables and backup archives will be permanently removed on uninstall!"
+msgstr ""
+
+#: build/index.js:6
+msgid "Christmas Snow"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show a subtle falling snow effect across the Captain Media Shield dashboard. Auto-hides after Jan 5, 2027."
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashboard snow effect"
+msgstr ""
+
+#: build/index.js:6
+msgid "Automatically turns off after January 5, 2027. You can also hide it anytime from the floating \"Hide snow\" button."
 msgstr ""
 
 #: build/index.js:6
@@ -3026,7 +3042,7 @@ msgid "Find answers to common questions and get started quickly."
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Documentation"
 msgstr ""
 
@@ -3095,6 +3111,7 @@ msgid "A powerful Elementor addon with 50+ creative widgets to build stunning Wo
 msgstr ""
 
 #: build/index.js:6
+#: build/index.js:7
 msgid "Free"
 msgstr ""
 
@@ -3127,7 +3144,7 @@ msgid "Self-hosted live chat for WordPress with an AI agent, canned replies and 
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Our Products"
 msgstr ""
 
@@ -3164,32 +3181,32 @@ msgid "Open a support ticket on WordPress.org and our team will get back to you 
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Bulk Optimizer"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Smart Image Tools"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Storage & Health"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "MCP"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Background Removal"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "Help"
 msgstr ""
 
@@ -3210,7 +3227,7 @@ msgid "Hide the plugin from the Plugins list"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "White Label"
 msgstr ""
 
@@ -3223,7 +3240,7 @@ msgid "Branding"
 msgstr ""
 
 #: build/index.js:6
-#: build/index.js:7
+#: build/index.js:8
 msgid "PRO"
 msgstr ""
 
@@ -3292,6 +3309,110 @@ msgid "Make the plugin look like your own product for clients and agency sites:"
 msgstr ""
 
 #: build/index.js:6
+msgid "Media and storage optimizer"
+msgstr ""
+
+#: build/index.js:6
+msgid "Image & text watermarking, Smart Uniform Canvas Resizer, auto whitespace trim, PNG flattening, AI background removal and white label."
+msgstr ""
+
+#: build/index.js:6
+msgid "YouTube feeds and video analytics"
+msgstr ""
+
+#: build/index.js:6
+msgid "Live Stream feeds, video analytics and CTR, downtime alerts, quota optimizer, 8+ card styles, infinity scroll and white label."
+msgstr ""
+
+#: build/index.js:6
+msgid "50+ Elementor widgets"
+msgstr ""
+
+#: build/index.js:6
+msgid "50+ creative Elementor widgets, advanced post grids, form stylers, interactive animations and pro design templates."
+msgstr ""
+
+#: build/index.js:6
+msgid "Multi-platform social reviews"
+msgstr ""
+
+#: build/index.js:6
+msgid "Display verified reviews from Google, Facebook, Yelp, Trustpilot, TripAdvisor and 6+ platforms with auto-sync and AI badges."
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart AJAX filters and search"
+msgstr ""
+
+#: build/index.js:6
+msgid "AJAX facet filtering, keyword search, price range, categories, tags and custom taxonomy filters with clean SEO URLs."
+msgstr ""
+
+#: build/index.js:6
+msgid "AI self-hosted live chat"
+msgstr ""
+
+#: build/index.js:6
+msgid "Self-hosted AI live chat, automated trigger rules, canned replies, agent routing and unlimited conversation history."
+msgstr ""
+
+#: build/index.js:6
+msgid "Bulk Image & Video Optimizer (lossy & lossless)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Automatic WebP & AVIF conversion on upload & demand"
+msgstr ""
+
+#: build/index.js:6
+msgid "Video FastStart & WebM compression"
+msgstr ""
+
+#: build/index.js:6
+msgid "EXIF & camera metadata stripping"
+msgstr ""
+
+#: build/index.js:6
+msgid "Media cleanup scanner & storage health diagnostics"
+msgstr ""
+
+#: build/index.js:6
+msgid "Image & text watermarking engine (9 anchor positions)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart Uniform Canvas Resizer (no-crop product grids)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Auto whitespace & transparent border trimming"
+msgstr ""
+
+#: build/index.js:6
+msgid "Smart PNG flattening to JPG/WebP"
+msgstr ""
+
+#: build/index.js:6
+msgid "AI Background Removal (Remove.bg integration)"
+msgstr ""
+
+#: build/index.js:6
+msgid "White label agency branding"
+msgstr ""
+
+#: build/index.js:6
+msgid "Unlimited websites license"
+msgstr ""
+
+#: build/index.js:6
+msgid "White label agency rights"
+msgstr ""
+
+#: build/index.js:6
+msgid "Priority developer support"
+msgstr ""
+
+#: build/index.js:6
 msgid "Bulk Image & Video Optimizer (lossy & lossless compression)"
 msgstr ""
 
@@ -3344,7 +3465,7 @@ msgid "White Label Agency Mode (custom plugin name, dashboard logos & hide menu 
 msgstr ""
 
 #: build/index.js:6
-msgid "All 7 Captain Pro Plugins Included (YouTube Feed, Social Review, Advance Filter, Widgets Kit, Live Chat, Funnel & Media Shield)"
+msgid "All 6 Captain Pro Plugins Included (Media Shield, YouTube Feed, Widgets Kit, Social Review, Advance Filter & Live Chat)"
 msgstr ""
 
 #: build/index.js:6
@@ -3384,933 +3505,939 @@ msgid "VIP 1-on-1 Dedicated Support"
 msgstr ""
 
 #: build/index.js:6
-msgid "Media & Storage Optimizer"
+msgid "Everything you need to start"
 msgstr ""
 
 #: build/index.js:6
-msgid "YouTube Video Feeds"
+msgid "always free"
 msgstr ""
 
 #: build/index.js:6
-msgid "Google, Yelp & Social Reviews"
+msgid "Your current plan"
 msgstr ""
 
 #: build/index.js:6
-msgid "Smart AJAX Filters & Search"
+msgid "Most popular"
 msgstr ""
 
 #: build/index.js:6
-msgid "50+ Elementor Widgets"
+msgid "Pro"
 msgstr ""
 
 #: build/index.js:6
-msgid "AI Self-Hosted Live Chat"
+msgid "For Captain Media Shield only"
 msgstr ""
 
 #: build/index.js:6
-msgid "WhatsApp & Lead Generation"
+msgid "one-time, lifetime license"
 msgstr ""
 
 #: build/index.js:6
-msgid "Upgrade & Bundle Plans"
+msgid "Get Pro for $5"
 msgstr ""
 
 #: build/index.js:6
-msgid "You’re currently on Captain Media Shield Pro. Explore the All-Access Bundle for all other Captain plugins!"
+msgid "Everything in Free, plus:"
 msgstr ""
 
-#: build/index.js:6
-msgid "BLACK FRIDAY SPECIAL • 20% OFF"
+#. translators: %d: number of additional Pro features
+#: build/index.js:7
+#, js-format
+msgid "+ %d more Pro features, see full comparison"
 msgstr ""
 
-#: build/index.js:6
-msgid "Complete Your Stack with the Captain All-Access Bundle"
+#: build/index.js:7
+msgid "See full plan comparison"
 msgstr ""
 
-#: build/index.js:6
-msgid "Get all 7 Captain Pro plugins with unlimited website licenses, white-label branding, and VIP support at a flat 20% discount."
+#: build/index.js:7
+msgid "Best value, save $10"
 msgstr ""
 
-#: build/index.js:6
-msgid "Upgrade to All-Access Bundle (20% OFF)"
+#: build/index.js:7
+msgid "All 6 plugins"
 msgstr ""
 
-#: build/index.js:6
-msgid "BLACK FRIDAY SALE"
-msgstr ""
-
-#: build/index.js:6
-msgid "Flat 20% OFF on Media Shield Pro & All-Access Bundle!"
-msgstr ""
-
-#: build/index.js:6
-msgid "Save big on single plugin Pro licenses and the All-Access Bundle. Limited time deal valid until 3 December."
-msgstr ""
-
-#: build/index.js:6
-msgid "20% OFF APPLIED"
-msgstr ""
-
-#: build/index.js:6
-msgid "Choose Your Plan"
-msgstr ""
-
-#: build/index.js:6
-msgid "Compare Free, Pro, and the All-Access Bundle. Transparent features, no hidden limits."
-msgstr ""
-
-#: build/index.js:6
-msgid "Upgrade to Pro (20% OFF)"
-msgstr ""
-
-#: build/index.js:6
-msgid "Get All-Access Bundle"
-msgstr ""
-
-#: build/index.js:6
-msgid "Features & Capabilities"
-msgstr ""
-
-#: build/index.js:6
-msgid "Always Free"
-msgstr ""
-
-#: build/index.js:6
-msgid "Media Shield Pro"
-msgstr ""
-
-#: build/index.js:6
-msgid "Single Plugin"
-msgstr ""
-
-#: build/index.js:6
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:6
-msgid "BEST VALUE • 20% OFF"
-msgstr ""
-
-#: build/index.js:6
+#: build/index.js:7
 msgid "All-Access Bundle"
 msgstr ""
 
-#: build/index.js:6
-msgid "All 7 Captain Plugins"
+#: build/index.js:7
+msgid "All 6 Captain Pro plugins, not just this one"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
+msgid "one-time, all 6 plugins"
+msgstr ""
+
+#: build/index.js:7
+msgid "Get the Bundle for $20"
+msgstr ""
+
+#: build/index.js:7
+msgid "Includes these 6 Pro plugins:"
+msgstr ""
+
+#: build/index.js:7
+msgid "Compare Free, Media Shield Pro, and All-Access Bundle"
+msgstr ""
+
+#: build/index.js:7
+msgid "Hide"
+msgstr ""
+
+#: build/index.js:7
+msgid "Show all features"
+msgstr ""
+
+#: build/index.js:7
+msgid "Features & Capabilities"
+msgstr ""
+
+#: build/index.js:7
+msgid "Always Free"
+msgstr ""
+
+#: build/index.js:7
+msgid "Media Shield Pro"
+msgstr ""
+
+#: build/index.js:7
+msgid "Single Plugin"
+msgstr ""
+
+#: build/index.js:7
+msgid "Get Pro"
+msgstr ""
+
+#: build/index.js:7
+msgid "BEST VALUE"
+msgstr ""
+
+#: build/index.js:7
+msgid "All 6 Captain Plugins"
+msgstr ""
+
+#: build/index.js:7
 msgid "Get Bundle"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Active Plan"
 msgstr ""
 
-#: build/index.js:6
-msgid "ALL-IN-ONE POWERHOUSE • BLACK FRIDAY 20% OFF"
+#: build/index.js:7
+msgid "Get All-Access Bundle"
 msgstr ""
 
-#: build/index.js:6
-msgid "Unlock All 7 Captain Pro Plugins in One Bundle"
+#: build/index.js:7
+msgid "What is inside the bundle"
 msgstr ""
 
-#: build/index.js:6
-msgid "Why buy single licenses when you can get the entire Captain WordPress ecosystem at an unbeatable 20% Black Friday discount? Built for agencies, developers, and serious site owners."
+#: build/index.js:7
+msgid "Your plan"
 msgstr ""
 
-#: build/index.js:6
-msgid "Full White Label Agency Rights"
+#: build/index.js:7
+msgid "Included in bundle"
 msgstr ""
 
-#: build/index.js:6
-msgid "All Future Plugins Included"
+#: build/index.js:7
+msgid "$5 on its own"
 msgstr ""
 
-#: build/index.js:6
-msgid "VIP 1-on-1 Priority Support"
+#: build/index.js:7
+msgid "Get more Captain Pro plugins"
 msgstr ""
 
-#: build/index.js:6
-msgid "Claim All-Access Bundle (20% OFF)"
+#: build/index.js:7
+msgid "You are on Captain Media Shield Pro. The All-Access Bundle adds the other 5 Captain Pro plugins."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
+msgid "Upgrade Captain Media Shield"
+msgstr ""
+
+#: build/index.js:7
+msgid "Pro for this plugin is $5. The $20 All-Access Bundle includes Pro for all 6 Captain plugins."
+msgstr ""
+
+#: build/index.js:7
 msgid "Diagnose System"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Inspect GD, Imagick, FFmpeg, Next-Gen WebP/AVIF support, memory limits, and plugin health. Read-only."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Get Storage Stats"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Inspect library media counts, total space savings, and safety backup disk usage. Read-only."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Search and inspect media library files, sizes, and WebP/AVIF formats. Read-only."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Scan for unused orphan uploads, duplicate images, and leftover thumbnails. Read-only."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Optimize Media"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Compress image or video attachments and generate Next-Gen WebP and AVIF files."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Restore an optimized image or video back to its original file from safety backup."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Permanently delete confirmed orphan files, duplicate images, or leftover thumbnails. Cannot be undone."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Turn on Agent Access in the top bar to connect your AI client."
 msgstr ""
 
-#: build/index.js:6
 #: build/index.js:7
+#: build/index.js:8
 msgid "Click to highlight Agent Access toggle"
 msgstr ""
 
-#: build/index.js:6
 #: build/index.js:7
+#: build/index.js:8
 msgid "Agent Access is Disabled"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Turn ON \"Agent Access\" in the top bar above to allow AI assistants to connect and interact with your site."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Connect your client"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:7
 msgid "Select your AI tool below to generate an Application Password and setup configuration."
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:6
+#: build/index.js:7
 #, js-format
 msgid "Connect this site to %s"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:7
+#: build/index.js:8
 #, js-format
 msgid "Paste this prompt into %s to connect your site. As part of this process, an application password will be created to enable the connection."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "I understand that clicking "
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Generate Prompt"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid " will create a WordPress application password for this site."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Generating prompt..."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy prompt"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Prefer manual configuration?"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Setup Prompt"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Prompt copied!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Your setup prompt will appear here after you click Generate Prompt."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Open configuration file"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Windows"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Path copied!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "macOS / Linux"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Use automatic setup instead"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Generate and copy configuration"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:7
+#: build/index.js:8
 #, js-format
 msgid "We'll create an application password and add it to your %s configuration."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Application Password:"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Password copied!"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:7
+#: build/index.js:8
 #, js-format
 msgid "// %s configuration snippet will generate here..."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Generating..."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy configuration"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Generate & Copy configuration"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Paste configuration & save file"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Add this MCP server configuration block to the config.toml file and save."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "If the file already contains an \"mcpServers\" block, add this entry inside it. Otherwise paste the full object and save."
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:7
+#: build/index.js:8
 #, js-format
 msgid "Restart %s to apply changes."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Check connection"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Verify that your AI client can communicate with Captain Media Shield."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Verified Active"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "1. Send a test request in your client"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy this prompt into your configured AI client (Claude, Cursor, Antigravity), then paste its response below so we can verify the connection."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Prompt to run in your client"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Test prompt copied!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy test prompt"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "2. Paste client response to verify"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Paste the JSON response from your AI client here..."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Verifying..."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Verify Connection"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Turn ON \"Agent Access\" in the top bar above to activate external AI interaction with these abilities."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Registered Abilities & Permissions"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Configure permissions for each ability. Read-only abilities are on by default. Write and Destructive abilities (optimizing, restoring, cleaning media) require explicit activation."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Read-only"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Write"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Destructive"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Disable ability"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Enable ability"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "How MCP Works with Captain Media Shield"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Understand how AI assistants interact with your WordPress media system safely through natural language."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Captain Media Shield natively implements the WordPress Abilities API and Model Context Protocol. It exposes tools to diagnose system health, inspect media library savings, scan for unused orphan files, compress media, and clean storage directly from natural language prompts."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Security is strictly enforced: every operation executes under your administrator WordPress credentials via WordPress Application Passwords. No third-party servers ever read or store your database credentials."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Turn on Access"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Enable agent access in the top bar above. This unlocks the MCP endpoint for your administrator user."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Connect Client"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Select Cursor, Claude Code, Antigravity, Claude Desktop, or Codex. Use the automatic setup prompt or manual config."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Manage & Optimize"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Instruct your AI to diagnose server engines, scan for uncompressed files, convert to WebP/AVIF, or purge orphan attachments."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Example Prompts to Try"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copy and paste any of these prompts into your connected AI assistant:"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Storage Savings"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "System Health"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Media Optimization"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Copied to clipboard!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Turn on Agent Access first"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Failed to generate application password."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Application password generated!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Unable to generate credentials. Please check permissions."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Connect AI Client"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Abilities & Permissions"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Documentation & Guide"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Agent Access"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Agent access enabled!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Agent access disabled."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Click to disable Agent Access"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Click to enable Agent Access"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Requires WordPress 6.9 or newer (or MCP adapter plugin)."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "WordPress core Abilities API is introduced in WP 6.9. On earlier versions, install the free WordPress MCP bridge plugin."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Application Passwords Notice"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Setup prompt copied to clipboard!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "TOML configuration copied to clipboard!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "JSON configuration copied to clipboard!"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Connection verified successfully! Your AI client is connected and ready to optimize media and manage storage."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Could not verify response. Please check that the output is valid JSON from the diagnose ability."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "An error occurred during verification. Please try again."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Please paste the JSON response from your client."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Turn on Agent Access first to configure individual abilities"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Ability settings updated."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "The Pro module for this screen could not be loaded. Please update Captain Media Shield Pro to the latest version and reload this page."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Watermark Engine (Image & Text)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Smart Canvas (No-Crop Ratios)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "AI Background Removal (Remove.bg)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Auto Whitespace Trim & PNG Flatten"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "CAPTAIN MEDIA SHIELD PRO"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Unlock every image tool, every option."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Get automated watermarking, smart canvas ratios, AI background removal, whitespace trimming, and priority support. Everything you need to protect and enhance your media library."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Available on Pro"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Maybe later"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "is a Pro feature"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Upgrade to Captain Media Shield Pro to unlock this feature along with all other Pro enhancements."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "AI Background Removal"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Strip cluttered backdrops from product photos on upload, or on demand from the Media Library, using Remove.bg."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Remove.bg Connection"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Strips cluttered backgrounds automatically on upload, or on demand from the Media Library, using Remove.bg."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Automatic removal on upload (optional)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "1-click removal from the Media Library"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Built-in API key connection test"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Apply to WooCommerce products only or all images"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Enable AI background removal"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Requires a Remove.bg API key. Each processed image consumes one Remove.bg credit."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Remove.bg API key"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Get your free API key at"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Remove.bg API Test"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Test API Connection"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "When to remove backgrounds"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Auto-remove on upload"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Automatically remove backgrounds from matching images as they are uploaded to your site."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Target scope for WooCommerce products only"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Automatically remove backgrounds from matching images as they are uploaded."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Target scope"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Select which uploads are processed by AI background removal."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "WooCommerce Products Only"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "All Media Library Uploads"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Image (PNG logo) or custom text watermark"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "9 position anchors, opacity, scale and margin controls"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Apply to all uploads or WooCommerce products only"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Option to watermark only full-size image"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "1:1 Square (WooCommerce), 4:3, 3:4, 16:9 or custom ratio"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Solid color, transparent or auto-detect edge fill"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Centers subject without cropping product edges"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Cuts away empty white or transparent borders automatically"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Adjustable tolerance threshold (pure white to noisy)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Custom inner padding buffer around subjects"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Converts heavy opaque PNGs to lightweight WebP or JPEG"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Adjustable conversion quality slider (40% - 100%)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Transparent PNGs are preserved untouched automatically"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Saves up to 85% disk space on product catalogs"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Manage Watermark Engine, Smart Canvas, Whitespace Trimming, and PNG Flattening from one unified dashboard."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Product Image Enhancements"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Watermark Engine"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Stamp your logo or copyright text on uploads and thumbnails automatically with precision positioning."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Status"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Off"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Watermark type"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Image (Logo PNG)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Anchor position"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Bottom Right"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Smart Canvas (No-Crop)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Centers photos on a uniform aspect ratio canvas with solid, transparent or auto-edge fill without cutting products."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Aspect ratio"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "1:1 Square (WooCommerce)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Background fill"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Solid Color (#ffffff)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Auto Whitespace Trim"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Cuts away empty white or transparent borders around product photos so subjects fill the frame."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Tolerance"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Balanced (15)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Inner padding buffer"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Smart PNG Flattening"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Detects opaque PNG images with no transparency and flattens them to compact WebP or JPEG."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Convert format"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "WebP (High-Compression)"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Output quality"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Transparent PNGs"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Preserved untouched"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Save 20% • Limited Deal"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Switch to Light Mode"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Switch to Dark Mode"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Toggle navigation menu"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Expand sidebar"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Collapse sidebar"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Optimization"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Storage & System"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "General & AI"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "Extra Options"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:8
 msgid "VERSION"
 msgstr ""

@@ -119,3 +119,12 @@ export const IconEyeOff = ( props ) => (
         <line x1="2" y1="2" x2="22" y2="22"/>
     </Svg>
 );
+export const IconSnowflake = ( props ) => (
+    <Svg { ...props }>
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="4.93" y1="7" x2="19.07" y2="17" />
+        <line x1="19.07" y1="7" x2="4.93" y2="17" />
+        <polyline points="9.5 4.5 12 7 14.5 4.5" />
+        <polyline points="9.5 19.5 12 17 14.5 19.5" />
+    </Svg>
+);

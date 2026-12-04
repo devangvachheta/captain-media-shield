@@ -1,14 +1,56 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import useSettings from '../../hooks/useSettings.js';
 import { PageHeader, Section, ToggleRow, SelectRow, Notice, Skeleton } from '../../components/ui.jsx';
-import { IconGlobe, IconDatabase } from '../../components/icons.jsx';
+import { IconGlobe, IconDatabase, IconSnowflake } from '../../components/icons.jsx';
 import './settings.scss';
 
-const KEYS = [ 'admin_bar_menu', 'admin_bar_inspector_mode', 'preserve_settings', 'clear_on_uninstall' ];
+const KEYS = [ 'admin_bar_menu', 'admin_bar_inspector_mode', 'preserve_settings', 'clear_on_uninstall', 'disable_christmas_snow' ];
+
+const syncSnowRuntime = ( enabled ) => {
+    if ( enabled ) {
+        window.__capmsSnowDismissedThisSession = false;
+    }
+
+    if ( typeof window.FESTIVE_SNOW_CONTROL !== 'undefined' ) {
+        window.FESTIVE_SNOW_CONTROL.setEnabled( enabled );
+        return;
+    }
+
+    window.dispatchEvent( new CustomEvent( 'festive-snow:toggle', { detail: { enabled } } ) );
+
+    if ( enabled && ! document.getElementById( 'capms-christmas-snow-js' ) && typeof capms_data !== 'undefined' && capms_data?.plugin_url ) {
+        try {
+            window.localStorage.removeItem( 'capms_festive_christmas_snow_hidden_2026' );
+        } catch {
+            // Ignore storage errors.
+        }
+        const script = document.createElement( 'script' );
+        script.id = 'capms-christmas-snow-js';
+        script.src = `${ capms_data.plugin_url }assets/js/christmas-snow.js?ver=${ encodeURIComponent( capms_data.snow_ver || capms_data.capms_version || '1.0.0' ) }`;
+        script.async = true;
+        document.body.appendChild( script );
+    }
+};
 
 const Settings = () => {
-    const { draft, set, save, reset, discard, dirty, saving, message, tone } = useSettings( KEYS );
+    const { draft, saved, set, save, reset, discard, dirty, saving, message, tone } = useSettings( KEYS );
+
+    // Sync runtime snow effect whenever saved preference changes.
+    useEffect( () => {
+        if ( ! saved || saved.disable_christmas_snow === undefined ) return;
+        const enabled = ! saved.disable_christmas_snow && ! window.__capmsSnowDismissedThisSession;
+        syncSnowRuntime( enabled );
+    }, [ saved?.disable_christmas_snow ] );
+
+    // Reflect floating "Hide snow" click immediately in the Settings toggle.
+    useEffect( () => {
+        const onSnowDismissed = () => {
+            set( 'disable_christmas_snow', true );
+        };
+        window.addEventListener( 'festive-snow:dismissed', onSnowDismissed );
+        return () => window.removeEventListener( 'festive-snow:dismissed', onSnowDismissed );
+    }, [] ); // eslint-disable-line react-hooks/exhaustive-deps
 
     if ( ! draft ) {
         return (
@@ -106,6 +148,25 @@ const Settings = () => {
                         }
                         checked={ !! draft.clear_on_uninstall }
                         onChange={ handleClearChange }
+                    />
+                </Section>
+
+                <Section
+                    icon={ <IconSnowflake /> }
+                    title={ __( 'Christmas Snow', 'captain-media-shield' ) }
+                    description={ __( 'Show a subtle falling snow effect across the Captain Media Shield dashboard. Auto-hides after Jan 5, 2027.', 'captain-media-shield' ) }
+                >
+                    <ToggleRow
+                        last
+                        label={ __( 'Dashboard snow effect', 'captain-media-shield' ) }
+                        hint={ __( 'Automatically turns off after January 5, 2027. You can also hide it anytime from the floating "Hide snow" button.', 'captain-media-shield' ) }
+                        checked={ ! draft.disable_christmas_snow }
+                        onChange={ ( v ) => {
+                            if ( v ) {
+                                window.__capmsSnowDismissedThisSession = false;
+                            }
+                            set( 'disable_christmas_snow', ! v );
+                        } }
                     />
                 </Section>
 

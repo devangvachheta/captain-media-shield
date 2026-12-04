@@ -256,6 +256,15 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 			wp_enqueue_script( 'capms-admin-app', CAPMS_URL . 'build/index.js', $asset['dependencies'], $build_js_ver, true );
 			wp_set_script_translations( 'capms-admin-app', 'captain-media-shield', CAPMS_PATH . 'languages' );
 
+			// Seasonal Christmas snow effect (auto-hides after 2027-01-05; standalone file).
+			$snow_js_path        = CAPMS_PATH . 'assets/js/christmas-snow.js';
+			$snow_js_ver         = file_exists( $snow_js_path ) ? filemtime( $snow_js_path ) : CAPMS_VERSION;
+			$capms_snow_disabled = (bool) Capms_Settings::get( 'disable_christmas_snow', false );
+			$snow_today          = current_time( 'Y-m-d' );
+			if ( ! $capms_snow_disabled && $snow_today >= '2026-12-01' && $snow_today <= '2027-01-05' ) {
+				wp_enqueue_script( 'capms-christmas-snow', CAPMS_URL . 'assets/js/christmas-snow.js', array(), $snow_js_ver, true );
+			}
+
 			wp_localize_script(
 				'capms-admin-app',
 				'capms_data',
@@ -265,6 +274,7 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 					'home_url'      => esc_url( home_url( '/' ) ),
 					'media_url'     => esc_url( admin_url( 'upload.php?mode=list' ) ),
 					'capms_version' => CAPMS_VERSION,
+					'snow_ver'      => $snow_js_ver,
 					'api_version'   => defined( 'CAPMS_API_VERSION' ) ? CAPMS_API_VERSION : 2,
 					'plugin_url'    => CAPMS_URL,
 					'wp_version'    => get_bloginfo( 'version' ),

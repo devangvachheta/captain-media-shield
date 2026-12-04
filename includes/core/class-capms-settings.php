@@ -102,6 +102,9 @@ if ( ! class_exists( 'Capms_Settings' ) ) {
 				// Data & Uninstall.
 				'preserve_settings'  => false,
 				'clear_on_uninstall' => false,
+
+				// Seasonal UI.
+				'disable_christmas_snow' => false,
 			);
 
 			return $defaults;
