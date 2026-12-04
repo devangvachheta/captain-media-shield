@@ -91,8 +91,6 @@ If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield
 
 == Changelog ==
 
-wp-rankings verification string: [https://wp-rankings.com/plugins/captain-media-shield](https://wp-rankings.com/plugins/captain-media-shield)
-
 = 1.1.1 =
 * New: Seasonal Christmas Snow Effect across the plugin admin dashboard (auto-hides after January 5, 2027), with an on/off toggle in Settings and a quick "Hide snow" button.
 * Improve: Redesigned Upgrade & All-Access Bundle page with plan cards, full feature comparison table, and bundle breakdown.
