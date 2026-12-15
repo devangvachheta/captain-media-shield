@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import routes from './router/routes.js';
 import Navigation from './page/navigation/navigation.jsx';
 import { AttentionPingProvider } from './context/AttentionPingContext.jsx';
 import { setSettingsData } from './redux/slice.jsx';
+import Onboarding from './components/onboarding/onboarding.jsx';
 
 /**
  * ScrollToTop component:
@@ -64,6 +65,9 @@ const AppContent = () => {
     const theme            = useSelector( state => state.theme );
     const sidebarCollapsed = useSelector( state => state.sidebarCollapsed );
     const cachedSettings   = useSelector( state => state.settings );
+    const [ showOnboarding, setShowOnboarding ] = useState(
+        () => typeof capms_data !== 'undefined' && !! capms_data?.show_onboarding
+    );
 
     // Apply data-capms-theme on the root wrapper - CSS vars cascade from here
     useEffect( () => {
@@ -118,6 +122,9 @@ const AppContent = () => {
                     </Routes>
                 </React.Suspense>
             </div>
+            { showOnboarding && (
+                <Onboarding onClose={ () => setShowOnboarding( false ) } />
+            ) }
         </div>
     );
 };

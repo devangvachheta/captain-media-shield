@@ -1,0 +1,641 @@
+@use '../../style/variables.scss' as *;
+
+/* ═══════════════════════════════════════
+   Overlay
+═══════════════════════════════════════ */
+.capms-ob-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    padding-left: 180px;
+    animation: capms-ob-fadein 0.2s ease;
+}
+
+/* ═══════════════════════════════════════
+   Modal shell - split layout
+═══════════════════════════════════════ */
+.capms-ob-modal {
+    display: flex;
+    width: 880px;
+    max-width: 94vw;
+    max-height: 88vh;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(11, 36, 71, 0.28);
+    animation: capms-ob-popup 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ═══════════════════════════════════════
+   LEFT - brand blue sidebar
+═══════════════════════════════════════ */
+.capms-ob-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: linear-gradient(160deg, #2b7ec1 0%, #2271b1 52%, #134672 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 20px 28px;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+
+    /* decorative circle */
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -60px;
+        left: -40px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+    }
+}
+
+.capms-ob-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.capms-ob-brand-logo {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.capms-ob-brand-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.94);
+    line-height: 1.3;
+}
+
+/* Step list */
+.capms-ob-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.capms-ob-step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+    cursor: default;
+
+    &.is-active {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.capms-ob-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    transition: all 0.2s ease;
+
+    .capms-ob-step-item.is-active & {
+        background: #ffffff;
+        color: #2271b1;
+        border-color: #ffffff;
+    }
+
+    .capms-ob-step-item.is-done & {
+        background: rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.45);
+    }
+}
+
+.capms-ob-step-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color 0.2s ease;
+
+    .capms-ob-step-item.is-active & {
+        color: rgba(255, 255, 255, 0.96);
+        font-weight: 600;
+    }
+
+    .capms-ob-step-item.is-done & {
+        color: rgba(255, 255, 255, 0.75);
+    }
+}
+
+/* Bottom dots progress */
+.capms-ob-sidebar-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.capms-ob-sidebar-dot {
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.24);
+    transition: all 0.3s ease;
+    width: 16px;
+
+    &.is-active {
+        background: rgba(255, 255, 255, 0.9);
+        width: 28px;
+    }
+
+    &.is-done {
+        background: rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* ═══════════════════════════════════════
+   RIGHT - content panel
+═══════════════════════════════════════ */
+.capms-ob-content {
+    flex: 1;
+    background: var(--capms-bg-card);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+}
+
+/* Close btn */
+.capms-ob-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--capms-bg-secondary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--capms-text-primary);
+    transition: $transition;
+    z-index: 2;
+    padding: 0;
+
+    &:hover {
+        background: var(--capms-border);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.capms-ob-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Step label pill */
+.capms-ob-label-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    background: rgba(var(--capms-primary-rgb), 0.1);
+    border: 1px solid rgba(var(--capms-primary-rgb), 0.22);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--capms-primary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.capms-ob-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--capms-text-primary);
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+}
+
+.capms-ob-desc {
+    font-size: 13.5px;
+    color: var(--capms-text-secondary);
+    margin: 0;
+    line-height: 1.65;
+}
+
+/* ─── Feature cards (Step 1) ─── */
+.capms-ob-features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.capms-ob-feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--capms-bg-secondary);
+    border: 1.5px solid var(--capms-border);
+    border-radius: 11px;
+    transition: $transition;
+
+    &:hover {
+        border-color: rgba(var(--capms-primary-rgb), 0.4);
+        background: rgba(var(--capms-primary-rgb), 0.05);
+    }
+}
+
+.capms-ob-feature-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+    color: var(--capms-primary);
+    background: rgba(var(--capms-primary-rgb), 0.1);
+    border: 1px solid rgba(var(--capms-primary-rgb), 0.16);
+}
+
+.capms-ob-feature-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.capms-ob-feature-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.capms-ob-feature-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.capms-ob-feature-sub {
+    font-size: 11px;
+    color: var(--capms-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.capms-ob-feature-badge {
+    display: inline-flex;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: var(--capms-success-bg);
+    color: var(--capms-success-text);
+    width: fit-content;
+    flex-shrink: 0;
+}
+
+/* ─── Info strip (Step 1) ─── */
+.capms-ob-info-strip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    background: rgba(var(--capms-primary-rgb), 0.07);
+    border: 1px solid rgba(var(--capms-primary-rgb), 0.18);
+    border-radius: 9px;
+    font-size: 12px;
+    color: var(--capms-text-secondary);
+    line-height: 1.5;
+
+    svg {
+        color: var(--capms-primary);
+        flex-shrink: 0;
+    }
+}
+
+/* ─── Newsletter (Step 2) ─── */
+.capms-ob-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--capms-bg-secondary);
+    border: 1.5px solid var(--capms-border);
+    border-radius: 12px;
+}
+
+.capms-ob-newsletter-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.capms-ob-newsletter-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(var(--capms-primary-rgb), 0.1);
+    border: 1px solid rgba(var(--capms-primary-rgb), 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--capms-primary);
+    flex-shrink: 0;
+}
+
+.capms-ob-newsletter-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+    margin: 0;
+}
+
+.capms-ob-newsletter-sub {
+    font-size: 11.5px;
+    color: var(--capms-text-secondary);
+    margin: 2px 0 0;
+}
+
+.capms-ob-newsletter-row {
+    display: flex;
+    gap: 8px;
+}
+
+input.capms-ob-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--capms-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    background-color: var(--capms-bg-input);
+    color: var(--capms-text-primary);
+    box-shadow: none;
+    outline: none;
+    transition: $transition;
+
+    &::placeholder {
+        color: var(--capms-text-primary);
+        opacity: 0.5;
+    }
+
+    &:focus {
+        border-color: var(--capms-primary);
+        box-shadow: none;
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--capms-primary);
+        outline-offset: 2px;
+    }
+}
+
+.capms-ob-primary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background-color: var(--capms-primary);
+    color: var(--capms-text-inverse);
+    padding: 10px 16px;
+    border: none;
+    border-radius: $rs_medium;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+        background-color: var(--capms-primary-hover);
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+.capms-ob-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: capms-ob-spin 0.7s linear infinite;
+}
+
+.capms-ob-newsletter-msg {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 0;
+
+    &--success {
+        background: var(--capms-success-bg);
+        color: var(--capms-success-text);
+        border: 1px solid var(--capms-success-border);
+    }
+
+    &--error {
+        background: var(--capms-error-bg);
+        color: var(--capms-error-text);
+        border: 1px solid rgba(185, 28, 28, 0.2);
+    }
+}
+
+/* ─── Community cards (Step 2) ─── */
+.capms-ob-community-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.capms-ob-community-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px;
+    background: var(--capms-bg-secondary);
+    border: 1.5px solid var(--capms-border);
+    border-radius: 11px;
+    text-decoration: none;
+    transition: $transition;
+
+    &:hover {
+        border-color: rgba(var(--capms-primary-rgb), 0.45);
+        box-shadow: 0 4px 14px rgba(var(--capms-primary-rgb), 0.12);
+        transform: translateY(-1px);
+    }
+}
+
+.capms-ob-community-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.capms-ob-community-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--capms-text-primary);
+    margin: 0;
+}
+
+.capms-ob-community-sub {
+    font-size: 11px;
+    color: var(--capms-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.capms-ob-community-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--capms-primary);
+    margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════
+   Footer
+═══════════════════════════════════════ */
+.capms-ob-footer {
+    padding: 14px 28px 22px;
+    border-top: 1px solid var(--capms-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.capms-ob-step-counter {
+    font-size: 11.5px;
+    color: var(--capms-text-muted);
+}
+
+.capms-ob-skip-btn {
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    color: var(--capms-text-secondary);
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    transition: $transition;
+
+    &:hover {
+        color: var(--capms-text-primary);
+    }
+}
+
+.capms-ob-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 1.5px solid var(--capms-border);
+    font-size: 13px;
+    color: var(--capms-text-secondary);
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: $transition;
+
+    &:hover {
+        color: var(--capms-text-primary);
+        border-color: var(--capms-text-primary);
+    }
+}
+
+/* ═══════════════════════════════════════
+   Animations
+═══════════════════════════════════════ */
+@keyframes capms-ob-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes capms-ob-popup {
+    from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes capms-ob-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .capms-ob-overlay {
+        padding-left: 56px;
+    }
+}
+
+@media (max-width: 782px) {
+    .capms-ob-overlay {
+        padding-left: 20px;
+    }
+
+    .capms-ob-sidebar {
+        display: none;
+    }
+
+    .capms-ob-features-grid,
+    .capms-ob-community-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .capms-ob-feature-name {
+        white-space: normal;
+    }
+}

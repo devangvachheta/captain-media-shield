@@ -5,11 +5,16 @@ import {
     CAPMS_PRO_URL_PRICING_TABLE,
     CAPMS_BUNDLE_URL_PRICING_TABLE,
 } from '../../constants/pro.js';
+// [SEASONAL SALE] Compact sale coupon strip on Upgrade page.
+import { SaleUpgradeStrip } from '../../seasonal-sale/sale_promo.jsx';
 import './upgrade.scss';
 
 const PRO_URL = CAPMS_PRO_URL_PRICING_TABLE;
 const BUNDLE_URL = CAPMS_BUNDLE_URL_PRICING_TABLE;
 const GUMROAD = 'https://devangvachheta.gumroad.com/l/';
+
+const PRO_PRICE = 5;
+const BUNDLE_PRICE = 20;
 
 const PLUGINS = [
     {
@@ -30,6 +35,15 @@ const PLUGINS = [
             'captain-media-shield'
         ),
         url: GUMROAD + 'captain-feed-for-youtube-pro',
+    },
+    {
+        name: 'Captain Social Feed Pro',
+        tag: __( 'Social feeds and feed analytics', 'captain-media-shield' ),
+        description: __(
+            'Feed analytics with impressions, clicks, plays and CTR, plus white label agency branding, hidden menu items and a rebranded Elementor widget and Gutenberg block.',
+            'captain-media-shield'
+        ),
+        url: GUMROAD + 'captain-social-feed-pro',
     },
     {
         name: 'Captain Widgets Kit Pro',
@@ -68,6 +82,9 @@ const PLUGINS = [
         url: GUMROAD + 'cytsgs',
     },
 ];
+
+const PLUGIN_COUNT = PLUGINS.length;
+const BUNDLE_LIST_PRICE = PRO_PRICE * PLUGIN_COUNT;
 
 const FREE_HIGHLIGHTS = [
     __( 'Bulk Image & Video Optimizer (lossy & lossless)', 'captain-media-shield' ),
@@ -172,7 +189,7 @@ const FEATURES = [
         bundle: true,
     },
     {
-        label: __( 'All 6 Captain Pro Plugins Included (Media Shield, YouTube Feed, Widgets Kit, Social Review, Advance Filter & Live Chat)', 'captain-media-shield' ),
+        label: __( 'All 7 Captain Pro Plugins Included (Media Shield, YouTube Feed, Social Feed, Widgets Kit, Social Review, Advance Filter & Live Chat)', 'captain-media-shield' ),
         free: false,
         pro: false,
         bundle: true,
@@ -182,12 +199,6 @@ const FEATURES = [
         free: false,
         pro: false,
         bundle: true,
-    },
-    {
-        label: __( 'License Scope', 'captain-media-shield' ),
-        free: __( 'Free Edition', 'captain-media-shield' ),
-        pro: __( '1 to 5 Websites', 'captain-media-shield' ),
-        bundle: __( 'Unlimited Websites', 'captain-media-shield' ),
     },
     {
         label: __( 'Customer Support', 'captain-media-shield' ),
@@ -304,9 +315,9 @@ const ProPlanCard = ( { onShowAll } ) => (
             { __( 'For Captain Media Shield only', 'captain-media-shield' ) }
         </p>
         <div className="capms-up-plan-price">
-            <span className="capms-up-plan-amount">$5</span>
+            <span className="capms-up-plan-amount">${ PRO_PRICE }</span>
             <span className="capms-up-plan-period">
-                { __( 'one-time, lifetime license', 'captain-media-shield' ) }
+                { __( 'per year, annual license', 'captain-media-shield' ) }
             </span>
         </div>
         <a
@@ -315,7 +326,11 @@ const ProPlanCard = ( { onShowAll } ) => (
             target="_blank"
             rel="noopener noreferrer"
         >
-            { __( 'Get Pro for $5', 'captain-media-shield' ) }
+            { sprintf(
+                /* translators: %d: single plugin price in US dollars */
+                __( 'Get Pro for $%d/yr', 'captain-media-shield' ),
+                PRO_PRICE
+            ) }
         </a>
         <p className="capms-up-plan-lead">
             { __( 'Everything in Free, plus:', 'captain-media-shield' ) }
@@ -341,22 +356,34 @@ const BundlePlanCard = ( { showSaving } ) => (
     <div className="capms-up-plan capms-up-plan--bundle">
         <span className="capms-up-plan-flag capms-up-plan-flag--bundle">
             { showSaving
-                ? __( 'Best value, save $10', 'captain-media-shield' )
-                : __( 'All 6 plugins', 'captain-media-shield' ) }
+                ? __( 'Best value, save 50%', 'captain-media-shield' )
+                : sprintf(
+                      /* translators: %d: number of plugins */
+                      __( 'All %d plugins', 'captain-media-shield' ),
+                      PLUGIN_COUNT
+                  ) }
         </span>
         <h2 className="capms-up-plan-name">
             { __( 'All-Access Bundle', 'captain-media-shield' ) }
         </h2>
         <p className="capms-up-plan-scope">
-            { __( 'All 6 Captain Pro plugins, not just this one', 'captain-media-shield' ) }
+            { sprintf(
+                /* translators: %d: number of plugins */
+                __( 'All %d Captain Pro plugins, not just this one', 'captain-media-shield' ),
+                PLUGIN_COUNT
+            ) }
         </p>
         <div className="capms-up-plan-price">
-            <span className="capms-up-plan-amount">$20</span>
+            <span className="capms-up-plan-amount">${ BUNDLE_PRICE }</span>
             { showSaving && (
-                <s className="capms-up-plan-was">$30</s>
+                <s className="capms-up-plan-was">${ BUNDLE_LIST_PRICE }</s>
             ) }
             <span className="capms-up-plan-period">
-                { __( 'one-time, all 6 plugins', 'captain-media-shield' ) }
+                { sprintf(
+                    /* translators: %d: number of plugins */
+                    __( 'per year, all %d plugins', 'captain-media-shield' ),
+                    PLUGIN_COUNT
+                ) }
             </span>
         </div>
         <a
@@ -365,10 +392,18 @@ const BundlePlanCard = ( { showSaving } ) => (
             target="_blank"
             rel="noopener noreferrer"
         >
-            { __( 'Get the Bundle for $20', 'captain-media-shield' ) }
+            { sprintf(
+                /* translators: %d: bundle price in US dollars */
+                __( 'Get the Bundle for $%d/yr', 'captain-media-shield' ),
+                BUNDLE_PRICE
+            ) }
         </a>
         <p className="capms-up-plan-lead">
-            { __( 'Includes these 6 Pro plugins:', 'captain-media-shield' ) }
+            { sprintf(
+                /* translators: %d: number of plugins */
+                __( 'Includes these %d Pro plugins:', 'captain-media-shield' ),
+                PLUGIN_COUNT
+            ) }
         </p>
         <CheckList
             items={ PLUGINS.map( ( plugin ) => plugin.name ) }
@@ -435,7 +470,13 @@ const CompareTable = ( { open, onToggle, sectionRef } ) => (
                     <div className="capms-up-col capms-up-col--bundle">
                         <div className="capms-col-head-pill capms-col-head-pill--bundle">{ __( 'BEST VALUE', 'captain-media-shield' ) }</div>
                         <span className="capms-col-head-name">{ __( 'All-Access Bundle', 'captain-media-shield' ) }</span>
-                        <span className="capms-col-head-sub">{ __( 'All 6 Captain Plugins', 'captain-media-shield' ) }</span>
+                        <span className="capms-col-head-sub">
+                            { sprintf(
+                                /* translators: %d: number of plugins */
+                                __( 'All %d Captain Plugins', 'captain-media-shield' ),
+                                PLUGIN_COUNT
+                            ) }
+                        </span>
                         <a className="capms-up-cta-table-head capms-up-cta-table-head--bundle" href={ BUNDLE_URL } target="_blank" rel="noopener noreferrer">
                             { __( 'Get Bundle', 'captain-media-shield' ) }
                         </a>
@@ -510,7 +551,11 @@ const BundleContents = ( { isPro } ) => (
                             </span>
                         ) }
                         <span className="capms-up-inside-price">
-                            { __( '$5 on its own', 'captain-media-shield' ) }
+                            { sprintf(
+                                /* translators: %d: single plugin price in US dollars */
+                                __( '$%d/year on its own', 'captain-media-shield' ),
+                                PRO_PRICE
+                            ) }
                         </span>
                     </div>
                 </div>
@@ -548,11 +593,16 @@ const Upgrade = () => {
         return (
             <PageShell
                 title={ __( 'Get more Captain Pro plugins', 'captain-media-shield' ) }
-                subtitle={ __(
-                    'You are on Captain Media Shield Pro. The All-Access Bundle adds the other 5 Captain Pro plugins.',
-                    'captain-media-shield'
+                subtitle={ sprintf(
+                    /* translators: %d: number of other plugins in bundle */
+                    __(
+                        'You are on Captain Media Shield Pro. The All-Access Bundle adds the other %d Captain Pro plugins.',
+                        'captain-media-shield'
+                    ),
+                    PLUGIN_COUNT - 1
                 ) }
             >
+                <SaleUpgradeStrip />
                 <div className="capms-up-plans capms-up-plans--single">
                     <BundlePlanCard showSaving={ false } />
                 </div>
@@ -564,11 +614,18 @@ const Upgrade = () => {
     return (
         <PageShell
             title={ __( 'Upgrade Captain Media Shield', 'captain-media-shield' ) }
-            subtitle={ __(
-                'Pro for this plugin is $5. The $20 All-Access Bundle includes Pro for all 6 Captain plugins.',
-                'captain-media-shield'
+            subtitle={ sprintf(
+                /* translators: 1: single plugin price, 2: bundle price, 3: number of plugins */
+                __(
+                    'Pro for this plugin is $%1$d/year. The $%2$d/year All-Access Bundle includes Pro for all %3$d Captain plugins.',
+                    'captain-media-shield'
+                ),
+                PRO_PRICE,
+                BUNDLE_PRICE,
+                PLUGIN_COUNT
             ) }
         >
+            <SaleUpgradeStrip />
             <div className="capms-up-plans">
                 <FreePlanCard />
                 <ProPlanCard onShowAll={ showAll } />

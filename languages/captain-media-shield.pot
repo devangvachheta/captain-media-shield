@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Captain Media Shield 1.1.1\n"
+"Project-Id-Version: Captain Media Shield 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/captain-media-shield\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T15:41:22+00:00\n"
+"POT-Creation-Date: 2026-12-15T09:32:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: captain-media-shield\n"
@@ -21,7 +21,8 @@ msgstr ""
 #: includes/admin/class-capms-deactivate-feedback.php:105
 #: includes/admin/class-capms-menu.php:76
 #: includes/admin/class-capms-menu.php:77
-#: build/index.js:8
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:74
+#: build/index.js:26
 msgid "Captain Media Shield"
 msgstr ""
 
@@ -66,7 +67,7 @@ msgid "Returns real-time media library statistics: total images and videos, byte
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:241
-#: build/index.js:7
+#: build/index.js:23
 msgid "List Media Attachments"
 msgstr ""
 
@@ -87,7 +88,7 @@ msgid "Filter by media type: \"all\", \"image\", or \"video\"."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:275
-#: build/index.js:7
+#: build/index.js:23
 msgid "Scan Cleanable Media"
 msgstr ""
 
@@ -112,7 +113,7 @@ msgid "Array of attachment IDs to optimize."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:324
-#: build/index.js:7
+#: build/index.js:23
 msgid "Restore Original Media"
 msgstr ""
 
@@ -125,7 +126,7 @@ msgid "Attachment ID to restore."
 msgstr ""
 
 #: includes/admin/class-capms-abilities.php:348
-#: build/index.js:7
+#: build/index.js:23
 msgid "Clean & Purge Media"
 msgstr ""
 
@@ -305,43 +306,6 @@ msgstr ""
 msgid "Successfully processed %d image(s)!"
 msgstr ""
 
-#: includes/admin/class-capms-black-friday-banner.php:488
-msgid "Smart Media Optimizer & Compression"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:497
-msgid "Black Friday"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:500
-msgid "Flat"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:501
-#: build/index.js:8
-msgid "20% OFF"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:508
-msgid "Grab Deal"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:514
-msgid "Get All Captain Plugins Bundle with 20% OFF"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:515
-msgid "Bundle Deal"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:517
-msgid "Dismiss Black Friday banner"
-msgstr ""
-
-#: includes/admin/class-capms-black-friday-banner.php:517
-msgid "Dismiss"
-msgstr ""
-
 #: includes/admin/class-capms-dashboard-ajax.php:59
 msgid "Invalid nonce."
 msgstr ""
@@ -382,7 +346,7 @@ msgid "Could not write uploads/.htaccess - check file permissions."
 msgstr ""
 
 #: includes/admin/class-capms-dashboard-ajax.php:170
-#: build/index.js:4
+#: build/index.js:8
 msgid "Settings saved."
 msgstr ""
 
@@ -443,8 +407,10 @@ msgstr ""
 #: includes/admin/class-capms-media-library.php:1187
 #: includes/admin/class-capms-rating-prompt.php:193
 #: includes/admin/class-capms-rating-prompt.php:285
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:924
 #: build/index.js:1
-#: build/index.js:8
+#: build/index.js:3
+#: build/index.js:26
 msgid "Close"
 msgstr ""
 
@@ -572,7 +538,7 @@ msgid "Restore the original file? Optimized and WebP/AVIF/WebM versions will be 
 msgstr ""
 
 #: includes/admin/class-capms-media-library.php:233
-#: build/index.js:6
+#: build/index.js:10
 msgid "Restore"
 msgstr ""
 
@@ -616,7 +582,7 @@ msgstr ""
 
 #. translators: %d: custom image compression quality percentage.
 #: includes/admin/class-capms-media-library.php:275
-#: build/index.js:1
+#: build/index.js:5
 msgid "Retry"
 msgstr ""
 
@@ -819,7 +785,7 @@ msgid "Server error occurred during optimization."
 msgstr ""
 
 #: includes/admin/class-capms-media-library.php:986
-#: build/index.js:4
+#: build/index.js:8
 msgid "Image Quality Setting"
 msgstr ""
 
@@ -951,39 +917,39 @@ msgstr ""
 msgid "Got It"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:87
-#: includes/admin/class-capms-menu.php:88
-#: build/index.js:8
+#: includes/admin/class-capms-menu.php:89
+#: includes/admin/class-capms-menu.php:90
+#: build/index.js:26
 msgid "Upgrade Now"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:125
-#: build/index.js:6
-#: build/index.js:8
+#: includes/admin/class-capms-menu.php:127
+#: build/index.js:10
+#: build/index.js:26
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:134
-#: build/index.js:6
-#: build/index.js:7
-#: build/index.js:8
+#: includes/admin/class-capms-menu.php:136
+#: build/index.js:12
+#: build/index.js:20
+#: build/index.js:26
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:158
-#: build/index.js:6
+#: includes/admin/class-capms-menu.php:160
+#: build/index.js:10
 msgid "Video Tutorials"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:163
+#: includes/admin/class-capms-menu.php:165
 msgid "Join Community"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:168
+#: includes/admin/class-capms-menu.php:170
 msgid "Request Feature"
 msgstr ""
 
-#: includes/admin/class-capms-menu.php:173
+#: includes/admin/class-capms-menu.php:175
 msgid "Support"
 msgstr ""
 
@@ -1071,6 +1037,127 @@ msgstr ""
 
 #: includes/admin/class-capms-rating-prompt.php:282
 msgid "Send Feedback"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:51
+msgid "Green Monday Sale 2026"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:52
+msgid "Green Monday"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:53
+msgid "Green Monday Sale"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:55
+#: includes/admin/seasonal-sale/campaigns.php:76
+msgid "20% OFF"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:58
+msgid "50% OFF"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:61
+msgid "Dec 14 – Dec 20"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:65
+msgid "Green Monday Sale — 20% OFF Pro & 50% OFF 7-Plugin Bundle!"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:66
+msgid "Unlock Watermarks, Smart Canvas, AI Background Removal & White Label with 20% off Captain Media Shield Pro, or get all 7 plugins at 50% off ($17.50/yr) in the All-Access Bundle."
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:67
+msgid "Grab 20% Off"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:72
+msgid "Christmas & New Year Sale 2026"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:73
+msgid "Christmas & New Year"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:74
+msgid "Christmas & New Year Sale"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:82
+msgid "Dec 22 – Jan 5, 2027"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:86
+msgid "Christmas & New Year Sale — Flat 20% OFF Captain Media Shield Pro!"
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:87
+msgid "Ring in 2027 with 20% off Captain Media Shield Pro, or grab all 7 Captain Pro plugins in the All-Access Bundle."
+msgstr ""
+
+#: includes/admin/seasonal-sale/campaigns.php:88
+msgid "Claim 20% Off"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:75
+msgid "WebP/AVIF Conversion, Image & Video Optimization"
+msgstr ""
+
+#. translators: 1: sale date range, 2: single discount, 3: bundle discount, 4: bundle code
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:870
+#, php-format
+msgid "%1$s — %2$s Pro, or %3$s on All 7 Plugins Bundle (%4$s)."
+msgstr ""
+
+#. translators: 1: sale date range, 2: discount text
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:879
+#, php-format
+msgid "%1$s — Save %2$s on Captain Media Shield Pro (All 7 Plugins Bundle also available)."
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:895
+#: build/index.js:3
+#: build/index.js:5
+#: build/index.js:8
+#: build/index.js:26
+msgid "Copied!"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:896
+#: build/index.js:3
+msgid "Click to copy coupon code"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:898
+#: build/index.js:3
+msgid "Code:"
+msgstr ""
+
+#. translators: %s: bundle discount e.g. 50% OFF
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:912
+#, php-format
+msgid "7-Plugin Bundle (%s)"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:916
+msgid "7-Plugin Bundle"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:923
+msgid "Dismiss sale notice"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:946
+msgid "Unauthorized"
+msgstr ""
+
+#: includes/admin/seasonal-sale/class-capms-seasonal-sale.php:956
+msgid "Invalid sale surface."
 msgstr ""
 
 #: includes/core/class-capms-backup.php:223
@@ -1298,3146 +1385,3406 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: build/index.js:1
+#. translators: 1: Pro discount (20% OFF), 2: Pro coupon code, 3: Bundle discount (50% OFF), 4: Bundle coupon code
+#: build/index.js:2
+#, js-format
+msgid "Save %1$s on Captain Media Shield Pro (Code: %2$s) & %3$s on the All-Access Bundle (all 7 Captain plugins, Code: %4$s)."
+msgstr ""
+
+#. translators: %s: discount text such as 20% OFF
+#: build/index.js:3
+#, js-format
+msgid "Save %s on Captain Media Shield Pro (Single & Multi-Site plans). All 7-plugin All-Access Bundle is $20/yr."
+msgstr ""
+
+#: build/index.js:3
+msgid "View Plans"
+msgstr ""
+
+#: build/index.js:3
+msgid "Close sale banner"
+msgstr ""
+
+#: build/index.js:3
+msgid "on Pro"
+msgstr ""
+
+#. translators: 1: bundle sale price, 2: sale dates
+#: build/index.js:4
+#, js-format
+msgid "on All-Access Bundle (%1$s/yr, %2$s)"
+msgstr ""
+
+#. translators: %s: sale dates
+#: build/index.js:5
+#, js-format
+msgid "on Captain Media Shield Pro (%s)"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:26
+msgid "Click to copy Pro coupon code"
+msgstr ""
+
+#: build/index.js:5
+msgid "Pro code:"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:26
+msgid "Click to copy Bundle coupon code"
+msgstr ""
+
+#: build/index.js:5
+msgid "Bundle code:"
+msgstr ""
+
+#: build/index.js:5
 msgid "Analyzing image dimensions and EXIF metadata…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Applying configured visual compression settings…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Generating Next Generation WebP copy…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Optimizing companion thumbnail sizes…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Safely archiving original file in backup storage…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Finalizing media records and saving storage…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Ready"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Building queue…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Optimizing…"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Paused"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Stopped"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Error"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Completed"
 msgstr ""
 
-#: build/index.js:1
-#: build/index.js:4
+#: build/index.js:5
+#: build/index.js:8
 msgid "All Media Optimized"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "All Media Optimized ✨"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Bulk Media Optimizer"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Optimize everything already in your Media Library. One file per request - no timeouts, pause and resume any time."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Images optimized"
 msgstr ""
 
 #. translators: %d: number of files still to optimize.
-#: build/index.js:1
+#: build/index.js:5
 #, js-format
 msgid "%d remaining"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Videos optimized"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Saved this run"
 msgstr ""
 
 #. translators: %1$d: files processed so far, %2$d: total files in this run.
-#: build/index.js:1
+#: build/index.js:5
 #, js-format
 msgid "%1$d of %2$d files"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Start a run to see live savings"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Run the Optimizer"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Uses your current Image, Video and Backup settings. Already optimized files are skipped."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "What to optimize"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Images & Videos"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Images only"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Videos only"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Retry failed / skipped files"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "Include files that failed or were skipped before (e.g. videos uploaded before FFmpeg was installed)."
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "100% Up to Date"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:5
 msgid "All images are optimized! Nothing pending to optimize."
 msgstr ""
 
 #. translators: %d: number of media files.
-#: build/index.js:2
+#: build/index.js:6
 #, js-format
 msgid "Awesome! All %d media file(s) in your library are already compressed and delivered in Next Generation WebP & AVIF formats."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:6
 msgid "Awesome! All media files in your library are already compressed and delivered in Next Generation WebP & AVIF formats."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:6
 msgid "Bulk Optimization Could Not Start"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:6
 msgid "An error occurred while connecting to WordPress server."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:6
 msgid "Optimization Stopped"
 msgstr ""
 
 #. translators: 1: processed files, 2: saved size formatted
-#: build/index.js:2
+#: build/index.js:6
 #, js-format
 msgid "Process stopped by user. %1$d file(s) were processed and %2$s saved."
 msgstr ""
 
 #. translators: 1: succeeded, 2: skipped
-#: build/index.js:2
+#: build/index.js:6
 #, js-format
 msgid "Finished: %1$d optimized, %2$d skipped (rules)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:6
 msgid "All Media Optimized Successfully!"
 msgstr ""
 
 #. translators: 1: succeeded count, 2: failed count
-#: build/index.js:2
+#: build/index.js:6
 #, js-format
 msgid "Optimization Finished (%1$d succeeded, %2$d failed)"
 msgstr ""
 
 #. translators: 1: processed files, 2: saved size formatted
-#: build/index.js:3
+#: build/index.js:7
 #, js-format
 msgid "Great job! Processed %1$d file(s) and saved %2$s of server storage."
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:7
 msgid "PAUSED"
 msgstr ""
 
-#: build/index.js:3
+#: build/index.js:7
 msgid "NOW OPTIMIZING"
 msgstr ""
 
 #. translators: %1$d: current file, %2$d: total files.
-#: build/index.js:3
+#: build/index.js:7
 #, js-format
 msgid "File %1$d of %2$d"
 msgstr ""
 
 #. translators: %d: attachment ID number.
-#: build/index.js:3
+#: build/index.js:7
 #, js-format
 msgid "Processing Attachment #%d…"
 msgstr ""
 
 #. translators: %s: estimated time remaining, for example "2 min" or "45 s".
-#: build/index.js:3
+#: build/index.js:7
 #, js-format
 msgid "~%s left"
 msgstr ""
 
 #. translators: %d: number of minutes.
-#: build/index.js:3
-#: build/index.js:5
+#: build/index.js:7
+#: build/index.js:9
 #, js-format
 msgid "%d min"
 msgstr ""
 
 #. translators: %d: number of seconds.
-#: build/index.js:3
+#: build/index.js:7
 #, js-format
 msgid "%d s"
 msgstr ""
 
 #. translators: %d: total media files optimized
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "%d Media Files Fully Protected & Compressed"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "WebP & AVIF Active"
 msgstr ""
 
 #. translators: %1$d: files processed so far, %2$d: total files in this run.
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Processed: %1$d / %2$d"
 msgstr ""
 
 #. translators: %d: number of files optimized successfully.
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Succeeded: %d"
 msgstr ""
 
 #. translators: %d: number of files that failed.
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Failed: %d"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "View Storage Report"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Scan media library again for any new uploads"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Scan Again"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Optimization Complete"
 msgstr ""
 
 #. translators: %d: failed files count
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Retry Failed (%d)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Check for any newly uploaded images"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Start Bulk Optimization"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Preparing…"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Pause"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Are you sure you want to stop bulk optimization? You can resume any time."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Stop Optimization"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Resume Optimization"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Stop & Reset"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "You can switch to other pages of this plugin - the optimizer keeps running. Closing or reloading this browser tab pauses it; just start again to continue where it left off."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Live Activity"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Skipped (Exclude Rule)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Could not save settings."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Formats & Quality"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Auto-Resize"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Delivery & Server"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Exclude Rules"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "All Settings"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:6
 #: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Image Settings"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Compress, resize and convert every image to Next Generation formats - right on your own server."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Next Generation Formats & Quality"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "A WebP / AVIF copy is created for the original and every thumbnail size. Configure automated conversion, compression quality, and metadata stripping."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Optimize images on upload"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Run the full pipeline automatically for every new upload. Turn off to optimize only through the Bulk Optimizer."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Enable WebP Conversion"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "25-35% smaller than JPEG/PNG at the same visual quality. Supported by every modern browser."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Not supported by server"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Enable AVIF Conversion"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Up to 50% smaller than JPEG. Needs Imagick or GD built with AVIF support."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Strip EXIF & GPS Metadata"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Photos are auto-rotated first, so removing the orientation tag never leaves them sideways."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Global default compression quality (80 is the sweet spot). You can also override and set custom quality (e.g. 40-50%) for any single image directly in the Media Library attachment details."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Image quality"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Near-lossless"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Balanced (Recommended)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Aggressive"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Maximum compression"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Auto-Resize Large Uploads"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Huge camera photos (4000px+) are scaled down before thumbnails are generated. Aspect ratio is always kept."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Auto-Resize Large Image Uploads"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Maximum dimensions"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Images larger than this (in either direction) are scaled down to fit."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Max Width"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Max Height"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "WebP / AVIF Delivery"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "How visitors receive the Next Generation files. Browsers without support always get the original JPEG/PNG."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "WebP/AVIF Delivery Method"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Rules are written to uploads/.htaccess - the same image URL serves AVIF/WebP to browsers that accept it. Fastest, works with page caches. Apache / LiteSpeed only."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Each <img> in post content and featured images is wrapped in a <picture> tag with AVIF/WebP sources. Works on any server (Nginx included)."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid ".htaccess Rewrites"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "HTML <picture> tag replacement"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:6
+#: build/index.js:8
+#: build/index.js:10
 msgid "Show in WordPress Admin Bar"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Displays a live Page Media Inspector, WebP delivery status badge, 1-click optimizer, and quick navigation links in the top toolbar when logged in."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Nginx Rules"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Running Nginx? Nginx ignores .htaccess, but these rules give you the same result: AVIF/WebP served from the original image URL, no HTML changes. Generated from your current format settings."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Nginx configuration snippet"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Copy it into your Nginx config and reload. The plugin cannot edit Nginx for you, so nothing changes until you do."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Hide rules"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Show Nginx rules"
 msgstr ""
 
-#: build/index.js:4
-msgid "Copied!"
-msgstr ""
-
-#: build/index.js:4
 #: build/index.js:8
+#: build/index.js:24
 msgid "Copy"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Nginx rules"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Your server does not appear to be Apache or LiteSpeed, so .htaccess rules may be ignored. The <picture> tag method works everywhere."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Files that match these rules are never resized, compressed or converted, and are skipped by the Bulk Optimizer. Handy for logos, print files or anything you want kept exactly as uploaded."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Folders and file patterns"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "One per line, matched against the path inside your uploads folder (for example 2025/03/photo.jpg). Plain text matches anywhere in the path, so \"private/\" skips a whole folder. Use * as a wildcard, for example *-original.png."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Excluded folders and file patterns"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Attachment IDs"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Comma separated. Found in the Media Library URL (post=123). ID rules apply to the Bulk Optimizer and to WebP/AVIF creation; use a folder or file pattern to also keep a brand-new upload untouched."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "FFmpeg Engine"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Compression & Formats"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Streaming"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Audio & Metadata"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:6
 #: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Video Settings"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Compress uploads, generate WebM and enable instant playback with FFmpeg. Videos are processed in the background via WP-Cron."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "All video features run through a local FFmpeg binary. Without it, videos are uploaded untouched - nothing breaks."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "FFmpeg detected"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "FFmpeg not found"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Custom FFmpeg binary path"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Optional. Leave empty to auto-detect from the system PATH. Example: /usr/bin/ffmpeg or C:\\ffmpeg\\bin\\ffmpeg.exe"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:5
+#: build/index.js:8
+#: build/index.js:9
 msgid "Checking…"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Re-check"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "exec() is disabled on this server, so FFmpeg cannot be used. Ask your host to enable it - video settings below are saved but will not run until then."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "FFmpeg was not found. Install it on the server (or set its path above and save) to enable video compression, Fast Start and WebM. Image optimization works without it."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "MP4 / MOV files are re-encoded to H.264 in place and only kept when smaller. WebM (VP9) is added as an extra, lighter source."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Enable Video Compression & Optimization"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Needs FFmpeg"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Enable WebM Format Generation"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "The WebM copy is offered first in [video] players and video blocks; browsers fall back to the MP4."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Generate a Poster Image"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Saves a lightweight JPEG frame next to each video and uses it as the poster, so the player shows a picture instantly instead of a black box. Players that already have a poster are left alone."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Animated GIF to Video"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Animated GIFs are huge. With this on, each one gets an MP4 (and WebM) copy and visitors see a muted, looping video that is usually 80-95% lighter. The GIF file stays as the fallback."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Convert Animated GIFs to Video"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Applies to GIFs inserted at full size in post content, widgets and featured images. Existing GIFs are converted by the Bulk Optimizer."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Settings that decide how fast a video starts and how heavy it is to stream."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Moov Atom \"Fast Start\" Optimization"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Moves the index to the start of the file so playback begins instantly instead of after the whole file downloads. Lossless."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Max Video Resolution"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Videos are never upscaled. Portrait videos are capped on their width."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "1080p (Full HD)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "720p (HD)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Keep Original"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Audio Bitrate Compression"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "128 kbps (Stereo - Recommended)"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "96 kbps"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Strip Video Metadata & Tags"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Removes recording device, GPS location, creation tool and chapter data."
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Scan the Media Library"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Reads file sizes only - nothing is changed. Large libraries are scanned in small steps."
 msgstr ""
 
 #. translators: %d: percent
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Measuring files · %d%%"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:6
+#: build/index.js:8
+#: build/index.js:10
 msgid "Stop"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:6
+#: build/index.js:8
+#: build/index.js:10
 msgid "Scan again"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Scan storage"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Library size"
 msgstr ""
 
 #. translators: %d: files
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "%d files"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Originals"
 msgstr ""
 
 #. translators: %s: size
-#: build/index.js:4
+#: build/index.js:8
 #, js-format
 msgid "Thumbnails: %s"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Next Generation copies"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "WebP, AVIF, WebM, posters"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Original backups"
 msgstr ""
 
-#: build/index.js:4
+#: build/index.js:8
 msgid "Stored outside the library"
 msgstr ""
 
 #. translators: 1: number of images, 2: estimated saving
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%1$d JPEG/PNG image(s) are not optimized yet. Based on your results so far, optimizing them could save roughly %2$s (an estimate). Use the Bulk Optimizer to do it."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "By file type"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "By upload folder / year"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Largest files"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Including their thumbnails and generated copies."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Storage Report"
 msgstr ""
 
-#: build/index.js:5
-#: build/index.js:6
+#: build/index.js:9
+#: build/index.js:10
 msgid "See exactly where your uploads space goes and how much you could still save."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Immediate (No Retention)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "After 1 Hour"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "After 24 Hours / 1 Day"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "After 7 Days"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "After 30 Days"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Never (Manual Cleanup Only)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "less than a minute"
 msgstr ""
 
 #. translators: %d: number of hours.
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%d h"
 msgstr ""
 
 #. translators: %d: number of days.
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%d days"
 msgstr ""
 
 #. translators: %s: a time span such as "5 min" or "2 days".
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "in %s"
 msgstr ""
 
 #. translators: %s: a time span such as "5 min" or "2 days".
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%s ago"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Original Backup & Retention Policy"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Backup storage used"
 msgstr ""
 
 #. translators: %d: number of backed-up original files.
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%d original file(s)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Next scheduled cleanup"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Disabled"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "WP-Cron · runs hourly"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Last cleanup"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Not yet"
 msgstr ""
 
 #. translators: %d: number of backups that were removed.
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "%d backup(s) removed"
 msgstr ""
 
 #. translators: %s: backup folder path.
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "Save Original Backup in %s"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Required for \"Restore Original\". Without a backup, optimization cannot be undone."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Immediate Auto-Delete Originals after WebP/AVIF/WebM conversion"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Maximum storage saving: the backed-up original is deleted as soon as conversion succeeds, ignoring the schedule below. Restore will not be possible for those files."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Delete backups"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Backups are deleted right after each file is processed - effectively no backup."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Shortening this period applies to existing backups as soon as you save."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Run cleanup now"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Apply the saved retention period immediately instead of waiting for the next cron run."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Run Cleanup"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Purge All Backups Now"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Permanently deletes every original in the backup folder and frees that space. Optimized files and WebP/AVIF/WebM copies are not affected."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Purge All Backups"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Restore Original File"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Open the Media Library in list view - every optimized image or video with a backup gets a \"Restore Original\" link in the Media Shield column, row actions and attachment details."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Open Media Library"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Purge all backups?"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Yes, purge everything"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Backups purged."
 msgstr ""
 
-#: build/index.js:5
-#: build/index.js:6
+#: build/index.js:9
+#: build/index.js:10
 msgid "Purge failed."
 msgstr ""
 
 #. translators: %1$d: number of original files, %2$s: their total size, for example "12 MB".
-#: build/index.js:5
+#: build/index.js:9
 #, js-format
 msgid "This permanently deletes %1$d original file(s) (%2$s). Optimized media keeps working, but these files can no longer be restored."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "This permanently deletes every backed-up original. Optimized media keeps working, but files can no longer be restored."
 msgstr ""
 
-#: build/index.js:5
-#: build/index.js:6
+#: build/index.js:9
+#: build/index.js:10
 msgid "This action cannot be undone."
 msgstr ""
 
 #. translators: %s: backup directory path.
-#: build/index.js:5
-#: build/index.js:6
+#: build/index.js:9
+#: build/index.js:10
 #, js-format
 msgid "Untouched originals are kept in %s so any file can be restored. Decide how long they stay."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Could not retrieve server health details."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Server error while checking environment."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Re-run Checks"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "The uploads folder is not writable - optimization and backups cannot run."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Image Engines"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "GD Library"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Installed"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Missing"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "GD WebP / AVIF"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "WebP Supported"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "WebP Missing"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "AVIF Supported"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "AVIF Missing"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Imagick"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Imagick WebP / AVIF"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "WebP output (WordPress)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "AVIF output (WordPress)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Video Engine"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "exec() function"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Enabled"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "FFmpeg Binary"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Detected"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Not found"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "H.264 encoder (libx264)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "VP9 encoder (libvpx-vp9)"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Server & Limits"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Server Memory Limit"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Max Upload Limit"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Max Execution Time"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Unlimited"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "PHP Version"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "WordPress Version"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Web Server"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid ".htaccess supported"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "No .htaccess"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Uploads folder writable"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Writable"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Not writable"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Server Environment Status"
 msgstr ""
 
-#: build/index.js:5
-#: build/index.js:6
+#: build/index.js:9
+#: build/index.js:10
 msgid "Everything Captain Media Shield needs, checked live on this server."
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Backup & Retention"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Storage Overview"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Server Health"
 msgstr ""
 
-#: build/index.js:5
+#: build/index.js:9
 msgid "Storage & System Health"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Deselect all"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Select all"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Find media that is not used anywhere"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Every file is checked against post content, featured images, galleries, widgets, theme settings, page-builder data and custom fields. Anything that looks even possibly in use is left out of the list."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Stricter scan: also list files that are only \"attached\" to a post (uploaded there) but not actually used in it"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Checking where every file is used"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Scan for unused media"
 msgstr ""
 
 #. translators: 1: deleted count, 2: size freed, 3: skipped count
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Deleted %1$d file(s) and freed %2$s. %3$d file(s) were skipped because they are in use now."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Scan was stopped. Run scan again to inspect all media files."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "No unused media found. Your library looks tidy."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Unused files"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Could be freed"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Originals, thumbnails and our copies"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Selected"
 msgstr ""
 
 #. translators: %d: number of selected items.
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Delete %d selected"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Delete unused media?"
 msgstr ""
 
 #. translators: %d: number of files
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Delete %d file(s)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "These files are removed from the Media Library and from the disk, together with their thumbnails and WebP/AVIF copies. Each file is checked once more right before it is deleted."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Keep a copy of every original in the backup folder (deleted/)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Find identical files"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Files are compared by size first and then by a content fingerprint, so only byte-for-byte identical copies are reported - never \"similar\" images."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Comparing file sizes"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Fingerprinting possible duplicates"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Reading details"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Scan for duplicates"
 msgstr ""
 
 #. translators: 1: deleted count, 2: size freed, 3: skipped count
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Deleted %1$d copy/copies and freed %2$s. %3$d were skipped because they are in use."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "No duplicate files found."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "A copy that is still used somewhere is marked \"In use\" and cannot be deleted from here. Replace it in your content with the copy you keep, then scan again."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Duplicate groups"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Wasted space"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Unused extra copies are pre-selected. The copy that is in use (or the oldest one) is kept."
 msgstr ""
 
 #. translators: 1: group number, 2: copies
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Group %1$d · %2$d identical files"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Keep"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "In use"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Delete duplicate copies?"
 msgstr ""
 
 #. translators: %d: number of files
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Delete %d copy/copies"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "The selected copies are removed from the Media Library and the disk. Usage is checked again for every file right before it is deleted."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Find thumbnail sizes that are no longer registered"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Changing themes or removing plugins leaves old thumbnail files behind. This finds files for sizes your site does not register any more and that no content refers to."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Looking for thumbnail sizes nothing uses"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Scan thumbnails"
 msgstr ""
 
 #. translators: 1: files, 2: size freed
-#: build/index.js:6
+#: build/index.js:10
 #, js-format
 msgid "Deleted %1$d thumbnail file(s) and freed %2$s."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Scan was stopped. Run scan again to inspect thumbnail files."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "No unused thumbnail sizes found."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Images with leftovers"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Delete unused thumbnails"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Delete unused thumbnails?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Delete thumbnails"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Only the leftover thumbnail files (and their WebP/AVIF copies) are removed. The original images are never touched."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Keep a copy of thumbnails in backup folder before deleting"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Could not load safety copies."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Safety Archive (deleted/ folder)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Files preserved during cleanup deletion. If you ever delete something by mistake, you can restore originals directly back to your Media Library or permanently purge the folder."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Refreshing…"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Refresh"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Clear Safety Archive"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Archived Files"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Safety copies in deleted/"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Archive Storage Used"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Occupied by safety backups"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Safety archive is empty"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "When you run cleanup with \"Keep a copy of every original in the backup folder (deleted/)\" enabled, your deleted files will be preserved here so you can restore them anytime."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "File Name"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Type"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Size"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Archived Date"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Actions"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Thumbnail"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Original File"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Restored successfully."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Restore failed."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Restoring…"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Clear Safety Archive?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Clearing…"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Yes, Permanently Delete All"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Safety archive cleared."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Are you sure you want to permanently delete all safety copies in the deleted/ backup folder? This action cannot be undone."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Unused Media"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Duplicate Files"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Unused Thumbnails"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Safety Archive (deleted/)"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:10
+#: build/index.js:12
+#: build/index.js:24
+#: build/index.js:26
 msgid "Media Cleanup"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Take back disk space: remove files nothing uses, identical copies and leftover thumbnails. Nothing is deleted until you confirm."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Play video:"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Click to load and play video tutorial"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Connecting to YouTube will transmit your IP address to Google LLC."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Open on YouTube ↗"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Manage WordPress admin bar integration and plugin data retention options."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Toolbar & Admin Bar"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Control how Captain Media Shield appears in the top WordPress admin bar for administrators."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Displays a live Page Media Inspector and status indicator in the top toolbar when logged in as administrator."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Unoptimized Images Display Mode"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Choose how unoptimized original images on the current page are shown and located in the Page Media Inspector."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Expandable Thumbnail List (Click to Scroll) — Recommended"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Highlight on Page (Glowing Borders)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Both (Thumbnail List & Highlight Button)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Plugin Data & Retention"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Choose whether to preserve or permanently remove plugin tables and settings when uninstalling."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Preserve settings if plugin is removed"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Keeps all your plugin configurations and optimization records in the database if the plugin is uninstalled."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Clear all data on uninstall"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Permanently deletes all plugin database tables (capms_media), stored settings, post meta, scheduled cron jobs, and original safety backups in wp-content/uploads/captain-ms-backups/ when uninstalled. Live media library files are always kept safe. "
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "All plugin tables and backup archives will be permanently removed on uninstall!"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Christmas Snow"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Show a subtle falling snow effect across the Captain Media Shield dashboard. Auto-hides after Jan 5, 2027."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Dashboard snow effect"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Automatically turns off after January 5, 2027. You can also hide it anytime from the floating \"Hide snow\" button."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Note on your media files:"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Your optimized images, videos, and generated WebP/AVIF/WebM companion files stored in wp-content/uploads/ are never deleted during uninstall to protect your live website."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "How does Captain Media Shield optimize images?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "It uses high-performance on-server algorithms (GD / Imagick) to compress images and generate modern WebP and AVIF formats without relying on external cloud APIs or third-party paid subscriptions."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Will converting to WebP/AVIF break my existing image URLs?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "No! Your original image URLs remain completely intact. Captain Media Shield serves Next Generation WebP/AVIF automatically via .htaccess rewrite rules or <picture> tags for browsers that support them."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Can I adjust compression quality for specific images?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Yes! In addition to global settings (default 80%), you can adjust compression quality per image directly from the Media Library list view (using the Quick Quality popup) and the single attachment details screen."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Where are original backup images stored and how do I restore?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Original uncompressed files are safely backed up in your wp-content/uploads/capms-backups/ folder. You can click \"Restore\" on any image to instantly bring back the original and remove generated Next Generation files."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Does Captain Media Shield support video compression?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Yes! It includes FastStart streaming optimization (moving the MP4 moov atom to the front for instant video playback) and optional WebM conversion with VP9/Opus encoding via on-server ffmpeg."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Does Captain Media Shield send my media to external servers?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Never. 100% of the optimization, conversion, and cleanup takes place directly on your own WordPress host server, ensuring zero data leakage, zero monthly quotas, and complete privacy."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "DISCORD COMMUNITY"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Chat with Developers"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Join our Discord server to discuss features, get live help, and share feedback with creators."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Join Discord"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "YouTube Video Tutorials"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Watch step-by-step visual setup tutorials, feature tours, and walkthroughs."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
+#: build/index.js:26
 msgid "Watch on YouTube"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Follow Developer on X"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Get immediate updates on upcoming releases, development roadmaps, and tips."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Follow on X"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "CAPTAIN INFOTECH"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Facebook Page"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Follow Captain InfoTech on Facebook for announcements, news, and community discussions."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Visit Facebook Page"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Help & Support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Find answers to common questions and get started quickly."
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:10
+#: build/index.js:12
+#: build/index.js:26
 msgid "Documentation"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Read our comprehensive documentation to learn all available optimization and storage features."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "View Docs"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Support Forum"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Open a support topic on WordPress.org and our engineering team will get back to you quickly."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
+#: build/index.js:12
 msgid "Get Support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Rate Us"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Enjoying faster loading speeds and saved disk space? Leave us a 5-star review on WordPress.org!"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
+#: build/index.js:12
 msgid "Rate Plugin"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Community & Social Channels"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Join fellow site owners, watch feature video tutorials, and follow developer updates."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Step-by-step visual guides to get the most out of Captain Media Shield."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Click to play tutorial"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Privacy Note: Clicking play connects to YouTube (Google LLC) and may send your IP address. No cookies or external requests occur before clicking play."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Watch directly on YouTube ↗"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "A powerful Elementor addon with 50+ creative widgets to build stunning WordPress websites without coding."
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:7
+#: build/index.js:10
+#: build/index.js:12
+#: build/index.js:19
 msgid "Free"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Display highly customizable YouTube video feeds, channels, and playlists on your WordPress website."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "All-in-one free Image & Video Optimizer, WebP/AVIF Converter, Video Compressor, and Server Storage Saver."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
+#: build/index.js:12
 msgid "Active"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
+msgid "Display beautifully customizable Instagram, Facebook, Twitter/X, Threads and Pinterest feeds on your WordPress website."
+msgstr ""
+
+#: build/index.js:10
 msgid "Display stunning social reviews from Google, Facebook, Yelp, Trustpilot, Tripadvisor, and 6 more platforms, fetched live via official APIs."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Add powerful multi-condition filtering (search, tags, categories, price range and more) to any WordPress list or archive."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Build WhatsApp-powered chat funnels and click-to-chat buttons to turn website visitors into conversations and leads."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Self-hosted live chat for WordPress with an AI agent, canned replies and full conversation history - no monthly subscription."
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:10
+#: build/index.js:12
+#: build/index.js:26
 msgid "Our Products"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Explore our collection of free WordPress plugins."
 msgstr ""
 
-#: build/index.js:6
-msgid "BLACK FRIDAY DEAL • 20% OFF"
+#: build/index.js:10
+msgid "7-PLUGIN BUNDLE • SAVE $15/YR"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:10
 msgid "Captain Plugins All-Access Bundle"
 msgstr ""
 
-#: build/index.js:6
-msgid "Get all 7 Captain Pro plugins (Media Shield, YouTube Feed, Social Review, Advance Filter, Widgets Kit, Live Chat, and Funnel) with unlimited site licenses and 20% off."
+#. translators: 1: bundle discount (50% OFF), 2: sale price ($17.50), 3: coupon code (BUNDLE50)
+#: build/index.js:11
+#, js-format
+msgid "Get all 7 Captain Pro plugins (Media Shield, YouTube Feed, Social Feed, Social Review, Advance Filter, Widgets Kit, and Live Chat) at %1$s (%2$s/yr with code %3$s)."
 msgstr ""
 
-#: build/index.js:6
-msgid "Get All-Access Bundle (20% OFF)"
+#: build/index.js:11
+msgid "Get all 7 Captain Pro plugins (Media Shield, YouTube Feed, Social Feed, Social Review, Advance Filter, Widgets Kit, and Live Chat) in one annual bundle for $20/yr (worth $35/yr)."
 msgstr ""
 
-#: build/index.js:6
+#. translators: %s: discount label such as 50% OFF
+#: build/index.js:12
+#: build/index.js:26
+#, js-format
+msgid "Get All-Access Bundle (%s)"
+msgstr ""
+
+#: build/index.js:12
+msgid "Get All-Access Bundle ($20/yr)"
+msgstr ""
+
+#: build/index.js:12
 msgid "View on WordPress.org"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Need Help?"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Open a support ticket on WordPress.org and our team will get back to you quickly."
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Bulk Optimizer"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Smart Image Tools"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Storage & Health"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "MCP"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Background Removal"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "Help"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Rename the plugin in the admin menu and dashboard"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Custom logo for light & dark mode in the dashboard"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Hide sidebar menu items your clients don’t need"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Hide the plugin from the Plugins list"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "White Label"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Rename the plugin and customize logos in your WordPress admin."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Branding"
 msgstr ""
 
-#: build/index.js:6
-#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:26
 msgid "PRO"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Change how the plugin appears in your WordPress admin."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Plugin Display Name"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Replaces the plugin title shown in the Media admin menu and dashboard header."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Dashboard Logo URL ( Light Mode )"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Dashboard logo used when in light mode."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Dashboard Logo URL ( Dark Mode )"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Dashboard logo used when in dark mode. Leave blank to use light mode logo."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Menu Visibility"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Choose which menu items to hide from the dashboard sidebar."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Select menu items to hide…"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Hidden items can still be accessed directly via URL. Note: White Label itself cannot be hidden."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Hide plugin from the Plugins list ( Plugins → Installed Plugins )"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Hides both the free and Pro versions of this plugin from the WordPress Plugins screen."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "White Label is a Pro feature"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Unlock White Label with Pro"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Make the plugin look like your own product for clients and agency sites:"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Media and storage optimizer"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Image & text watermarking, Smart Uniform Canvas Resizer, auto whitespace trim, PNG flattening, AI background removal and white label."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "YouTube feeds and video analytics"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Live Stream feeds, video analytics and CTR, downtime alerts, quota optimizer, 8+ card styles, infinity scroll and white label."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
+msgid "Social feeds and feed analytics"
+msgstr ""
+
+#: build/index.js:12
+msgid "Feed analytics with impressions, clicks, plays and CTR, plus white label agency branding, hidden menu items and a rebranded Elementor widget and Gutenberg block."
+msgstr ""
+
+#: build/index.js:12
 msgid "50+ Elementor widgets"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "50+ creative Elementor widgets, advanced post grids, form stylers, interactive animations and pro design templates."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Multi-platform social reviews"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Display verified reviews from Google, Facebook, Yelp, Trustpilot, TripAdvisor and 6+ platforms with auto-sync and AI badges."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Smart AJAX filters and search"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "AJAX facet filtering, keyword search, price range, categories, tags and custom taxonomy filters with clean SEO URLs."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "AI self-hosted live chat"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Self-hosted AI live chat, automated trigger rules, canned replies, agent routing and unlimited conversation history."
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Bulk Image & Video Optimizer (lossy & lossless)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Automatic WebP & AVIF conversion on upload & demand"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Video FastStart & WebM compression"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "EXIF & camera metadata stripping"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Media cleanup scanner & storage health diagnostics"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Image & text watermarking engine (9 anchor positions)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Smart Uniform Canvas Resizer (no-crop product grids)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Auto whitespace & transparent border trimming"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Smart PNG flattening to JPG/WebP"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "AI Background Removal (Remove.bg integration)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "White label agency branding"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Unlimited websites license"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "White label agency rights"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Priority developer support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Bulk Image & Video Optimizer (lossy & lossless compression)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Automatic WebP & AVIF Conversion on upload & on demand"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Video FastStart Stream Optimization & WebM Conversion"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "EXIF & Camera Metadata Stripping (privacy protection)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Media Cleanup Scanner (unused & orphaned thumbnail removal)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Storage Health & Disk Usage Diagnostics"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Model Context Protocol (MCP) AI Assistant Server"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Image & Text Watermarking Engine (custom logo, opacity & 9 anchor positions)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Smart Uniform Canvas Resizer (WooCommerce 1:1 product grids without cropping edges)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Auto Whitespace & Transparent Border Trimming with custom padding buffer"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Smart PNG Flattening to JPG/WebP (prevents heavy PNGs in media library)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "AI Background Removal (Remove.bg automatic upload & Media Library 1-click)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "White Label Agency Mode (custom plugin name, dashboard logos & hide menu items)"
 msgstr ""
 
-#: build/index.js:6
-msgid "All 6 Captain Pro Plugins Included (Media Shield, YouTube Feed, Widgets Kit, Social Review, Advance Filter & Live Chat)"
+#: build/index.js:12
+msgid "All 7 Captain Pro Plugins Included (Media Shield, YouTube Feed, Social Feed, Widgets Kit, Social Review, Advance Filter & Live Chat)"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "All Future Captain Plugins & Add-ons Included"
 msgstr ""
 
-#: build/index.js:6
-msgid "License Scope"
-msgstr ""
-
-#: build/index.js:6
-msgid "Free Edition"
-msgstr ""
-
-#: build/index.js:6
-msgid "1 to 5 Websites"
-msgstr ""
-
-#: build/index.js:6
-msgid "Unlimited Websites"
-msgstr ""
-
-#: build/index.js:6
+#: build/index.js:12
 msgid "Customer Support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Community Forums"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Priority Developer Support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "VIP 1-on-1 Dedicated Support"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Everything you need to start"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "always free"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Your current plan"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Most popular"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "Pro"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:12
 msgid "For Captain Media Shield only"
 msgstr ""
 
-#: build/index.js:6
-msgid "one-time, lifetime license"
+#: build/index.js:12
+msgid "per year, annual license"
 msgstr ""
 
-#: build/index.js:6
-msgid "Get Pro for $5"
+#. translators: %d: single plugin price in US dollars
+#: build/index.js:13
+#, js-format
+msgid "Get Pro for $%d/yr"
 msgstr ""
 
-#: build/index.js:6
+#: build/index.js:13
 msgid "Everything in Free, plus:"
 msgstr ""
 
 #. translators: %d: number of additional Pro features
-#: build/index.js:7
+#: build/index.js:14
 #, js-format
 msgid "+ %d more Pro features, see full comparison"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:14
 msgid "See full plan comparison"
 msgstr ""
 
-#: build/index.js:7
-msgid "Best value, save $10"
+#: build/index.js:14
+msgid "Best value, save 50%"
 msgstr ""
 
-#: build/index.js:7
-msgid "All 6 plugins"
+#. translators: %d: number of plugins
+#: build/index.js:15
+#, js-format
+msgid "All %d plugins"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:15
+#: build/index.js:19
 msgid "All-Access Bundle"
 msgstr ""
 
-#: build/index.js:7
-msgid "All 6 Captain Pro plugins, not just this one"
+#. translators: %d: number of plugins
+#: build/index.js:16
+#, js-format
+msgid "All %d Captain Pro plugins, not just this one"
 msgstr ""
 
-#: build/index.js:7
-msgid "one-time, all 6 plugins"
+#. translators: %d: number of plugins
+#: build/index.js:17
+#, js-format
+msgid "per year, all %d plugins"
 msgstr ""
 
-#: build/index.js:7
-msgid "Get the Bundle for $20"
+#. translators: %d: bundle price in US dollars
+#: build/index.js:18
+#, js-format
+msgid "Get the Bundle for $%d/yr"
 msgstr ""
 
-#: build/index.js:7
-msgid "Includes these 6 Pro plugins:"
+#. translators: %d: number of plugins
+#: build/index.js:19
+#, js-format
+msgid "Includes these %d Pro plugins:"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Compare Free, Media Shield Pro, and All-Access Bundle"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Hide"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Show all features"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Features & Capabilities"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Always Free"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Media Shield Pro"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Single Plugin"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "Get Pro"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:19
 msgid "BEST VALUE"
 msgstr ""
 
-#: build/index.js:7
-msgid "All 6 Captain Plugins"
+#. translators: %d: number of plugins
+#: build/index.js:20
+#, js-format
+msgid "All %d Captain Plugins"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
 msgid "Get Bundle"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
 msgid "Active Plan"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
+#: build/index.js:26
 msgid "Get All-Access Bundle"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
 msgid "What is inside the bundle"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
 msgid "Your plan"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:20
 msgid "Included in bundle"
 msgstr ""
 
-#: build/index.js:7
-msgid "$5 on its own"
+#. translators: %d: single plugin price in US dollars
+#: build/index.js:21
+#, js-format
+msgid "$%d/year on its own"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:21
 msgid "Get more Captain Pro plugins"
 msgstr ""
 
-#: build/index.js:7
-msgid "You are on Captain Media Shield Pro. The All-Access Bundle adds the other 5 Captain Pro plugins."
+#. translators: %d: number of other plugins in bundle
+#: build/index.js:22
+#, js-format
+msgid "You are on Captain Media Shield Pro. The All-Access Bundle adds the other %d Captain Pro plugins."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:22
 msgid "Upgrade Captain Media Shield"
 msgstr ""
 
-#: build/index.js:7
-msgid "Pro for this plugin is $5. The $20 All-Access Bundle includes Pro for all 6 Captain plugins."
+#. translators: 1: single plugin price, 2: bundle price, 3: number of plugins
+#: build/index.js:23
+#, js-format
+msgid "Pro for this plugin is $%1$d/year. The $%2$d/year All-Access Bundle includes Pro for all %3$d Captain plugins."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Diagnose System"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Inspect GD, Imagick, FFmpeg, Next-Gen WebP/AVIF support, memory limits, and plugin health. Read-only."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Get Storage Stats"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Inspect library media counts, total space savings, and safety backup disk usage. Read-only."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Search and inspect media library files, sizes, and WebP/AVIF formats. Read-only."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Scan for unused orphan uploads, duplicate images, and leftover thumbnails. Read-only."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Optimize Media"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Compress image or video attachments and generate Next-Gen WebP and AVIF files."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Restore an optimized image or video back to its original file from safety backup."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Permanently delete confirmed orphan files, duplicate images, or leftover thumbnails. Cannot be undone."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Turn on Agent Access in the top bar to connect your AI client."
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:8
+#: build/index.js:23
+#: build/index.js:24
 msgid "Click to highlight Agent Access toggle"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:8
+#: build/index.js:23
+#: build/index.js:24
 msgid "Agent Access is Disabled"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Turn ON \"Agent Access\" in the top bar above to allow AI assistants to connect and interact with your site."
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Connect your client"
 msgstr ""
 
-#: build/index.js:7
+#: build/index.js:23
 msgid "Select your AI tool below to generate an Application Password and setup configuration."
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:7
+#: build/index.js:23
 #, js-format
 msgid "Connect this site to %s"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:8
+#: build/index.js:24
 #, js-format
 msgid "Paste this prompt into %s to connect your site. As part of this process, an application password will be created to enable the connection."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "I understand that clicking "
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Generate Prompt"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid " will create a WordPress application password for this site."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Generating prompt..."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copy prompt"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Prefer manual configuration?"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Setup Prompt"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Prompt copied!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Your setup prompt will appear here after you click Generate Prompt."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Open configuration file"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Windows"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Path copied!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "macOS / Linux"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Use automatic setup instead"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Generate and copy configuration"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:8
+#: build/index.js:24
 #, js-format
 msgid "We'll create an application password and add it to your %s configuration."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Application Password:"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Password copied!"
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:8
+#: build/index.js:24
 #, js-format
 msgid "// %s configuration snippet will generate here..."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Generating..."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copy configuration"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Generate & Copy configuration"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Paste configuration & save file"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Add this MCP server configuration block to the config.toml file and save."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "If the file already contains an \"mcpServers\" block, add this entry inside it. Otherwise paste the full object and save."
 msgstr ""
 
 #. translators: %s: AI client name
-#: build/index.js:8
+#: build/index.js:24
 #, js-format
 msgid "Restart %s to apply changes."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Check connection"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Verify that your AI client can communicate with Captain Media Shield."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Verified Active"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "1. Send a test request in your client"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copy this prompt into your configured AI client (Claude, Cursor, Antigravity), then paste its response below so we can verify the connection."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Prompt to run in your client"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Test prompt copied!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copy test prompt"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "2. Paste client response to verify"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Paste the JSON response from your AI client here..."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Verifying..."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Verify Connection"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Turn ON \"Agent Access\" in the top bar above to activate external AI interaction with these abilities."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Registered Abilities & Permissions"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Configure permissions for each ability. Read-only abilities are on by default. Write and Destructive abilities (optimizing, restoring, cleaning media) require explicit activation."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Read-only"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Write"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Destructive"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Disable ability"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Enable ability"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "How MCP Works with Captain Media Shield"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Understand how AI assistants interact with your WordPress media system safely through natural language."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Captain Media Shield natively implements the WordPress Abilities API and Model Context Protocol. It exposes tools to diagnose system health, inspect media library savings, scan for unused orphan files, compress media, and clean storage directly from natural language prompts."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Security is strictly enforced: every operation executes under your administrator WordPress credentials via WordPress Application Passwords. No third-party servers ever read or store your database credentials."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Turn on Access"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Enable agent access in the top bar above. This unlocks the MCP endpoint for your administrator user."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Connect Client"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Select Cursor, Claude Code, Antigravity, Claude Desktop, or Codex. Use the automatic setup prompt or manual config."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Manage & Optimize"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Instruct your AI to diagnose server engines, scan for uncompressed files, convert to WebP/AVIF, or purge orphan attachments."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Example Prompts to Try"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copy and paste any of these prompts into your connected AI assistant:"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Storage Savings"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "System Health"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Media Optimization"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Copied to clipboard!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Turn on Agent Access first"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Failed to generate application password."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Application password generated!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Unable to generate credentials. Please check permissions."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Connect AI Client"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Abilities & Permissions"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Documentation & Guide"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Agent Access"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Agent access enabled!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Agent access disabled."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Click to disable Agent Access"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Click to enable Agent Access"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Requires WordPress 6.9 or newer (or MCP adapter plugin)."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "WordPress core Abilities API is introduced in WP 6.9. On earlier versions, install the free WordPress MCP bridge plugin."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Application Passwords Notice"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Setup prompt copied to clipboard!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "TOML configuration copied to clipboard!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "JSON configuration copied to clipboard!"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Connection verified successfully! Your AI client is connected and ready to optimize media and manage storage."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Could not verify response. Please check that the output is valid JSON from the diagnose ability."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "An error occurred during verification. Please try again."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Please paste the JSON response from your client."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Turn on Agent Access first to configure individual abilities"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Ability settings updated."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "The Pro module for this screen could not be loaded. Please update Captain Media Shield Pro to the latest version and reload this page."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Watermark Engine (Image & Text)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Smart Canvas (No-Crop Ratios)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "AI Background Removal (Remove.bg)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Auto Whitespace Trim & PNG Flatten"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "CAPTAIN MEDIA SHIELD PRO"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Unlock every image tool, every option."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:24
 msgid "Get automated watermarking, smart canvas ratios, AI background removal, whitespace trimming, and priority support. Everything you need to protect and enhance your media library."
 msgstr ""
 
-#: build/index.js:8
+#. translators: %s: discount label such as 20% OFF
+#: build/index.js:25
+#, js-format
+msgid "Get Single Pro (%s)"
+msgstr ""
+
+#: build/index.js:25
+msgid "Get Single Pro"
+msgstr ""
+
+#: build/index.js:26
+msgid "Pro:"
+msgstr ""
+
+#: build/index.js:26
+msgid "Bundle:"
+msgstr ""
+
+#: build/index.js:26
+msgid "Compare Plans"
+msgstr ""
+
+#: build/index.js:26
 msgid "Available on Pro"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Maybe later"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "is a Pro feature"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Upgrade to Captain Media Shield Pro to unlock this feature along with all other Pro enhancements."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "AI Background Removal"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Strip cluttered backdrops from product photos on upload, or on demand from the Media Library, using Remove.bg."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Remove.bg Connection"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Strips cluttered backgrounds automatically on upload, or on demand from the Media Library, using Remove.bg."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Automatic removal on upload (optional)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "1-click removal from the Media Library"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Built-in API key connection test"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Apply to WooCommerce products only or all images"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Enable AI background removal"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Requires a Remove.bg API key. Each processed image consumes one Remove.bg credit."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Remove.bg API key"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Get your free API key at"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Remove.bg API Test"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Test API Connection"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "When to remove backgrounds"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Auto-remove on upload"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Automatically remove backgrounds from matching images as they are uploaded to your site."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Target scope for WooCommerce products only"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Automatically remove backgrounds from matching images as they are uploaded."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Target scope"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Select which uploads are processed by AI background removal."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "WooCommerce Products Only"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "All Media Library Uploads"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Image (PNG logo) or custom text watermark"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "9 position anchors, opacity, scale and margin controls"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Apply to all uploads or WooCommerce products only"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Option to watermark only full-size image"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "1:1 Square (WooCommerce), 4:3, 3:4, 16:9 or custom ratio"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Solid color, transparent or auto-detect edge fill"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Centers subject without cropping product edges"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Cuts away empty white or transparent borders automatically"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Adjustable tolerance threshold (pure white to noisy)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Custom inner padding buffer around subjects"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Converts heavy opaque PNGs to lightweight WebP or JPEG"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Adjustable conversion quality slider (40% - 100%)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Transparent PNGs are preserved untouched automatically"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Saves up to 85% disk space on product catalogs"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Manage Watermark Engine, Smart Canvas, Whitespace Trimming, and PNG Flattening from one unified dashboard."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Product Image Enhancements"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Watermark Engine"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Stamp your logo or copyright text on uploads and thumbnails automatically with precision positioning."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Status"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Off"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Watermark type"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Image (Logo PNG)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Anchor position"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Bottom Right"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Smart Canvas (No-Crop)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Centers photos on a uniform aspect ratio canvas with solid, transparent or auto-edge fill without cutting products."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Aspect ratio"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "1:1 Square (WooCommerce)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Background fill"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Solid Color (#ffffff)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Auto Whitespace Trim"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Cuts away empty white or transparent borders around product photos so subjects fill the frame."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Tolerance"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Balanced (15)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Inner padding buffer"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Smart PNG Flattening"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Detects opaque PNG images with no transparency and flattens them to compact WebP or JPEG."
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Convert format"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "WebP (High-Compression)"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Output quality"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Transparent PNGs"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Preserved untouched"
 msgstr ""
 
-#: build/index.js:8
-msgid "Save 20% • Limited Deal"
+#: build/index.js:26
+msgid "Unlock Unlimited Power"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
+msgid "Get 20% Off"
+msgstr ""
+
+#: build/index.js:26
 msgid "Switch to Light Mode"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Switch to Dark Mode"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Toggle navigation menu"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Expand sidebar"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Collapse sidebar"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Optimization"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Storage & System"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "General & AI"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "Extra Options"
 msgstr ""
 
-#: build/index.js:8
+#: build/index.js:26
 msgid "VERSION"
+msgstr ""
+
+#: build/index.js:26
+msgid "Welcome"
+msgstr ""
+
+#: build/index.js:26
+msgid "Community"
+msgstr ""
+
+#: build/index.js:26
+msgid "Image & Video Optimizer"
+msgstr ""
+
+#: build/index.js:26
+msgid "Lossy/lossless image compression, FastStart video & WebM"
+msgstr ""
+
+#: build/index.js:26
+msgid "WebP & AVIF Formats"
+msgstr ""
+
+#: build/index.js:26
+msgid "Auto-convert uploads, thumbnails & flexible delivery"
+msgstr ""
+
+#: build/index.js:26
+msgid "Deep Media Cleanup"
+msgstr ""
+
+#: build/index.js:26
+msgid "Find unused media, MD5 duplicates & leftover thumbnails"
+msgstr ""
+
+#: build/index.js:26
+msgid "Backups, Inspector & MCP"
+msgstr ""
+
+#: build/index.js:26
+msgid "1-click original restore, Admin Bar scanner & AI abilities"
+msgstr ""
+
+#: build/index.js:26
+msgid "YouTube Channel"
+msgstr ""
+
+#: build/index.js:26
+msgid "Watch video tutorials, setup guides & tips."
+msgstr ""
+
+#: build/index.js:26
+msgid "Facebook Community"
+msgstr ""
+
+#: build/index.js:26
+msgid "Connect with users, share tips & get updates."
+msgstr ""
+
+#: build/index.js:26
+msgid "Join Facebook"
+msgstr ""
+
+#: build/index.js:26
+msgid "WELCOME"
+msgstr ""
+
+#: build/index.js:26
+msgid "Optimize Images & Videos. Save Storage."
+msgstr ""
+
+#: build/index.js:26
+msgid "Captain Media Shield optimizes images to WebP & AVIF, compresses videos, and removes unused or duplicate files 100% on your own server. All free."
+msgstr ""
+
+#: build/index.js:26
+msgid "FREE"
+msgstr ""
+
+#: build/index.js:26
+msgid "Help us improve by sharing basic anonymous site info - WordPress version, PHP, server & language."
+msgstr ""
+
+#: build/index.js:26
+msgid "Skip"
+msgstr ""
+
+#: build/index.js:26
+msgid "Step 1 of 2"
+msgstr ""
+
+#: build/index.js:26
+msgid "Continue"
+msgstr ""
+
+#: build/index.js:26
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: build/index.js:26
+msgid "Subscribed! Thank you 🎉"
+msgstr ""
+
+#: build/index.js:26
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: build/index.js:26
+msgid "Join the Community 🤝"
+msgstr ""
+
+#: build/index.js:26
+msgid "Stay connected, get tips, and be the first to know about new features."
+msgstr ""
+
+#: build/index.js:26
+msgid "Join Our Newsletter"
+msgstr ""
+
+#: build/index.js:26
+msgid "Latest updates, tips & special offers."
+msgstr ""
+
+#: build/index.js:26
+msgid "your@email.com"
+msgstr ""
+
+#: build/index.js:26
+msgid "Subscribe"
+msgstr ""
+
+#: build/index.js:26
+msgid "Back"
+msgstr ""
+
+#: build/index.js:26
+msgid "Step 2 of 2"
+msgstr ""
+
+#: build/index.js:26
+msgid "Finish Setup"
+msgstr ""
+
+#: build/index.js:26
+msgid "Welcome to Captain Media Shield"
 msgstr ""

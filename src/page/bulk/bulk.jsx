@@ -4,6 +4,8 @@ import { bulkRunner } from '../../services/bulkRunner.js';
 import { ajax, formatBytes, percentSaved } from '../../services/api.js';
 import { PageHeader, Section, Row, Notice, StatCard } from '../../components/ui.jsx';
 import { IconBulk, IconImage, IconVideo, IconPlay, IconPause, IconStop, IconCheck, IconX, IconDatabase } from '../../components/icons.jsx';
+// [SEASONAL SALE] Dismissible dashboard sale strip on Bulk Optimizer page.
+import { SaleDashboardBanner } from '../../seasonal-sale/sale_promo.jsx';
 import './bulk.scss';
 
 const useBulkState = () => {
@@ -487,6 +489,7 @@ const Bulk = () => {
                         </ul>
                     </Section>
                 ) }
+                <SaleDashboardBanner />
             </div>
         </div>
     );

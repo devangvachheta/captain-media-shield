@@ -4,7 +4,7 @@ Tags: image optimizer, webp converter, avif converter, media cleanup, speed opti
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield
 
 == Changelog ==
 
+= 1.1.2 =
+* Fix: Minor bug fixes and overall stability and UI improvements.
+
 = 1.1.1 =
 * New: Seasonal Christmas Snow Effect across the plugin admin dashboard (auto-hides after January 5, 2027), with an on/off toggle in Settings and a quick "Hide snow" button.
 * Improve: Redesigned Upgrade & All-Access Bundle page with plan cards, full feature comparison table, and bundle breakdown.
@@ -129,5 +132,5 @@ If Captain Media Shield Pro is active, navigate to Media -> Captain Media Shield
 
 == Upgrade Notice ==
 
-= 1.1.1 =
-Adds the seasonal Christmas Snow effect with a Settings toggle (auto-hides after Jan 5, 2027) and an updated Upgrade & All-Access Bundle experience.
+= 1.1.2 =
+Updates the Upgrade & All-Access Bundle catalog to 7 Captain plugins (including Captain Social Feed Pro), refreshes Our Products, and adds seasonal promotional offers.

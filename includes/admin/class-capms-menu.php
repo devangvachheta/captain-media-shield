@@ -82,10 +82,12 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 
 			// "Upgrade Now" - free version only, hidden the moment Pro is active.
 			if ( ! class_exists( 'CAPMS_Pro' ) ) {
+				// [SEASONAL SALE] Append compact sale pill (e.g. "20% OFF") when a scheduled sale is active.
+				$sale_badge = class_exists( 'Capms_Seasonal_Sale' ) ? Capms_Seasonal_Sale::get_menu_sale_badge() : '';
 				add_submenu_page(
 					'upload.php',
 					__( 'Upgrade Now', 'captain-media-shield' ),
-					__( 'Upgrade Now', 'captain-media-shield' ) . ' <span class="capms-menu-crown" aria-hidden="true">&#9813;</span>',
+					__( 'Upgrade Now', 'captain-media-shield' ) . ' <span class="capms-menu-crown" aria-hidden="true">&#9813;</span>' . $sale_badge,
 					$capability,
 					'upload.php?page=captain-media-shield#/upgrade'
 				);
@@ -103,7 +105,7 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 				return;
 			}
 
-			$css = '#adminmenu li#menu-media .capms-menu-crown, #adminmenu a[href*="page=captain-media-shield#/upgrade"] .capms-menu-crown { color: #ffb900; margin-left: 2px; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"] { color: #ffb900 !important; font-weight: 600; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"]:hover { color: #ffd75e !important; }';
+			$css = '#adminmenu li#menu-media .capms-menu-crown, #adminmenu a[href*="page=captain-media-shield#/upgrade"] .capms-menu-crown { color: #ffb900; margin-left: 2px; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"] { color: #ffb900 !important; font-weight: 600; } #adminmenu li#menu-media ul li a[href*="page=captain-media-shield#/upgrade"]:hover { color: #ffd75e !important; } .capms-menu-sale-badge { display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 3px; font-size: 9px; font-weight: 700; line-height: 1.4; letter-spacing: .02em; color: #fff; background: #16a34a; vertical-align: middle; } .capms-menu-sale-badge--new-year { background: #dc2626; }';
 
 			wp_register_style( 'capms-admin-menu-upgrade', false, array(), CAPMS_VERSION );
 			wp_enqueue_style( 'capms-admin-menu-upgrade' );
@@ -265,19 +267,27 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 				wp_enqueue_script( 'capms-christmas-snow', CAPMS_URL . 'assets/js/christmas-snow.js', array(), $snow_js_ver, true );
 			}
 
+			$current_user_id = get_current_user_id();
+			$current_user    = wp_get_current_user();
+			$user_email      = ( $current_user && $current_user->exists() ) ? $current_user->user_email : get_option( 'admin_email' );
+			$show_onboarding = ! get_user_meta( $current_user_id, 'capms_onboarding_dismissed', true );
+
 			wp_localize_script(
 				'capms-admin-app',
 				'capms_data',
 				array(
-					'ajax_url'      => admin_url( 'admin-ajax.php' ),
-					'capms_nonce'   => wp_create_nonce( 'capms_nonce' ),
-					'home_url'      => esc_url( home_url( '/' ) ),
-					'media_url'     => esc_url( admin_url( 'upload.php?mode=list' ) ),
-					'capms_version' => CAPMS_VERSION,
-					'snow_ver'      => $snow_js_ver,
-					'api_version'   => defined( 'CAPMS_API_VERSION' ) ? CAPMS_API_VERSION : 2,
-					'plugin_url'    => CAPMS_URL,
-					'wp_version'    => get_bloginfo( 'version' ),
+					'ajax_url'            => admin_url( 'admin-ajax.php' ),
+					'capms_nonce'         => wp_create_nonce( 'capms_nonce' ),
+					'home_url'            => esc_url( home_url( '/' ) ),
+					'media_url'           => esc_url( admin_url( 'upload.php?mode=list' ) ),
+					'capms_version'       => CAPMS_VERSION,
+					'snow_ver'            => $snow_js_ver,
+					'api_version'         => defined( 'CAPMS_API_VERSION' ) ? CAPMS_API_VERSION : 2,
+					'plugin_url'          => CAPMS_URL,
+					'wp_version'          => get_bloginfo( 'version' ),
+					'user_email'          => sanitize_email( $user_email ),
+					'show_onboarding'     => $show_onboarding,
+					'capms_api_base'      => defined( 'CAPMS_API_BASE' ) ? trailingslashit( CAPMS_API_BASE ) : '',
 					'backup_dir'          => 'wp-content/uploads/' . CAPMS_BACKUP_DIR_NAME . '/',
 					'rest_url'            => rest_url(),
 					'site_name'           => get_bloginfo( 'name' ),
@@ -290,6 +300,8 @@ if ( ! class_exists( 'Capms_Menu' ) ) {
 					'is_pro_active'       => class_exists( 'CAPMS_Pro' ),
 					'capms_wl'            => class_exists( 'Capms_Pro_White_Label' ) ? Capms_Pro_White_Label::get_settings() : array(),
 					'pro_upgrade_url'     => 'https://devangvachheta.gumroad.com/l/captain-media-shield-pro?utm_campaign=captain_media_shield_pro&utm_content=pricing_table_cta&utm_medium=pricing&utm_source=pricing&utm_term=pricing_table',
+					// [SEASONAL SALE] Remove when deleting `includes/admin/seasonal-sale/`.
+					'active_sale'         => class_exists( 'Capms_Seasonal_Sale' ) ? Capms_Seasonal_Sale::get_active_sale_for_js() : null,
 				)
 			);
 		}
